@@ -20,6 +20,7 @@ release = '24.07'
 # extensions = []
 extensions = [
     'sphinx_rtd_theme',
+    'sphinx_copybutton',
 ]
     # 'sphinx.ext.autosectionlabel',
 
@@ -35,6 +36,14 @@ language = 'en'
 html_theme = 'sphinx_rtd_theme'
 # html_theme = 'classic'
 html_static_path = ['_static']
+html_css_files = ['custom.css']
+
+# Most code blocks are shell commands
+highlight_language = 'bash'
+
+# Copy buttons on code blocks: omit the "$ " prompt, and then also the output
+copybutton_prompt_text = '$ '
+copybutton_line_continuation_character = '\\'
 
 # Make the sections of all pages collapsible, except these pages:
 not_collapsible_pages = ['index']
@@ -48,7 +57,3 @@ def add_collapse(app, pagename, templatename, context, doctree):
 def setup(app):
     app.connect('html-page-context', add_collapse)
 
-html_theme_options = {
-        "body_min_width": "0",
-        "body_max_width": "none"
-}

@@ -9,14 +9,14 @@ Click on a heading to expand or collapse it, or use the menu bar on the left.
 Slurm and the Cloud
 =======================
 
-Slurm_ has the ability to support a cluster that grows and shrinks on demand, typically relying upon a Cloud_computing_ service,
-for example, Amazon Elastic Computing Cloud (Amazon_EC2_), Google Cloud Platform (GCP_), Microsoft Azure_, or Oracle Cloud Infrastructure (OCI_).
+Slurm_ has the ability to support a cluster that grows and shrinks on demand, typically relying upon a `Cloud computing`_ service,
+for example, Amazon Elastic Computing Cloud (`Amazon EC2`_), Google Cloud Platform (GCP_), Microsoft Azure_, or Oracle Cloud Infrastructure (OCI_).
 
 Some Slurm_ cloud bursting resources:
 
 * Slurm_ `Elastic Computing <https://slurm.schedmd.com/elastic_computing.html>`_ (Cloud Bursting).
-* Presentation *Slurm in the Clouds* in the Slurm_publications_ page.
-* Review of the Slurm_ Power_Saving_Guide_ is strongly recommended. 
+* Presentation *Slurm in the Clouds* in the `Slurm publications`_ page.
+* Review of the Slurm_ `Power Saving Guide`_ is strongly recommended. 
 * Presentations on GCP_ and Cloud in the publications_ page.
 * `Hybrid Cluster Guide <https://github.com/SchedMD/slurm-gcp/blob/master/docs/hybrid.md>`_.
 * Rclone_ is a command line program to sync files and directories to and from a large number of cloud storage systems using rsync.
@@ -25,26 +25,26 @@ Some Slurm_ cloud bursting resources:
 Jump to our top-level Slurm page: :ref:`SLURM`
 
 .. _Slurm: https://www.schedmd.com/
-.. _Cloud_computing: https://en.wikipedia.org/wiki/Cloud_computing
-.. _Power_Saving_Guide: https://slurm.schedmd.com/power_save.html
+.. _Cloud computing: https://en.wikipedia.org/wiki/Cloud_computing
+.. _Power Saving Guide: https://slurm.schedmd.com/power_save.html
 .. _publications: https://slurm.schedmd.com/publications.html
 .. _slurm.conf: https://slurm.schedmd.com/slurm.conf.html
 .. _sinfo: https://slurm.schedmd.com/sinfo.html
-.. _Amazon_EC2: https://aws.amazon.com/ec2/
+.. _Amazon EC2: https://aws.amazon.com/ec2/
 .. _GCP: https://cloud.google.com/
 .. _Azure: https://azure.microsoft.com/en-us/
 .. _OCI: https://www.oracle.com/cloud/
 .. _Rclone: https://rclone.org/
-.. _Slurm_publications: https://slurm.schedmd.com/publications.html
+.. _Slurm publications: https://slurm.schedmd.com/publications.html
 
 Cloud pricing information
 ----------------------------
 
-It is relevant to consider the cost of Cloud_computing_ resources,
+It is relevant to consider the cost of `Cloud computing`_ resources,
 and some examples of pricing information pages are:
 
 * Azure_: `Linux Virtual Machines Pricing <https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/>`_.
-* Amazon_EC2_: `Amazon EC2 On-Demand Pricing <https://aws.amazon.com/ec2/pricing/on-demand/>`_.
+* `Amazon EC2`_: `Amazon EC2 On-Demand Pricing <https://aws.amazon.com/ec2/pricing/on-demand/>`_.
 * Oracle OCI_: `Compute Pricing <https://www.oracle.com/cloud/compute/pricing/>`_.
 * Google GCP_: `Google Cloud pricing <https://cloud.google.com/pricing>`_.
 
@@ -69,14 +69,14 @@ Check that slurmctld_ has JSON_ support::
 
 .. _JSON: https://www.json.org/json-en.html
 .. _slurmctld: https://slurm.schedmd.com/slurmctld.html
-.. _ticket_14925: https://support.schedmd.com/show_bug.cgi?id=14925
+.. _ticket 14925: https://support.schedmd.com/show_bug.cgi?id=14925
 
 .. _configuring-slurm-conf-for-power-saving:
 
 Configuring slurm.conf for power saving
 ------------------------------------------
 
-According to the Slurm_ Power_Saving_Guide_  the following parameters in slurm.conf_ must be carefully configured, for example::
+According to the Slurm_ `Power Saving Guide`_  the following parameters in slurm.conf_ must be carefully configured, for example::
 
   # Exceptions to the node suspend/resume logic (partitions):
   SuspendExcParts=xeon8
@@ -105,7 +105,7 @@ According to the Slurm_ Power_Saving_Guide_  the following parameters in slurm.c
   Compute nodes that are, for example, drained for maintenance purposes will be suspended and later resumed when needed by jobs.
   This is highly undesirable!
 
-  This issue has been resolved in Slurm_ 23.02 by ticket_15184_ which introduces a new slurm.conf_ parameter ``SuspendExcStates``.
+  This issue has been resolved in Slurm_ 23.02 by `ticket 15184`_ which introduces a new slurm.conf_ parameter ``SuspendExcStates``.
   This permits to configure node states which you want to be excluded from power saving suspension.
   Valid states for ``SuspendExcStates`` include::
 
@@ -113,8 +113,8 @@ According to the Slurm_ Power_Saving_Guide_  the following parameters in slurm.c
 
   **Beware:** If any nodes in the cluster are running Slurm_ versions lower than 23.02, the slurmd_ will fail if the new ``SuspendExcStates`` parameter is specified!
 
-.. _ticket_14270: https://support.schedmd.com/show_bug.cgi?id=14270
-.. _ticket_15184: https://support.schedmd.com/show_bug.cgi?id=15184
+.. _ticket 14270: https://support.schedmd.com/show_bug.cgi?id=14270
+.. _ticket 15184: https://support.schedmd.com/show_bug.cgi?id=15184
 .. _slurmd: https://slurm.schedmd.com/slurmd.html
 
 Resume and Suspend scripts
@@ -153,7 +153,7 @@ and you will need to configure this early on.
 
 For a *Site-to-site* VPN_ tunnel from a cloud service to the local on-premise network using a Linux server, see our page:
 
-* Libreswan_IPsec_VPN_.
+* `Libreswan IPsec VPN <Libreswan_IPsec_VPN_>`__.
 
 An alternative may be to use the WireGuard_ VPN software.
 
@@ -204,14 +204,14 @@ To create a Microsoft Azure account related to an EA enrollment, then please fol
 Azure CLI
 ---------
 
-The Azure_ *command-line interface* Azure_CLI_ is an environment to create and manage Azure_ resources. 
-Azure_CLI_ is available across Azure_ services and is designed to get you working quickly with Azure_, with an emphasis on automation.
+The Azure_ *command-line interface* `Azure CLI <Azure_CLI_>`__ is an environment to create and manage Azure_ resources. 
+`Azure CLI <Azure_CLI_>`__ is available across Azure_ services and is designed to get you working quickly with Azure_, with an emphasis on automation.
 See:
 
 * `What is Azure CLI <https://docs.microsoft.com/en-us/cli/azure/what-is-azure-cli>`_
 * `Get started with Azure CLI <https://docs.microsoft.com/en-us/cli/azure/get-started-with-azure-cli>`_.
 
-Install Azure_CLI_ using `dnf <https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux?pivots=dnf>`_:
+Install `Azure CLI <Azure_CLI_>`__ using `dnf <https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux?pivots=dnf>`_:
 
 * On RHEL import the Microsoft repository key::
 
@@ -251,7 +251,7 @@ Alternatively, the following Ansible_ role may be used::
 Azure CLI login
 ---------------
 
-The Linux command for Azure_CLI_ is::
+The Linux command for `Azure CLI <Azure_CLI_>`__ is::
 
   az
   az help        # Lists az subcommands
@@ -270,7 +270,7 @@ Otherwise, open a browser page at https://aka.ms/devicelogin and enter the **aut
 
 Select your existing Azure_ subscription in the web page.
 Your Azure_ credentials will be stored in the folder ``$HOME/.azure/``.
-None of your sign-in information is stored by the Azure_CLI_. 
+None of your sign-in information is stored by the `Azure CLI <Azure_CLI_>`__. 
 Instead, an authentication refresh token is generated by Azure_ and stored. 
 If the token is revoked you get a message from the CLI saying you need to sign in again.
 
@@ -280,7 +280,7 @@ List your Azure_ account information::
 
   az account list --output table
 
-If you want to log out from the Azure_CLI_::
+If you want to log out from the `Azure CLI <Azure_CLI_>`__::
 
   az logout
 
@@ -290,7 +290,7 @@ If you want to log out from the Azure_CLI_::
 Virtual network in Azure
 ========================
 
-The Virtual Machine nodes should be connected to a shared virtual network (Azure_VNet_) inside Azure_ so that a VPN subnet connection can be made later.
+The Virtual Machine nodes should be connected to a shared virtual network (`Azure VNet`_) inside Azure_ so that a VPN subnet connection can be made later.
 
 See the `Quickstart: Create a virtual network using the Azure portal <https://docs.microsoft.com/en-us/azure/virtual-network/quick-create-portal>`_.
 
@@ -324,7 +324,7 @@ In the *Virtual Network* you can specify the use of on-premise DNS servers in th
 VPN gateway to Azure
 ====================
 
-Use the Azure_ portal to create a Site-to-Site VPN gateway connection from your on-premises network to the Azure_VNet_:
+Use the Azure_ portal to create a Site-to-Site VPN gateway connection from your on-premises network to the `Azure VNet`_:
 
 * `Create a Site-to-Site connection in the Azure portal <https://docs.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-site-to-site-resource-manager-portal>`_.
 * About VPN Gateways see the vpngateways_ page including the `Gateway SKUs <https://docs.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways#gwsku>`_ which you must choose from.
@@ -335,7 +335,7 @@ Use the Azure_ portal to create a Site-to-Site VPN gateway connection from your 
 
 Do **not** choose the **Basic** gateway SKU because it does not support IKEv2_, see vpngateways_.  You may select a better SKU from the list, for example **VpnGw2** is recommended.
 
-You may use Azure_CLI_ to list your Azure_VNet_::
+You may use `Azure CLI <Azure_CLI_>`__ to list your `Azure VNet`_::
 
   az network vnet list -o table
 
@@ -348,7 +348,7 @@ The VPN gateways configuration steps are as follows:
    You have to assign a name to this, for example *PublicIPAddress*.
    Write down the VPN gateway's *Public IP address*.
 
-2. Create a **route based** Azure_ site-to-site VPN gateway for your selected Azure_ *Virtual Network* (Azure_VNet_), for example *VPNnet*:
+2. Create a **route based** Azure_ site-to-site VPN gateway for your selected Azure_ *Virtual Network* (`Azure VNet`_), for example *VPNnet*:
 
    * Do **not** choose the **Basic** gateway SKU because it does not support IKEv2_, see vpngateways_.
    * You may select a better SKU from the list, for example **VpnGw2** on **Generation1**.
@@ -399,7 +399,10 @@ Azure supports three types of Point-to-site VPN options:
   Firewalls do not always open these ports, so there is a possibility of IKEv2 VPN not being able to traverse proxies and firewalls.
 
 See the `VPN Gateway FAQ <https://docs.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-vpn-faq>`_ about which type to configure.
-**Note:** Libreswan uses IKEv2_.
+
+.. note::
+
+   Libreswan uses IKEv2_.
 
 Other resources are:
 
@@ -409,22 +412,26 @@ Other resources are:
 
 * `Linux Point-to-Site (P2S) connection using OpenVPN infrastructure <https://azure.microsoft.com/en-gb/blog/point-to-site-p2s-connection-using-openvpn-infrastructure/>`_.
   Software at https://github.com/simonesavi/p2s-with-openvpn
-  **Note:** OpenVPN can *not* be used for *Site-to-site* connections.
+
+  .. note::
+
+     OpenVPN can *not* be used for *Site-to-site* connections.
+
 * Azure VPN Gateways VPN device configuration samples: https://github.com/Azure/Azure-vpn-config-samples
 
 .. _IKE: https://en.wikipedia.org/wiki/Internet_Key_Exchange
 .. _IKEv2: https://en.wikipedia.org/wiki/Internet_Key_Exchange
 .. _RFC7296: https://tools.ietf.org/html/rfc7296
-.. _Azure_VNet: https://docs.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview
+.. _Azure VNet: https://docs.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview
 
 Create resources and machines in Azure home
 ===========================================
 
-Go to the Azure_home_ page and create a Resource_group_ with a descriptive name such as *Group_compute_nodes*.
+Go to the `Azure home`_ page and create a `Resource group`_ with a descriptive name such as *Group_compute_nodes*.
 
-Now you can create a new machine in the Virtual_machines_ page by clicking *+Add*:
+Now you can create a new machine in the `Virtual machines`_ page by clicking *+Add*:
 
-* Select the Resource_group_ created above.
+* Select the `Resource group`_ created above.
 * Choose a machine name, for example *node001*.
 * Choose your region, for example *West Europe*.
 * Availability: no redundancy
@@ -442,18 +449,18 @@ Now you can create a new machine in the Virtual_machines_ page by clicking *+Add
   see also the list of `Rockylinux cloud images <https://rockylinux.org/cloud-images/>`_.
 
 * Azure_ spot instance: No
-* Size of the machine: Select from the list of available Azure_ machine_sizes_ in the *Change size* menu.
+* Size of the machine: Select from the list of available Azure_ `machine sizes`_ in the *Change size* menu.
 
   For a small compute node the memory optimized *Standard DS12 v2 (4 vcpus, 28 GiB memory) Intel Xeon Broadwell* may be suitable.
-  You may be hit by errors_for_resource_quotas_.
+  You may be hit by `errors for resource quotas`_.
 
-* **Pricing** of different VMs is listed in the Linux_Virtual_Machines_Pricing_ page.
+* **Pricing** of different VMs is listed in the `Linux Virtual Machines Pricing <Linux_Virtual_Machines_Pricing_>`__ page.
 
 .. _Linux_Virtual_Machines_Pricing: https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/#Linux
 
 * For *Administrator account*:
 
-  - For *Authentication type* the *Password* method may have to be used until we get documentation about using Linux OpenSSH public keys (only Putty_keys_ work).
+  - For *Authentication type* the *Password* method may have to be used until we get documentation about using Linux OpenSSH public keys (only `Putty keys`_ work).
 
     SSH public key for Azure_ is documented in https://docs.microsoft.com/en-us/azure/virtual-machines/linux/mac-create-ssh-keys
 
@@ -477,7 +484,7 @@ In the *Next->Disks* window select:
 
 In the *Next->Networking* tab:
 
-* For the Network interface select the desired *Virtual network* (Azure_VNet_) for VPN access (see above how to create a shared virtual network named *VPNnetresourcegroup*).
+* For the Network interface select the desired *Virtual network* (`Azure VNet`_) for VPN access (see above how to create a shared virtual network named *VPNnetresourcegroup*).
   It is very hard to change the virtual network once the VM has been created!
 
 * For *Public IP* select **None** because we will not use this.
@@ -505,20 +512,20 @@ This will open a popup window::
 **You must save** the VM's SSH public key file ``<vm-name>_key.pem`` to disk and use as shown below to login.
 
 
-.. _Azure_home: https://portal.azure.com/#home
-.. _Resource_group: https://portal.azure.com/#blade/HubsExtension/BrowseResourceGroups
-.. _Virtual_machines: https://portal.azure.com/#blade/HubsExtension/BrowseResourceBlade/resourceType/Microsoft.Compute%2FVirtualMachines
-.. _machine_sizes: https://docs.microsoft.com/en-us/azure/virtual-machines/linux/sizes
-.. _errors_for_resource_quotas: https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/error-resource-quota
+.. _Azure home: https://portal.azure.com/#home
+.. _Resource group: https://portal.azure.com/#blade/HubsExtension/BrowseResourceGroups
+.. _Virtual machines: https://portal.azure.com/#blade/HubsExtension/BrowseResourceBlade/resourceType/Microsoft.Compute%2FVirtualMachines
+.. _machine sizes: https://docs.microsoft.com/en-us/azure/virtual-machines/linux/sizes
+.. _errors for resource quotas: https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/error-resource-quota
 .. _usermod: https://linux.die.net/man/8/usermod
-.. _Putty_keys: https://www.ssh.com/ssh/putty/windows/puttygen
+.. _Putty keys: https://www.ssh.com/ssh/putty/windows/puttygen
 
 Create and Manage Linux VMs with the Azure CLI
 ----------------------------------------------
 
 * `Tutorial: Create and Manage Linux VMs with the Azure CLI <https://docs.microsoft.com/en-us/azure/virtual-machines/linux/tutorial-manage-vm>`_.
 
-See the Azure_CLI_ subcommands for VMs::
+See the `Azure CLI <Azure_CLI_>`__ subcommands for VMs::
 
   az vm --help
   az vm create --help
@@ -570,17 +577,18 @@ Starting and stopping a ``VM``::
   az vm deallocate -g <resourcegroup> -n <VM>     # Shut down <VM> and deallocate resources (stops billing)
   az vm stop       -g <resourcegroup> -n <VM>     # Does NOT deallocate resources and BILLING CONTINUES
 
-**Important:**
-The VM_deallocate_ operation is required to release the VM resource and stop billing.
-The VM_stop_ operation only powers off, but does not release resources.
+.. important::
+
+   The `VM deallocate`_ operation is required to release the VM resource and stop billing.
+   The `VM stop`_ operation only powers off, but does not release resources.
 
 Add the flag ``--no-wait`` to avoid waiting for the long-running operation to finish.
 Add the flag ``--verbose`` to increase command logging.
 
 See `Azure CLI 2.0: Quickly Start / Stop ALL VMs <https://build5nines.com/azure-cli-2-0-quickly-start-stop-all-vms/>`_.
 
-.. _VM_deallocate: https://docs.microsoft.com/en-us/rest/api/compute/virtualmachines/deallocate
-.. _VM_stop: https://docs.microsoft.com/en-us/rest/api/compute/virtualmachines/poweroff
+.. _VM deallocate: https://docs.microsoft.com/en-us/rest/api/compute/virtualmachines/deallocate
+.. _VM stop: https://docs.microsoft.com/en-us/rest/api/compute/virtualmachines/poweroff
 
 Adding swap space
 -----------------
@@ -684,20 +692,20 @@ Some Azure_ NFSv3 documentation:
 
 * `Mount Blob Storage by using the Network File System (NFS) 3.0 protocol <https://docs.microsoft.com/en-us/azure/storage/blobs/network-file-system-protocol-support-how-to>`_.
 
-  This article provides guidance on how to mount a container in Azure_Blob_ Storage from a Linux-based Azure virtual machine (VM) or a Linux system that runs on-premises by using the Network File System (NFS) 3.0 protocol.
+  This article provides guidance on how to mount a container in `Azure Blob`_ Storage from a Linux-based Azure virtual machine (VM) or a Linux system that runs on-premises by using the Network File System (NFS) 3.0 protocol.
 
 Another NFS file service is `Azure NetApp Files <https://azure.microsoft.com/en-us/services/netapp/>`_.
 
-.. _Azure_Blob: https://docs.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction
+.. _Azure Blob: https://docs.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction
 
 Azure storage accounts
 ----------------------
 
 For NFSv3 storage read `Network File System (NFS) 3.0 protocol support for Azure Blob Storage <https://docs.microsoft.com/en-us/azure/storage/blobs/network-file-system-protocol-support>`_.
 
-.. _Storage_accounts: https://portal.azure.com/#blade/HubsExtension/BrowseResource/resourceType/Microsoft.Storage%2FStorageAccounts
+.. _Storage accounts: https://portal.azure.com/#blade/HubsExtension/BrowseResource/resourceType/Microsoft.Storage%2FStorageAccounts
 
-Go to Azure_home_ and select Storage_accounts_:
+Go to `Azure home`_ and select `Storage accounts`_:
 
 * Create a new *Resource group*, for example *My_storage* (any previously defined storage resource groups can also be used).
 
@@ -712,23 +720,23 @@ Go to Azure_home_ and select Storage_accounts_:
   * Check the box *Enable hierarchical namespace*
   * Then check the box *Enable network file system v3*
 
-  Choose a suitable Access_tier_ (see Blob_pricing_):
+  Choose a suitable `Access tier`_ (see `Blob pricing`_):
 
   * Hot Tier (The Hot tier has the highest storage costs, but the lowest access costs.)
   * Cool Tier (The Cool tier has lower storage costs and higher access costs compared to the Hot tier.)
 
 * In the *Networking* window set *Public network access* to **Disabled**.
   When 'network file share v3' is enabled, the connectivity method must be set to 'public endpoint (selected networks)'.
-  Then you must create a Storage_Private_Endpoint_ connection to grant access.
+  Then you must create a `Storage Private Endpoint`_ connection to grant access.
   See also `What is a private endpoint? <https://docs.microsoft.com/en-us/azure/private-link/private-endpoint-overview>`_.
 
-.. _Storage_Private_Endpoint: https://docs.microsoft.com/en-us/azure/storage/common/storage-private-endpoints
+.. _Storage Private Endpoint: https://docs.microsoft.com/en-us/azure/storage/common/storage-private-endpoints
 
   Select the appropriate *Virtual network* and *Subnets* for your subscription.
 
-  All Storage_accounts_ have a public IP-address associated with them.
+  All `Storage accounts`_ have a public IP-address associated with them.
   The public IP-address can be looked up with DNS as described in `Azure Private Endpoint DNS configuration <https://docs.microsoft.com/en-us/azure/private-link/private-endpoint-dns>`_ 
-  and the section *DNS changes for private endpoints* in Storage_Private_Endpoint_,
+  and the section *DNS changes for private endpoints* in `Storage Private Endpoint`_,
   for example::
 
     $ nslookup myexamplestorage.blob.core.windows.net
@@ -780,8 +788,8 @@ In your *Storage account* created above, go to the **Containers** item:
 
   The same NFS mount name can also be used by on-premise nodes, provided they have been configured for routing to the Azure subnet.
 
-.. _Access_tier: https://docs.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview
-.. _Blob_pricing: https://azure.microsoft.com/pricing/details/storage/blobs/
+.. _Access tier: https://docs.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview
+.. _Blob pricing: https://azure.microsoft.com/pricing/details/storage/blobs/
 
 NFS automount Azure storage container
 -------------------------------------

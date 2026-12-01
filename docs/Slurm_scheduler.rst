@@ -8,29 +8,29 @@ Click on a heading to expand or collapse it, or use the menu bar on the left.
 
 Jump to our top-level Slurm page: :ref:`SLURM`
 
-.. _Slurm_Quick_Start: https://slurm.schedmd.com/quickstart_admin.html
+.. _Slurm Quick Start: https://slurm.schedmd.com/quickstart_admin.html
 .. _Slurm: https://www.schedmd.com/
-.. _Slurm_docs: https://slurm.schedmd.com/
-.. _Slurm_FAQ: https://slurm.schedmd.com/faq.html
-.. _Slurm_download: https://slurm.schedmd.com/download.html
-.. _Slurm_mailing_lists: https://lists.schedmd.com/cgi-bin/dada/mail.cgi/list
-.. _slurm_devel_archive: https://groups.google.com/forum/#!forum/slurm-devel
-.. _Slurm_publications: https://slurm.schedmd.com/publications.html
-.. _Slurm_tutorials: https://slurm.schedmd.com/tutorials.html
-.. _Slurm_bugs: https://support.schedmd.com
-.. _Slurm_man_pages: https://slurm.schedmd.com/man_index.html
+.. _Slurm docs: https://slurm.schedmd.com/
+.. _Slurm FAQ: https://slurm.schedmd.com/faq.html
+.. _Slurm download: https://slurm.schedmd.com/download.html
+.. _Slurm mailing lists: https://lists.schedmd.com/cgi-bin/dada/mail.cgi/list
+.. _slurm devel archive: https://groups.google.com/forum/#!forum/slurm-devel
+.. _Slurm publications: https://slurm.schedmd.com/publications.html
+.. _Slurm tutorials: https://slurm.schedmd.com/tutorials.html
+.. _Slurm bugs: https://support.schedmd.com
+.. _Slurm man pages: https://slurm.schedmd.com/man_index.html
 .. _slurm.conf: https://slurm.schedmd.com/slurm.conf.html
 .. _scontrol: https://slurm.schedmd.com/scontrol.html
 
 Prerequisites
 =============
 
-Before configuring the Multifactor_Priority_Plugin_ scheduler, you must first configure :ref:`Slurm_accounting`.
+Before configuring the `Multifactor Priority Plugin`_ scheduler, you must first configure :ref:`Slurm_accounting`.
 
 Scheduler configuration
 =======================
 
-The **SchedulerType** configuration parameter controls how queued jobs are executed, see the Scheduling_Configuration_Guide_.
+The **SchedulerType** configuration parameter controls how queued jobs are executed, see the `Scheduling Configuration Guide`_.
 
 **SchedulerType** options are sched/backfill, which performs backfill scheduling, and sched/builtin, which attempts to schedule jobs in a strict priority order within each partition/queue.
 
@@ -66,12 +66,14 @@ So you must configure ``bf_window`` according to the longest possible ``MaxTime`
 
   PartitionName= ... MaxTime=XXX
 
-.. _Scheduling_Configuration_Guide: https://slurm.schedmd.com/sched_config.html
+.. _Scheduling Configuration Guide: https://slurm.schedmd.com/sched_config.html
 
 scontrol top command
 --------------------
 
-The scontrol_ **top job_list** command is documented as::
+The scontrol_ **top job_list** command is documented as:
+
+.. code-block:: none
 
   Move the specified job IDs to the top of the queue of jobs belonging to the identical user ID, partition name, account, and QOS.
   The job_list argument is a comma separated ordered list of job IDs.
@@ -111,13 +113,13 @@ Preemption is configured in slurm.conf_.
 Multifactor Priority Plugin scheduler
 =====================================
 
-A sophisticated Multifactor_Priority_Plugin_ provides a very versatile facility for ordering the queue of jobs waiting to be scheduled.
+A sophisticated `Multifactor Priority Plugin`_ provides a very versatile facility for ordering the queue of jobs waiting to be scheduled.
 See the **PriorityXXX** parameters in the slurm.conf_ file.
 
 Multifactor configuration
 -------------------------
 
-The Fairshare is configured with **PriorityX** parameters in the **Configuration** section of the Multifactor_Priority_Plugin_ page,
+The Fairshare is configured with **PriorityX** parameters in the **Configuration** section of the `Multifactor Priority Plugin`_ page,
 also documented in the slurm.conf_ page:
 
 * PriorityType
@@ -152,26 +154,28 @@ An example slurm.conf_ fairshare configuration may be::
 PriorityWeightXXX values are all 32-bit integers.
 The final Job Priority is a 32-bit integer.
 
-**IMPORTANT:** Set PriorityWeight values high to generate wide range of job priorities.
+.. important::
+
+   Set PriorityWeight values high to generate wide range of job priorities.
 
 Fairshare
 ---------
 
-See the page explaining the Classic_fairshare_ algorithm.
+See the page explaining the `Classic fairshare`_ algorithm.
 A good page on `Fairshare and Job Accounting <https://docs.rc.fas.harvard.edu/kb/fairshare/>`_ explains many of the concepts used.
 
 Several Fairshare Algorithms may be used:
 
-* Fair Tree Fairshare Algorithm fair_tree_.
+* Fair Tree Fairshare Algorithm `fair tree`_.
 
 * Depth-Oblivious Fair-share Factor priority_multifactor3_.
 
-.. _fair_tree: https://slurm.schedmd.com/fair_tree.html
+.. _fair tree: https://slurm.schedmd.com/fair_tree.html
 .. _priority_multifactor3: https://slurm.schedmd.com/priority_multifactor3.html
-.. _Classic_fairshare: https://slurm.schedmd.com/classic_fair_share.html
-.. _Multifactor_Priority_Plugin: https://slurm.schedmd.com/priority_multifactor.html
+.. _Classic fairshare: https://slurm.schedmd.com/classic_fair_share.html
+.. _Multifactor Priority Plugin: https://slurm.schedmd.com/priority_multifactor.html
 
-The Fairshare algorithm is explained in the Multifactor_Priority_Plugin_ page.
+The Fairshare algorithm is explained in the `Multifactor Priority Plugin`_ page.
 Note the meaning of the special value **fairshare=parent**:
 
 * If all users in an account are configured with::
@@ -214,7 +218,7 @@ To enforce user jobs to have a QOS_ you must (at least) have::
 
   AccountingStorageEnforce=qos
 
-see the slurm.conf_ and Resource_Limits_ documents.
+see the slurm.conf_ and `Resource Limits <Resource_Limits_>`__ documents.
 The ``AccountingStorageEnforce`` options include:
 
 * ``associations`` - This will prevent users from running jobs if their association is not in the database. This option will prevent users from accessing invalid accounts.
@@ -225,7 +229,9 @@ The ``AccountingStorageEnforce`` options include:
   By setting this option, the ``associations`` option is also set. 
 * ``safe`` - limits and associations will automatically be set. 
 
-The *Quality of Service (QOS) Factor* is defined in the Multifactor_Priority_Plugin_ page as::
+The *Quality of Service (QOS) Factor* is defined in the `Multifactor Priority Plugin`_ page as:
+
+.. code-block:: none
 
   Each QOS can be assigned an integer priority. The larger the number, the greater the job priority will be for jobs that request this QOS. This priority value is then normalized to the highest priority of all the QOS's to become the QOS factor.
 
@@ -243,7 +249,7 @@ To enable any limit enforcement you must at least have::
   AccountingStorageEnforce=limits
 
 in your slurm.conf_, otherwise, even if you have limits set, they will not be enforced. 
-Other options for *AccountingStorageEnforce* and the explanation for each are found on the Resource_Limits_ document.
+Other options for *AccountingStorageEnforce* and the explanation for each are found on the `Resource Limits <Resource_Limits_>`__ document.
 
 .. _Resource_Limits: https://slurm.schedmd.com/resource_limits.html
 
@@ -253,11 +259,11 @@ Limiting (throttling) jobs in the queue
 It is desirable to prevent individual users from flooding the queue with jobs, in case there are idle nodes available, because it may block future jobs by other users.
 Note:
 
-* With the MAUI_ scheduler (an alternative product to Slurm_) this is called Throttling_Policies_.
+* With the MAUI_ scheduler (an alternative product to Slurm_) this is called `Throttling Policies`_.
 
 With Slurm_ it appears that the only way to achieve user job throttling is the following:
 
-* Using the *GrpTRESRunMins* parameter defined in the Resource_Limits_ document.  See also the TRES_ definition.
+* Using the *GrpTRESRunMins* parameter defined in the `Resource Limits <Resource_Limits_>`__ document.  See also the TRES_ definition.
 
 * The *GrpTRESRunMins* limits can be applied to associations (accounts or users) as well as QOS_.
   Set the limit by::
@@ -267,13 +273,13 @@ With Slurm_ it appears that the only way to achieve user job throttling is the f
     sacctmgr modify qos where name=some_QOS set MaxTRESPU=cpu=1000             # QOS Max TRES per user
 
 .. _MAUI: https://docs.adaptivecomputing.com/maui/
-.. _Throttling_Policies: https://docs.adaptivecomputing.com/maui/throttling306.php
+.. _Throttling Policies: https://docs.adaptivecomputing.com/maui/throttling306.php
 .. _TRES: https://slurm.schedmd.com/tres.html
 
 Partition factor priority
 -------------------------
 
-If some partition XXX (for example big memory nodes) should have a higher priority, this is explained in Multifactor_Priority_Plugin_ by::
+If some partition XXX (for example big memory nodes) should have a higher priority, this is explained in `Multifactor Priority Plugin`_ by::
 
   (PriorityWeightPartition) * (partition_factor) +
 
@@ -285,7 +291,7 @@ The *Partition factor* is controlled in slurm.conf_, for example::
 Scheduling commands
 ===================
 
-View scheduling information for the Multifactor_Priority_Plugin_ by the commands:
+View scheduling information for the `Multifactor Priority Plugin`_ by the commands:
 
 * sprio_ - view the factors that comprise a job's scheduling priority::
 

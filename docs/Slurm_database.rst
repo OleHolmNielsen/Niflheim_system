@@ -10,18 +10,18 @@ This page describes Slurm_ database configuration on RHEL 7 or 8 (and clones) se
 
 Jump to our top-level Slurm page: :ref:`SLURM`
 
-.. _Slurm_Quick_Start: https://slurm.schedmd.com/quickstart_admin.html
+.. _Slurm Quick Start: https://slurm.schedmd.com/quickstart_admin.html
 .. _Slurm: https://www.schedmd.com/
 .. _SchedMD: https://www.schedmd.com/
-.. _Slurm_docs: https://slurm.schedmd.com/
-.. _Slurm_FAQ: https://slurm.schedmd.com/faq.html
-.. _Slurm_download: https://slurm.schedmd.com/download.html
-.. _Slurm_mailing_lists: https://lists.schedmd.com/cgi-bin/dada/mail.cgi/list
-.. _slurm_devel_archive: https://groups.google.com/forum/#!forum/slurm-devel
-.. _Slurm_publications: https://slurm.schedmd.com/publications.html
-.. _Slurm_tutorials: https://slurm.schedmd.com/tutorials.html
-.. _Slurm_bugs: https://support.schedmd.com
-.. _Slurm_man_pages: https://slurm.schedmd.com/man_index.html
+.. _Slurm docs: https://slurm.schedmd.com/
+.. _Slurm FAQ: https://slurm.schedmd.com/faq.html
+.. _Slurm download: https://slurm.schedmd.com/download.html
+.. _Slurm mailing lists: https://lists.schedmd.com/cgi-bin/dada/mail.cgi/list
+.. _slurm devel archive: https://groups.google.com/forum/#!forum/slurm-devel
+.. _Slurm publications: https://slurm.schedmd.com/publications.html
+.. _Slurm tutorials: https://slurm.schedmd.com/tutorials.html
+.. _Slurm bugs: https://support.schedmd.com
+.. _Slurm man pages: https://slurm.schedmd.com/man_index.html
 .. _slurmdbd: https://slurm.schedmd.com/slurmdbd.html
 .. _slurmctld: https://slurm.schedmd.com/slurmctld.html
 .. _slurm.conf: https://slurm.schedmd.com/slurm.conf.html
@@ -34,7 +34,7 @@ Jump to our top-level Slurm page: :ref:`SLURM`
 Database documentation
 ======================
 
-See the accounting_ page and the Slurm_tutorials_ with *Slurm Database Usage*.
+See the accounting_ page and the `Slurm tutorials`_ with *Slurm Database Usage*.
 Please note this statement::
 
   MySQL or MariaDB is the preferred database.
@@ -52,31 +52,33 @@ The following configuration is relevant only for the **Database node** (which ma
 Database disk space allocation
 ==================================
 
-**IMPORTANT**: 
-The slurmdbd_ database server **must have ample disk space** for storing the
-MariaDB_ (MySQL_) database directory, typically ``/var/lib/mysql``.
-Check the disk space size and current usage with these commands::
+.. important::
 
-  $ df -Ph /var/lib/mysql/
-  Filesystem                      Size  Used Avail Use% Mounted on
-  /dev/mapper/VolGroup00-lv_root  100G   24G   77G  24% /
-  $ du -h /var/lib/mysql/
-  2.6M	/var/lib/mysql/mysql
-  4.0K	/var/lib/mysql/performance_schema
-  17G	/var/lib/mysql/slurm_acct_db
-  17G	/var/lib/mysql/
+   The slurmdbd_ database server **must have ample disk space** for storing the
+   MariaDB_ (MySQL_) database directory, typically ``/var/lib/mysql``.
+   Check the disk space size and current usage with these commands::
 
-**IMPORTANT**: 
-When performing a Slurm_ **major version** upgrade, the slurmdbd_ upgrade process
-will temporarily create database table copies which
-**require twice the amount of normal database disk space**!
+     $ df -Ph /var/lib/mysql/
+     Filesystem                      Size  Used Avail Use% Mounted on
+     /dev/mapper/VolGroup00-lv_root  100G   24G   77G  24% /
+     $ du -h /var/lib/mysql/
+     2.6M  /var/lib/mysql/mysql
+     4.0K  /var/lib/mysql/performance_schema
+     17G   /var/lib/mysql/slurm_acct_db
+     17G   /var/lib/mysql/
+
+.. important::
+
+   When performing a Slurm_ **major version** upgrade, the slurmdbd_ upgrade process
+   will temporarily create database table copies which
+   **require twice the amount of normal database disk space**!
 
 This will make the folder ``/var/lib/mysql/slurm_acct_db`` grow to 2 times the normal size,
 and therefore it is mandatory for the file system to have more than enough space for this!
 When the slurmdbd_ upgrade has completed, the temporary tables will be deleted again.
-See ticket_25716_.
+See `ticket 25716`_.
 
-.. _ticket_25716: https://support.schedmd.com/show_bug.cgi?id=25716
+.. _ticket 25716: https://support.schedmd.com/show_bug.cgi?id=25716
 
 Hardware optimization
 =====================
@@ -164,7 +166,9 @@ Now follow the accounting_ page instructions (using -p to enter the database pas
   create database slurm_acct_db;
   quit;
 
-**WARNING:** Use the *slurm* database user's password **in stead of** ``XXXXXXXX``!
+.. warning::
+
+   Use the *slurm* database user's password **in stead of** ``XXXXXXXX``!
 
 Optional: If you would like to grant read-only (SELECT) access to the database, set up a ``readonly`` user with access from ``%`` (meaning any host)::
 
@@ -230,11 +234,11 @@ You can check the current setting in MySQL like so::
   SHOW VARIABLES LIKE 'innodb_lock_wait_timeout';
   quit;
 
-See also ticket_2457_:
+See also `ticket 2457`_:
 
 * The innodb_buffer_pool_size_ can have a huge impact - we'd recommend setting this as high as half the RAM available on the slurmdbd_ server.
 
-.. _ticket_2457: https://support.schedmd.com/show_bug.cgi?id=2457
+.. _ticket 2457: https://support.schedmd.com/show_bug.cgi?id=2457
 .. _innodb_buffer_pool_size: https://mariadb.com/kb/en/innodb-buffer-pool/
 
 .. _slurm_database_tables:
@@ -336,10 +340,12 @@ The file ``/etc/slurm/slurmdbd.conf`` should be only on the computer where slurm
 It must be protected from unauthorized access since it contains a database login name and password::
 See the slurmdbd.conf_ man-page for a more complete description of the configuration parameters. 
 
-**NOTICE:** The ``/etc/slurm/slurm.conf`` file is **not needed or used** in the slurmdbd_ server.
-The only file required is ``/etc/slurm/slurmdbd.conf``.
-However, user commands such as sinfo_ and sacctmgr_ will need access to slurm.conf_,
-and if ``/etc/slurm/slurm.conf`` does not exist, then they will use the configless_ mode (if configured).
+.. note::
+
+   The ``/etc/slurm/slurm.conf`` file is **not needed or used** in the slurmdbd_ server.
+   The only file required is ``/etc/slurm/slurmdbd.conf``.
+   However, user commands such as sinfo_ and sacctmgr_ will need access to slurm.conf_,
+   and if ``/etc/slurm/slurm.conf`` does not exist, then they will use the configless_ mode (if configured).
 
 Set up files and permissions::
 
@@ -386,7 +392,7 @@ The values of these parameters depend on the number of jobs in the database,
 which differs a lot between sites.
 There does not seem to be any heuristics for determining good values, so some testing will be required.
 
-The high_throughput_ page has this advise:
+The `high throughput`_ page has this advise:
 
 * You might also consider setting the *Purge* options in your slurmdbd.conf_ to clear out old Data. 
   A typical configuration might look like this::
@@ -399,7 +405,7 @@ The high_throughput_ page has this advise:
     PurgeTXNAfter=12months
     PurgeUsageAfter=12months
 
-The purge operation is done at the start of each time interval (see ticket_4295_), which means on the 1st day of the month in this example.
+The purge operation is done at the start of each time interval (see `ticket 4295`_), which means on the 1st day of the month in this example.
 Monthly, daily or even hourly purge operations would occur when using different time units for the same interval::
 
   PurgeStepAfter=2months
@@ -423,8 +429,8 @@ Logging of purge events can be configured in slurmdbd.conf_ using::
   DebugLevel=verbose
   DebugFlags=DB_ARCHIVE
 
-.. _high_throughput: https://slurm.schedmd.com/high_throughput.html
-.. _ticket_4295: https://support.schedmd.com/show_bug.cgi?id=4295
+.. _high throughput: https://slurm.schedmd.com/high_throughput.html
+.. _ticket 4295: https://support.schedmd.com/show_bug.cgi?id=4295
 .. _MUNGE: https://dun.github.io/munge/
 
 .. _Purge_job_script:
@@ -433,7 +439,7 @@ Purging of job_script and job_env from the database
 ..........................................................
 
 From Slurm_ 26.05 there are some new slurmdbd.conf_ options which can be used to
-purge job_script_ or job_env_ entries in the database, see ticket_23818_.
+purge job_script_ or job_env_ entries in the database, see `ticket 23818`_.
 
 The safe way to enable the new purge parameters PurgeJobScriptAfter_ and PurgeJobEnvAfter_
 is to introduce them *very* gradually as discussed above,
@@ -451,7 +457,7 @@ by setting a smaller value than the default, for example::
 
 .. _job_script: https://slurm.schedmd.com/slurm.conf.html#OPT_job_script
 .. _job_env: https://slurm.schedmd.com/slurm.conf.html#OPT_job_env
-.. _ticket_23818: https://support.schedmd.com/show_bug.cgi?id=23818
+.. _ticket 23818: https://support.schedmd.com/show_bug.cgi?id=23818
 .. _PurgeJobScriptAfter: https://slurm.schedmd.com/slurmdbd.conf.html#OPT_PurgeJobScriptAfter
 .. _PurgeJobEnvAfter: https://slurm.schedmd.com/slurmdbd.conf.html#OPT_PurgeJobEnvAfter
 .. _MaxPurgeLimit: https://slurm.schedmd.com/slurmdbd.conf.html#OPT_MaxPurgeLimit
@@ -502,7 +508,9 @@ Start the slurmdbd_ service::
   systemctl start slurmdbd
   systemctl status slurmdbd
 
-If you get this error in ``/var/log/slurm/slurmdbd.log``::
+If you get this error in ``/var/log/slurm/slurmdbd.log``:
+
+.. code-block:: none
 
   error: Couldn't find the specified plugin name for accounting_storage/mysql looking at all files
 
@@ -520,7 +528,7 @@ In order to backup the entire database to a different location (for disaster rec
 
 You may want to read the page `Mysqldump with Modern MySQL <https://serversforhackers.com/c/mysqldump-with-modern-mysql>`_.
 
-See also the discussion in ticket_10295_ about dumping **only** the *slurm_acct_db* database, and using ``--single-transaction`` for InnoDB_ tables.
+See also the discussion in `ticket 10295`_ about dumping **only** the *slurm_acct_db* database, and using ``--single-transaction`` for InnoDB_ tables.
 You can show the tables by::
 
   # mysqlshow -p --status slurm_acct_db
@@ -530,7 +538,7 @@ For compressing the (large) database dumps, install the *gzip*, *bzip2*, and per
   dnf install gzip bzip2
   dnf install lbzip2    # From EPEL
 
-.. _ticket_10295: https://support.schedmd.com/show_bug.cgi?id=10295
+.. _ticket 10295: https://support.schedmd.com/show_bug.cgi?id=10295
 .. _mysqldump: https://mariadb.com/kb/en/mysqldump/
 
 Backup of MariaDB 10.1 and later
@@ -539,10 +547,10 @@ Backup of MariaDB 10.1 and later
 In MariaDB_ 10.1 and later, Mariabackup_ is the recommended backup method to use instead of Percona XtraBackup,
 see `this page <https://mariadb.com/kb/en/backing-up-and-restoring-databases-percona-xtrabackup/>`_.
 
-However, the usual mysqldump_for_MariaDB_ utility still exists for MariaDB_.
+However, the usual `mysqldump for MariaDB`_ utility still exists for MariaDB_.
 
 .. _Mariabackup: https://mariadb.com/kb/en/mariabackup/
-.. _mysqldump_for_MariaDB: https://mariadb.com/kb/en/mysqldump/
+.. _mysqldump for MariaDB: https://mariadb.com/kb/en/mysqldump/
 
 Backup script with crontab_
 -----------------------------
@@ -610,11 +618,13 @@ Testing the script::
 
   logrotate -dv /etc/logrotate.d/slurm_acct_db_backup
 
-**Note:** If SELinux_ is configured as **Enforcing** (see getenforce_),
-it enforces that logrotate_ only create files in the ``/var/log/`` folder and below.
-If logrotate_ tries to create files in other locations it will get *permission denied* errors,
-and errors will be present in ``/var/log/audit/audit.log``.
-See the logrotate_selinux_ manual page and this Red Hat solution: https://access.redhat.com/solutions/39006
+.. note::
+
+   If SELinux_ is configured as **Enforcing** (see getenforce_),
+   it enforces that logrotate_ only create files in the ``/var/log/`` folder and below.
+   If logrotate_ tries to create files in other locations it will get *permission denied* errors,
+   and errors will be present in ``/var/log/audit/audit.log``.
+   See the logrotate_selinux_ manual page and this Red Hat solution: https://access.redhat.com/solutions/39006
 
 .. _logrotate: https://linux.die.net/man/8/logrotate
 .. _SELinux: https://en.wikipedia.org/wiki/Security-Enhanced_Linux
@@ -650,7 +660,7 @@ Upgrade of MySQL/MariaDB
 If you restore a database dump onto a different server running a **newer MySQL or MariaDB version** 
 there are some extra steps:
 
-* Consult the Upgrading_MariaDB_ page with detailed instructions for upgrading between MariaDB_ versions or from MySQL_.
+* Consult the `Upgrading MariaDB`_ page with detailed instructions for upgrading between MariaDB_ versions or from MySQL_.
 
 You should run the mysql_upgrade_ command whenever **major (or even minor) version upgrades** are made::
 
@@ -668,19 +678,19 @@ When migrating a database from CentOS/RHEL 7 (EL7) to RHEL 8 (and EL8 clones) yo
 since there are some incompatible changes between 5.5 and 10.
 
 .. _mysql_upgrade: https://mariadb.com/kb/en/library/mysql_upgrade/
-.. _Upgrading_MariaDB: https://mariadb.com/kb/en/upgrading/
+.. _Upgrading MariaDB: https://mariadb.com/kb/en/upgrading/
 .. _MariaDB_10.2.1_modifications:
 
 Slurm database modifications required for MariaDB 10.2.1 and above
 ..................................................................
 
-In MariaDB_ 10.2.1 and above there are some **important changes** which have been discussed in ticket_13562_.
+In MariaDB_ 10.2.1 and above there are some **important changes** which have been discussed in `ticket 13562`_.
 Several Slurm database tables must be altered while the slurmdbd_ is stopped.
 Please note that EL7 contains MariaDB_ version 5.5, and EL8 contains MariaDB_ version 10.3,
 so this point is **important**, for example, when upgrading from EL7 to EL8!
 This has been resolved from Slurm_ 22.05.7.
 
-We have discussed the procedure for MariaDB_ 10.2.1 and above in details in ticket_15168_.
+We have discussed the procedure for MariaDB_ 10.2.1 and above in details in `ticket 15168`_.
 A future version of Slurm may perform these changes automatically.
 
 The procedure for Slurm database modifications must be followed
@@ -710,7 +720,9 @@ The following steps should be made:
 
      DebugLevel=debug4
 
-6. Start the slurmdbd_ service and look for a number of table creation lines in ``/var/log/slurm/slurmdbd.log`` such as::
+6. Start the slurmdbd_ service and look for a number of table creation lines in ``/var/log/slurm/slurmdbd.log`` such as:
+
+   .. code-block:: none
 
      debug4: Table "niflheim_assoc_table" doesn't exist, adding
 
@@ -724,8 +736,8 @@ The following steps should be made:
 
      systemctl start slurmdbd
 
-.. _ticket_13562: https://support.schedmd.com/show_bug.cgi?id=13562#c21
-.. _ticket_15168: https://support.schedmd.com/show_bug.cgi?id=15168
+.. _ticket 13562: https://support.schedmd.com/show_bug.cgi?id=13562#c21
+.. _ticket 15168: https://support.schedmd.com/show_bug.cgi?id=15168
 
 Backup and restore of Slurm associations
 ------------------------------------------
@@ -741,7 +753,7 @@ You can execute such commands in a crontab_ job, for example for a cluster named
 
   15 23 * * * /usr/bin/sacctmgr --quiet dump clustername file=/var/log/slurm/clustername.cfg 2>/dev/null
 
-Note: Here we pipe the stderr_ output to ``/dev/null`` due to the issue noted in ticket_24010_.
+Note: Here we pipe the stderr_ output to ``/dev/null`` due to the issue noted in `ticket 24010`_.
 
 You can keep multiple copies of the dump file using a logrotate_ script.
 As an example create the ``/etc/logrotate.d/slurm_assoc_backup`` script (replace the `clustername`)::
@@ -759,12 +771,12 @@ As an example create the ``/etc/logrotate.d/slurm_assoc_backup`` script (replace
 Note: You cannot use a logrotate_ ``postrotate`` script to make the dumps due to the SELinux_ issue
 (if SELinux_ is **Enforcing**, see getenforce_)
 noted in the section :ref:`logrotate_backup_script`.
-See also the ticket_24049_.
+See also the `ticket 24049`_.
 
 .. _sacctmgr_dump: https://slurm.schedmd.com/sacctmgr.html#SECTION_FLAT-FILE-DUMP-AND-LOAD
 .. _yes: https://en.wikipedia.org/wiki/Yes_(Unix)
-.. _ticket_24049: https://support.schedmd.com/show_bug.cgi?id=24049
-.. _ticket_24010: https://support.schedmd.com/show_bug.cgi?id=24010
+.. _ticket 24049: https://support.schedmd.com/show_bug.cgi?id=24049
+.. _ticket 24010: https://support.schedmd.com/show_bug.cgi?id=24010
 .. _stderr: https://linux.die.net/man/3/stderr
 
 Configure database accounting in slurm.conf
@@ -778,7 +790,7 @@ In slurm.conf_ you must configure accounting so that the database will be used t
 Migrate the slurmdbd service to another server
 ==============================================
 
-It is recommended to run the slurmdbd_ database server on a separate host from the slurmctld_'s server, see documents in Slurm_publications_:
+It is recommended to run the slurmdbd_ database server on a separate host from the slurmctld_'s server, see documents in `Slurm publications`_:
 
 * *Technical: Field Notes From the Frontlines of Slurm Support, Tim Wickberg, SchedMD* (2017) slides on *High-Availability*.
 * *Technical: Field Notes Mark 2: Random Musings From Under A New Hat, Tim Wickberg, SchedMD* (2018) slides on *My Preferred Deployment Pattern*:
@@ -805,7 +817,7 @@ You must make sure that these prerequisites are satisfied:
 
 * The Munge_ service is running correctly.
 * The user ``passwd database`` contains all Slurm_ users.
-  This point is discussed in the Accounting_infrastructure_ page:
+  This point is discussed in the `Accounting infrastructure`_ page:
   *Whether you use any authentication module or not you will need to have a way for the SlurmDBD to get UIDs for users and/or admins....*
 
 Install **the same Slurm version** on the new server as on the old server! 
@@ -816,13 +828,13 @@ Make sure to open the firewall **completely** as described in :ref:`firewall-bet
 
 Configure the MariaDB_/MySQL and the slurmdbd_ services as described above.
 
-.. _Accounting_infrastructure: https://slurm.schedmd.com/accounting.html#infrastructure
+.. _Accounting infrastructure: https://slurm.schedmd.com/accounting.html#infrastructure
 
 Testing the database restore
 ............................
 
 Take a database dump file and restore it into the MariaDB_/MySQL_ database (see above :ref:`backup-and-restore-of-database`).
-Use the time_command_ to get an estimate of the time this will take.
+Use the `time command`_ to get an estimate of the time this will take.
 
 Configure the server's hostname ( for example ``db2``) in slurmdbd.conf_:
 
@@ -838,7 +850,7 @@ and wait for the output::
 
 and do a Control-C_.
 
-.. _time_command: https://man7.org/linux/man-pages/man1/time.1.html
+.. _time command: https://man7.org/linux/man-pages/man1/time.1.html
 
 Database migration procedure
 ----------------------------

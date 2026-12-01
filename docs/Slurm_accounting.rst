@@ -10,17 +10,17 @@ Jump to our top-level Slurm page: :ref:`SLURM`
 
 The following configuration is relevant for the Slurm_ Head node only.
 
-.. _Slurm_Quick_Start: https://slurm.schedmd.com/quickstart_admin.html
+.. _Slurm Quick Start: https://slurm.schedmd.com/quickstart_admin.html
 .. _Slurm: https://www.schedmd.com/
-.. _Slurm_docs: https://slurm.schedmd.com/
-.. _Slurm_FAQ: https://slurm.schedmd.com/faq.html
-.. _Slurm_download: https://slurm.schedmd.com/download.html
-.. _Slurm_mailing_lists: https://lists.schedmd.com/cgi-bin/dada/mail.cgi/list
-.. _slurm_devel_archive: https://groups.google.com/forum/#!forum/slurm-devel
-.. _Slurm_publications: https://slurm.schedmd.com/publications.html
-.. _Slurm_tutorials: https://slurm.schedmd.com/tutorials.html
-.. _Slurm_bugs: https://support.schedmd.com
-.. _Slurm_man_pages: https://slurm.schedmd.com/man_index.html
+.. _Slurm docs: https://slurm.schedmd.com/
+.. _Slurm FAQ: https://slurm.schedmd.com/faq.html
+.. _Slurm download: https://slurm.schedmd.com/download.html
+.. _Slurm mailing lists: https://lists.schedmd.com/cgi-bin/dada/mail.cgi/list
+.. _slurm devel archive: https://groups.google.com/forum/#!forum/slurm-devel
+.. _Slurm publications: https://slurm.schedmd.com/publications.html
+.. _Slurm tutorials: https://slurm.schedmd.com/tutorials.html
+.. _Slurm bugs: https://support.schedmd.com
+.. _Slurm man pages: https://slurm.schedmd.com/man_index.html
 .. _slurm.conf: https://slurm.schedmd.com/slurm.conf.html
 .. _slurmdbd.conf: https://slurm.schedmd.com/slurmdbd.conf.html
 .. _sacct: https://slurm.schedmd.com/sacct.html
@@ -34,12 +34,12 @@ The following configuration is relevant for the Slurm_ Head node only.
 Accounting setup in Slurm
 =========================
 
-See the accounting_ page and the Slurm_tutorials_ with *Slurm Database Usage*.
+See the accounting_ page and the `Slurm tutorials`_ with *Slurm Database Usage*.
 
 Before setting up accounting, you need to set up the :ref:`Slurm_database`.
 
 There must be a uniform user and group name space (including UIDs and GIDs) across the cluster,
-see the Slurm_Quick_Start_ Administrator Guide.
+see the `Slurm Quick Start`_ Administrator Guide.
 
 .. _accounting: https://slurm.schedmd.com/accounting.html
 
@@ -78,8 +78,10 @@ possibly organized as a tree::
 
   sacctmgr show associations tree
 
-**NOTE:** There is an order to set up accounting associations. 
-You must define clusters before you add accounts, and you must add accounts before you can add users.
+.. note::
+
+   There is an order to set up accounting associations.
+   You must define clusters before you add accounts, and you must add accounts before you can add users.
 
 .. _Association: https://slurm.schedmd.com/slurm_ug_2012/SUG_Oct2012_DBD.pdf
 
@@ -230,9 +232,9 @@ Modifying user UIDs or group GIDs
 
 If a user's UID is modified in ``/etc/passwd``, 
 or the user's GID is modified in ``/etc/passwd``, 
-the Slurm_ design requires you to restart slurmctld_, see ticket_3575_.
+the Slurm_ design requires you to restart slurmctld_, see `ticket 3575`_.
 
-.. _ticket_3575: https://support.schedmd.com/show_bug.cgi?id=3575
+.. _ticket 3575: https://support.schedmd.com/show_bug.cgi?id=3575
 
 User fairshare
 --------------
@@ -243,7 +245,7 @@ By default users are created with a **raw fairshare** value of 1, see the sshare
 
 .. _sshare: https://slurm.schedmd.com/sshare.html
 
-One may alternatively create or modify users with a non-default fairshare value, see Resource_Limits_ or sacctmgr_:
+One may alternatively create or modify users with a non-default fairshare value, see `Resource Limits <Resource_Limits_>`__ or sacctmgr_:
 
 * **Fairshare=** Integer value used for determining priority.
   Essentially this is the amount of claim this association and it's children have to the above system.
@@ -251,12 +253,14 @@ One may alternatively create or modify users with a non-default fairshare value,
   If Fairshare=parent is set on an account, that account's children will be effectively re-parented for fairshare calculations to the first parent of their parent that is not Fairshare=parent.
   Limits remain the same, only it's fairshare value is affected. 
 
-**NOTE:** The Fairshare=parent definition is inconsistent, since the Multifactor_Priority_Plugin_ says something different:
+.. note::
 
-* If all users in an account is configured with **FairShare=parent** the result is that all the jobs drawing from that account will get the same fairshare priority, based on the accounts total usage.
-  **No additional fairness is added based on users individual usage.**
+   The Fairshare=parent definition is inconsistent, since the `Multifactor Priority Plugin`_ says something different:
 
-.. _Multifactor_Priority_Plugin: https://slurm.schedmd.com/priority_multifactor.html
+   * If all users in an account is configured with **FairShare=parent** the result is that all the jobs drawing from that account will get the same fairshare priority, based on the accounts total usage.
+     **No additional fairness is added based on users individual usage.**
+
+.. _Multifactor Priority Plugin: https://slurm.schedmd.com/priority_multifactor.html
 
 For example::
 
@@ -310,7 +314,7 @@ The account and user associations created above only take effect after you enabl
 
   AccountingStorageEnforce=...
 
-Options for AccountingStorageEnforce_ and the explanation for each are found in slurm.conf_ and the Resource_Limits_ document.
+Options for AccountingStorageEnforce_ and the explanation for each are found in slurm.conf_ and the `Resource Limits <Resource_Limits_>`__ document.
 
 When AccountingStorageEnforce_ is changed, a restart of the slurmctld_ daemon is required (not just a ``scontrol reconfig``). 
 
@@ -329,10 +333,10 @@ Now you can impose user limits, for example::
 
   sacctmgr modify user xxx set GrpTRES=cpu=1000 GrpTRESRunMin=cpu=2000000
 
-Notice: The keyword ``cpu`` **must** be in lower-case, see ticket_4226_ (resolved in Slurm_ 17.02.8).
+Notice: The keyword ``cpu`` **must** be in lower-case, see `ticket 4226`_ (resolved in Slurm_ 17.02.8).
 
 .. _Resource_Limits: https://slurm.schedmd.com/resource_limits.html
-.. _ticket_4226: https://support.schedmd.com/show_bug.cgi?id=4226
+.. _ticket 4226: https://support.schedmd.com/show_bug.cgi?id=4226
 
 Trackable RESources (TRES)
 --------------------------
@@ -353,7 +357,9 @@ Update the QOS_ like this::
 
   sacctmgr update qos high set priority=10 MaxTRESPerUser=cpu=400
 
-The *Quality of Service (QOS) Factor* is defined in the Multifactor_Priority_Plugin_ page as::
+The *Quality of Service (QOS) Factor* is defined in the `Multifactor Priority Plugin`_ page as:
+
+.. code-block:: none
 
   Each QOS can be assigned an integer priority. The larger the number, the greater the job priority will be for jobs that request this QOS. This priority value is then normalized to the highest priority of all the QOS's to become the QOS factor.
 
@@ -402,10 +408,10 @@ The system manager can list_wckeys_ using::
   sacctmgr list wckey cluster=x format=x id=x name=x user=x withdeleted
 
 Enforcement of WCKey_ usage is **optional** and **not required**
-(setting ``AccountingStorageEnforce=wckeys`` in slurm.conf_), see ticket_25422_.
+(setting ``AccountingStorageEnforce=wckeys`` in slurm.conf_), see `ticket 25422`_.
 
 .. _WCKey: https://slurm.schedmd.com/wckey.html
-.. _ticket_25422: https://support.schedmd.com/show_bug.cgi?id=25422
+.. _ticket 25422: https://support.schedmd.com/show_bug.cgi?id=25422
 .. _list_wckeys: https://slurm.schedmd.com/sacctmgr.html#SECTION_LIST/SHOW-WCKey
 
 Accounting information
@@ -446,7 +452,7 @@ See the sacctmgr_ man page `ENTITIES <https://slurm.schedmd.com/sacctmgr.html#lb
     sacctmgr show RunawayJobs
 
   Note: The user **must** respond ``y`` or ``n`` for every job reported,
-  and non-terminal input may cause an infinite loop for Slurm_ prior to 25.05.1 (see ticket_22951_) ! 
+  and non-terminal input may cause an infinite loop for Slurm_ prior to 25.05.1 (see `ticket 22951`_) ! 
 
 * List of database transactions that have occurred during a given time period::
 
@@ -460,7 +466,7 @@ See the sacctmgr_ man page `ENTITIES <https://slurm.schedmd.com/sacctmgr.html#lb
 
     sacctmgr show associations tree
 
-.. _ticket_22951: https://support.schedmd.com/show_bug.cgi?id=22951#c17
+.. _ticket 22951: https://support.schedmd.com/show_bug.cgi?id=22951#c17
 
 Parseable output
 ................
@@ -488,10 +494,10 @@ Slurm job efficiency report (seff)
 ----------------------------------
 
 The ``/usr/bin/seff`` command takes a jobid and reports on the efficiency of that job's cpu and memory utilization (requires Slurm_ 15.08 or later).
-The ``slurm-contribs`` RPM (Slurm_ 17.02 and later, previously ``slurm-seff``) also comes with an ``/usr/bin/smail`` utility that allows for Slurm end-of-job emails to include a ``seff`` report, see ticket_1611_.
+The ``slurm-contribs`` RPM (Slurm_ 17.02 and later, previously ``slurm-seff``) also comes with an ``/usr/bin/smail`` utility that allows for Slurm end-of-job emails to include a ``seff`` report, see `ticket 1611`_.
 This allows users to become aware if they are wasting resources.
 
-.. _ticket_1611: https://support.schedmd.com/show_bug.cgi?id=1611
+.. _ticket 1611: https://support.schedmd.com/show_bug.cgi?id=1611
 
 The ``smail`` utility is invoked automatically to process end-of-job notifications if you add the following to slurm.conf_::
 
@@ -511,18 +517,18 @@ For accounting of GPU usage you must add to the **AccountingStorageTRES** in slu
 
 and restart slurmctld_ so that these new fields are added to the database.
 After editing slurm.conf_ you must distribute this file to all nodes (possibly using Configless Slurm), and do a ``scontrol reconfig``.
-See also the discussion in ticket_12031_.
+See also the discussion in `ticket 12031`_.
 
 Then you can inquire GPU resource usage with the sacct_ **AllocTRES** output, for example for a specific jobid 12345::
 
   sacct -j 12345 -p -X --format=jobid,user,alloctres
 
-.. _ticket_12031: https://support.schedmd.com/show_bug.cgi?id=12031
+.. _ticket 12031: https://support.schedmd.com/show_bug.cgi?id=12031
 
 Nvidia accounting
 .................
 
-For Nvidia_GPUs_ there is an accounting tool built into the nvidia-smi_ command, which gets installed along with the Nvidia_drivers_.
+For `Nvidia GPUs`_ there is an accounting tool built into the nvidia-smi_ command, which gets installed along with the `Nvidia drivers`_.
 View command options with::
 
   nvidia-smi -h
@@ -549,9 +555,9 @@ Now you can report GPU accounting information by, for example::
   nvidia-smi --query-accounted-apps=gpu_name,pid,time,gpu_util,mem_util,max_memory_usage --format=csv
   nvidia-smi --query --display=ACCOUNTING
 
-.. _Nvidia_GPUs: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units
+.. _Nvidia GPUs: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units
 .. _nvidia-smi: https://developer.nvidia.com/nvidia-system-management-interface
-.. _Nvidia_drivers: https://www.nvidia.com/en-us/drivers/unix/
+.. _Nvidia drivers: https://www.nvidia.com/en-us/drivers/unix/
 
 Accounting reports
 ==================

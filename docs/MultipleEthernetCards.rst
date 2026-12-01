@@ -15,9 +15,9 @@ In order to use both ports for increased bandwidth and/or redundancy, Linux must
 You should consult this very nice `overview of the Linux bonding driver <http://linux-net.osdl.org/index.php/Bonding>`_
 and the `Linux Ethernet Bonding Driver HOWTO <http://www.mjmwired.net/kernel/Documentation/networking/bonding.txt>`_.
 The *kernel-doc* RPM also documents port bonding in the file ``/usr/share/doc/kernel-doc-*/Documentation/networking/bonding.txt``
-or in http://www.kernel.org/doc/Documentation/networking/bonding.txt.
+or in https://www.kernel.org/doc/Documentation/networking/bonding.txt.
 
-.. _bonding_Module_Directives: http://www.centos.org/docs/5/html/5.2/Deployment_Guide/s3-modules-bonding-directives.html
+.. _bonding Module Directives: http://www.centos.org/docs/5/html/5.2/Deployment_Guide/s3-modules-bonding-directives.html
 
 Loading the bonding kernel module
 =================================

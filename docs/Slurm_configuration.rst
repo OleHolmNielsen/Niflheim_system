@@ -6,17 +6,17 @@ Slurm configuration
 
 Click on a heading to expand or collapse it, or use the menu bar on the left.
 
-.. _Slurm_Quick_Start: https://slurm.schedmd.com/quickstart_admin.html
+.. _Slurm Quick Start: https://slurm.schedmd.com/quickstart_admin.html
 .. _Slurm: https://www.schedmd.com/
-.. _Slurm_docs: https://slurm.schedmd.com/option
-.. _Slurm_FAQ: https://slurm.schedmd.com/faq.html
-.. _Slurm_download: https://slurm.schedmd.com/download.html
-.. _Slurm_mailing_lists: https://lists.schedmd.com/cgi-bin/dada/mail.cgi/list
-.. _slurm_devel_archive: https://groups.google.com/forum/#!forum/slurm-devel
-.. _Slurm_publications: https://slurm.schedmd.com/publications.html
-.. _Slurm_tutorials: https://slurm.schedmd.com/tutorials.html
-.. _Slurm_bugs: https://support.schedmd.com
-.. _Slurm_man_pages: https://slurm.schedmd.com/man_index.html
+.. _Slurm docs: https://slurm.schedmd.com/option
+.. _Slurm FAQ: https://slurm.schedmd.com/faq.html
+.. _Slurm download: https://slurm.schedmd.com/download.html
+.. _Slurm mailing lists: https://lists.schedmd.com/cgi-bin/dada/mail.cgi/list
+.. _slurm devel archive: https://groups.google.com/forum/#!forum/slurm-devel
+.. _Slurm publications: https://slurm.schedmd.com/publications.html
+.. _Slurm tutorials: https://slurm.schedmd.com/tutorials.html
+.. _Slurm bugs: https://support.schedmd.com
+.. _Slurm man pages: https://slurm.schedmd.com/man_index.html
 
 Jump to our top-level Slurm_ page: :ref:`SLURM` 
 
@@ -26,9 +26,9 @@ Network configuration for Slurm
 There are a lot of components in a Slurm_ cluster that need to be able to communicate with each other.
 Some sites have security requirements that prevent them from opening all communications between the machines and will need to be able to selectively open just the ports that are necessary. 
 
-Read more in the Slurm_ Network_Configuration_Guide_.
+Read more in the Slurm_ `Network Configuration Guide`_.
 
-.. _Network_Configuration_Guide: https://slurm.schedmd.com/network.html
+.. _Network Configuration Guide: https://slurm.schedmd.com/network.html
 
 Slurm configuration and slurm.conf
 ==================================
@@ -42,7 +42,7 @@ When it has been fully tested, then slurm.conf_ must be copied to all other node
 
 It is **mandatory** that the slurm.conf_ file is identical on all nodes in the system!
 
-Consult the Slurm_Quick_Start_ Administrator Guide.
+Consult the `Slurm Quick Start`_ Administrator Guide.
 See also ``man slurm.conf`` or the on-line slurm.conf_ documentation.
 
 .. _slurm.conf: https://slurm.schedmd.com/slurm.conf.html
@@ -82,20 +82,20 @@ The pulled slurmd_ conguration files are stored in this folder::
 Testing configless setup
 ........................
 
-The slurmctld_ server information can preferably be provided in a DNS SRV_record_ for your DNS_zone_,
+The slurmctld_ server information can preferably be provided in a DNS `SRV record`_ for your `DNS zone`_,
 pointing to port 6817 on your slurmctld_ server(s)::
 
   _slurmctld._tcp 3600 IN SRV 10 0 6817 slurm-backup
   _slurmctld._tcp 3600 IN SRV 0 0 6817 slurm-master
  
 Note: The DNS record value TTL=3600 could be anything at all,
-because slurmd_ will only read the DNS SRV_record_ at initial startup and *never* thereafter, see ticket_20462_.
+because slurmd_ will only read the DNS `SRV record`_ at initial startup and *never* thereafter, see `ticket 20462`_.
 
 To verify the DNS setup, install these packages::
 
   dnf install bind-utils hostname
 
-and lookup the SRV_record_ by the dig_ or host_ commands::
+and lookup the `SRV record`_ by the dig_ or host_ commands::
 
   dig +short +search +ndots=2 -t SRV -n _slurmctld._tcp
   host -N 2 -t SRV _slurmctld._tcp
@@ -107,10 +107,10 @@ It is also possible to append the dnsdomainname_ value to lookup the complete FQ
   host -t SRV _slurmctld._tcp.`dnsdomainname`
 
 .. _configless: https://slurm.schedmd.com/configless_slurm.html
-.. _DNS_zone: https://en.wikipedia.org/wiki/Zone_file
-.. _SRV_record: https://en.wikipedia.org/wiki/SRV_record
-.. _Time_to_live: https://en.wikipedia.org/wiki/Time_to_live
-.. _ticket_20462: https://support.schedmd.com/show_bug.cgi?id=20462
+.. _DNS zone: https://en.wikipedia.org/wiki/Zone_file
+.. _SRV record: https://en.wikipedia.org/wiki/SRV_record
+.. _Time to live: https://en.wikipedia.org/wiki/Time_to_live
+.. _ticket 20462: https://support.schedmd.com/show_bug.cgi?id=20462
 .. _FQDN: https://en.wikipedia.org/wiki/Fully_qualified_domain_name
 .. _resolv.conf: https://linux.die.net/man/5/resolv.conf
 .. _dig: https://linux.die.net/man/1/dig
@@ -120,12 +120,12 @@ It is also possible to append the dnsdomainname_ value to lookup the complete FQ
 Add login and submit nodes to slurm.conf
 ........................................
 
-The SLUG 2020 talk (see Slurm_Publications_) *Field Notes 4: From The Frontlines of Slurm Support* by Jason Booth 
+The SLUG 2020 talk (see `Slurm Publications`_) *Field Notes 4: From The Frontlines of Slurm Support* by Jason Booth 
 recommends on slide 31 to run slurmd on all login nodes in configless_ Slurm_ mode::
 
   We generally suggest that you run a slurmd to manage the configs on those nodes that run client commands, including submit or login nodes
 
-The simplest way to achieve this is described in ticket_9832_:
+The simplest way to achieve this is described in `ticket 9832`_:
 
 1. Add the login and submit nodes to slurm.conf_ as default-configured nodes, for example::
 
@@ -153,7 +153,7 @@ The simplest way to achieve this is described in ticket_9832_:
 
      ls -l /run/slurm/conf
 
-.. _ticket_9832: https://support.schedmd.com/show_bug.cgi?id=9832
+.. _ticket 9832: https://support.schedmd.com/show_bug.cgi?id=9832
 
 Delay start of slurmd until InfiniBand/Omni-Path network is up
 -----------------------------------------------------------------
@@ -169,11 +169,11 @@ the NHC_ check is going to fail until the Infiniband_ ports are up.
 Please note that slurmd_ will call NHC_ at startup, if HealthCheckProgram has been configured in slurm.conf_.
 Jobs started by slurmd_ may fail if the Infiniband_ port is not yet up.
 
-We have written some InfiniBand_tools_ to delay the NetworkManager_ ``network-online.target`` for Infiniband_/:ref:`OmniPath` networks
+We have written some `InfiniBand tools`_ to delay the NetworkManager_ ``network-online.target`` for Infiniband_/:ref:`OmniPath` networks
 so that slurmd_ gets started only after **all** networks including Infiniband_ are actually up.
 
 .. _NetworkManager: https://en.wikipedia.org/wiki/NetworkManager
-.. _InfiniBand_tools: https://github.com/OleHolmNielsen/Slurm_tools/tree/master/InfiniBand
+.. _InfiniBand tools: https://github.com/OleHolmNielsen/Slurm_tools/tree/master/InfiniBand
 
 Configuring a custom slurmd service
 -----------------------------------
@@ -218,7 +218,9 @@ In slurm.conf_ it's essential that the important spool directories and the slurm
   SlurmdSpoolDir=/var/spool/slurmd
   StateSaveLocation=/var/spool/slurmctld
 
-**NOTE:** These spool directories must be created manually and owned by user *slurm* (see below), as they are **not** part of the RPM installation.
+.. note::
+
+   These spool directories must be created manually and owned by user *slurm* (see below), as they are **not** part of the RPM installation.
 
 Configure AccountingStorageType in slurm.conf
 ---------------------------------------------
@@ -231,10 +233,10 @@ This basically means that the use of a :ref:`Slurm_database` with a slurmdbd_ se
 
 If AccountingStorageType_ is omitted, or set to the obsolete value *accounting_storage/none* (removed from Slurm_ 23.11),
 then account records are not maintained, meaning that anything related to user accounts will not work!
-See also a discussion in ticket_21398_.
+See also a discussion in `ticket 21398`_.
 
 .. _AccountingStorageType: https://slurm.schedmd.com/slurm.conf.html#OPT_AccountingStorageType
-.. _ticket_21398: https://support.schedmd.com/show_bug.cgi?id=21398
+.. _ticket 21398: https://support.schedmd.com/show_bug.cgi?id=21398
 
 Optional: Configure AccountingStoreFlags
 .........................................
@@ -252,12 +254,14 @@ The sacct_ command can print the batch script of jobs (only if the job used a sc
 
   sacct -j <JobIds> --batch-script
 
-**Warning**: The amount of data sent to the database can easily become very large and possibly exhaust your database space,
-as well as causing long times for database dump and restore operations!
-See the mailing list thread enabling_job_script_archival_ containing some observations:
+.. warning::
 
-* Thus job_env_ ended up being too massive to keep around and so we had to drop them.
-* There is no way to prune out job_script_ or job_env_ right now.
+   The amount of data sent to the database can easily become very large and possibly exhaust your database space,
+   as well as causing long times for database dump and restore operations!
+   See the mailing list thread `enabling job script archival`_ containing some observations:
+
+   * Thus job_env_ ended up being too massive to keep around and so we had to drop them.
+   * There is no way to prune out job_script_ or job_env_ right now.
 
 Notice: From Slurm_ 26.05 there are some new slurmdbd.conf_ options which
 can be used to purge job_script_ or job_env_ entries in the database.
@@ -270,10 +274,10 @@ and ``describe`` the database tables.
 .. _job_script: https://slurm.schedmd.com/slurm.conf.html#OPT_job_script
 .. _job_env: https://slurm.schedmd.com/slurm.conf.html#OPT_job_env
 .. _max_script_size: https://slurm.schedmd.com/slurm.conf.html#OPT_max_script_size
-.. _enabling_job_script_archival: https://groups.google.com/g/slurm-users/c/SF4jWY3lH9A?pli=1
+.. _enabling job script archival: https://groups.google.com/g/slurm-users/c/SF4jWY3lH9A?pli=1
 .. _SchedMD: https://www.schedmd.com/
 .. _MySQL: https://www.mysql.com/
-.. _ticket_23818: https://support.schedmd.com/show_bug.cgi?id=23818
+.. _ticket 23818: https://support.schedmd.com/show_bug.cgi?id=23818
 
 Starting slurm daemons at boot time
 -----------------------------------
@@ -357,7 +361,7 @@ Adding nodes
 ............
 
 According to the scontrol_ man-page, when adding or removing nodes to slurm.conf_, it is necessary to **restart** slurmctld_.
-However, it is also necessary to restart the slurmd_ daemon on all nodes, see ticket_3973_:
+However, it is also necessary to restart the slurmd_ daemon on all nodes, see `ticket 3973`_:
 
 1. Stop slurmctld_
 2. Add/remove nodes in slurm.conf_
@@ -381,7 +385,7 @@ It is also possible to add nodes to slurm.conf_ with a state of **future**::
 
 However, such **future** nodes must not be members of any Slurm_ partition.
 
-.. _ticket_3973: https://support.schedmd.com/show_bug.cgi?id=3973
+.. _ticket 3973: https://support.schedmd.com/show_bug.cgi?id=3973
 .. _slurmd: https://slurm.schedmd.com/slurmd.html
 .. _slurmctld: https://slurm.schedmd.com/slurmctld.html
 
@@ -400,7 +404,7 @@ Documentation about the usage of *Control Groups*:
 * `RHEL9 Understanding control groups
   <https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/monitoring_and_managing_system_status_and_performance/setting-limits-for-applications_monitoring-and-managing-system-status-and-performance>`_.
 
-* Usage of cgroups_ within Slurm_ is described in the Control_Group_ Guide.
+* Usage of cgroups_ within Slurm_ is described in the `Control Group`_ Guide.
 
 * See the cgroup-v2_ documentation.
 
@@ -466,19 +470,22 @@ You may want to configure OOMKillStep_ in slurm.conf_::
 
 Set this parameter to kill the whole step in all the nodes in case an OOM event is triggered in any task of the step.
 This applies to entire allocations but does not apply to the external step. It can be overwritten by the user.
-**NOTE:** This parameter requires the ``task/cgroup`` plugin, cgroup-v2_, and a kernel newer than 4.19. 
-See the discussion in ticket_25478_.
+
+.. note::
+
+   This parameter requires the ``task/cgroup`` plugin, cgroup-v2_, and a kernel newer than 4.19.
+   See the discussion in `ticket 25478`_.
 
 .. _JobAcctGather: https://slurm.schedmd.com/slurm.conf.html#OPT_JobAcctGatherType
 .. _ProctrackType: https://slurm.schedmd.com/slurm.conf.html#OPT_ProctrackType
 .. _cgroups: https://docs.kernel.org/admin-guide/cgroup-v1/cgroups.html
 .. _cgroup-v2: https://docs.kernel.org/admin-guide/cgroup-v2.html
-.. _Control_Group: https://slurm.schedmd.com/cgroups.html
-.. _Control_Group_v2: https://slurm.schedmd.com/cgroup_v2.html
+.. _Control Group: https://slurm.schedmd.com/cgroups.html
+.. _Control Group v2: https://slurm.schedmd.com/cgroup_v2.html
 .. _stat: https://man7.org/linux/man-pages/man1/stat.1.html
 .. _cgroup.conf: https://slurm.schedmd.com/cgroup.conf.html
 .. _OOMKillStep: https://slurm.schedmd.com/slurm.conf.html#OPT_OOMKillStep
-.. _ticket_25478: https://support.schedmd.com/show_bug.cgi?id=25478
+.. _ticket 25478: https://support.schedmd.com/show_bug.cgi?id=25478
 
 Configure task/cgroup plugin 
 ....................................
@@ -526,7 +533,7 @@ You may also consider defining MemSpecLimit_ in slurm.conf_:
   If the ``task/cgroup`` plugin is configured and that plugin constrains memory allocations
   (i.e. ``TaskPlugin=task/cgroup`` in slurm.conf_, plus ``ConstrainRAMSpace=yes`` in cgroup.conf_),
   then Slurm_ compute node daemons (slurmd_ plus slurmstepd_) will be allocated the specified memory limit.
-  The daemons will not be killed if they exhaust the memory allocation (ie. the Out_of_memory_ (OOM) Killer is disabled for the daemon's memory cgroup).
+  The daemons will not be killed if they exhaust the memory allocation (ie. the `Out of memory`_ (OOM) Killer is disabled for the daemon's memory cgroup).
   If the ``task/cgroup`` plugin is not configured, the specified memory will only be unavailable for user allocations. 
 
 See an interesting discussion in `bug 2713 <https://support.schedmd.com/show_bug.cgi?id=2713>`_.
@@ -540,7 +547,7 @@ After distributing the cgroup.conf_ file to all nodes, make a ``scontrol reconfi
 .. _ConstrainDevices: https://slurm.schedmd.com/cgroup.conf.html#OPT_ConstrainDevices
 .. _AllowedSwapSpace: https://slurm.schedmd.com/cgroup.conf.html#OPT_AllowedSwapSpace
 .. _MemSpecLimit: https://slurm.schedmd.com/slurm.conf.html#OPT_MemSpecLimit
-.. _Out_of_memory: https://en.wikipedia.org/wiki/Out_of_memory
+.. _Out of memory: https://en.wikipedia.org/wiki/Out_of_memory
 .. _slurmstepd: https://slurm.schedmd.com/slurmstepd.html
 
 Node Health Check
@@ -549,12 +556,12 @@ Node Health Check
 To insure the health status of Head node and compute nodes, install the *LBNL Node Health Check* (NHC_) package from LBL_.
 The NHC_ releases are in https://github.com/mej/nhc/releases/.
 
-Since NHC_ releases may be far behind, you can also download the NHC_dev_ branch in stead of a release.
+Since NHC_ releases may be far behind, you can also download the `NHC dev`_ branch in stead of a release.
 First install some tools::
 
   dnf install git-core rpm-build make automake
 
-Download the NHC_dev_ branch (currently version 1.5) and follow these steps to create a source tar-ball:
+Download the `NHC dev`_ branch (currently version 1.5) and follow these steps to create a source tar-ball:
 
 .. code-block:: bash
 
@@ -578,7 +585,7 @@ The resulting RPM package may be this version::
   ~/rpmbuild/RPMS/noarch/lbnl-nhc-1.5-0.82.gf8dc.el8.noarch.rpm
 
 .. _NHC: https://github.com/mej/nhc
-.. _NHC_dev: https://github.com/mej/nhc/tree/dev#
+.. _NHC dev: https://github.com/mej/nhc/tree/dev#
 .. _Git: https://en.wikipedia.org/wiki/Git
 .. _LBL: https://www.lbl.gov/
 
@@ -608,7 +615,7 @@ At our site we add the following lines in the NHC_ configuration file ``/etc/nhc
   # Check OmniPath/Infiniband link
   x*.nifl.fysik.dtu.dk  || check_hw_ib 100
 
-The ``export NHC_RM=slurm`` is merely a workaround currently required (August 2025), see issue_165_ and pr_168_.
+The ``export NHC_RM=slurm`` is merely a workaround currently required (August 2025), see `issue 165`_ and `pr 168`_.
 
 If you want to receive E-mail alerts from NHC_, you can add a crontab_ entry to execute the ``nhc-wrapper`` script, see the NHC_ page section *Periodic Execution*.
 
@@ -674,7 +681,7 @@ It may be necessary to force the NHC_ configuration file ``/etc/nhc/nhc.conf`` t
 
   * || export NHC_RM=slurm
 
-This issue still exists in NHC_ 1.5 "dev" version (August 2025), see issue_165_ and pr_168_.
+This issue still exists in NHC_ 1.5 "dev" version (August 2025), see `issue 165`_ and `pr 168`_.
 
 The NHC_ (version 1.4.2) may autodetect ``NHC_RM=pbs`` if the file ``/usr/bin/pbsnodes`` is present (see `issue 20 <https://github.com/mej/nhc/issues/20>`_).
 
@@ -683,8 +690,8 @@ so you have to comment out any lines in ``nhc.conf`` calling ``check_ps_unauth_u
 
 These two bugs should be fixed in NHC_ 1.4.3.
 
-.. _issue_165: https://github.com/mej/nhc/issues/165
-.. _pr_168: https://github.com/mej/nhc/pull/168
+.. _issue 165: https://github.com/mej/nhc/issues/165
+.. _pr 168: https://github.com/mej/nhc/pull/168
 
 RPC rate limiting
 ---------------------
@@ -701,8 +708,10 @@ Enable RPC rate limiting in slurm.conf_ by adding rl_enable_ and other parameter
 
   SlurmctldParameters=rl_enable,rl_refill_rate=10,rl_bucket_size=50,rl_log_freq=10
 
-**NOTE:** After changing ``SlurmctldParameters`` make an ``scontrol reconfig`` to restart slurmctld_.
-See also ticket_18067_.
+.. note::
+
+   After changing ``SlurmctldParameters`` make an ``scontrol reconfig`` to restart slurmctld_.
+   See also `ticket 18067`_.
 
 This allows users to submit a large number of requests in a short period of time, but not a sustained high rate of requests that would add stress to the slurmctld_.
 You can define:
@@ -721,8 +730,8 @@ We have written a small script sratelimit_ for summarizing such log entries.
 
 .. _RPC: https://en.wikipedia.org/wiki/Remote_procedure_call
 .. _sratelimit: https://github.com/OleHolmNielsen/Slurm_tools/blob/master/jobs/sratelimit
-.. _ticket_17835: https://support.schedmd.com/show_bug.cgi?id=17835
-.. _ticket_18067: https://support.schedmd.com/show_bug.cgi?id=18067
+.. _ticket 17835: https://support.schedmd.com/show_bug.cgi?id=17835
+.. _ticket 18067: https://support.schedmd.com/show_bug.cgi?id=18067
 .. _rl_enable: https://slurm.schedmd.com/slurm.conf.html#OPT_rl_enable
 .. _rl_log_freq: https://slurm.schedmd.com/slurm.conf.html#OPT_rl_log_freq=
 
@@ -747,16 +756,16 @@ Notice: Command arguments to ``RebootProgram`` like::
 
   RebootProgram="/sbin/shutdown -r now"
 
-seem to be ignored for Slurm_ 16.05 until 17.02.3, see ticket_3612_.
+seem to be ignored for Slurm_ 16.05 until 17.02.3, see `ticket 3612`_.
 
-.. _ticket_3612: https://support.schedmd.com/show_bug.cgi?id=3612
+.. _ticket 3612: https://support.schedmd.com/show_bug.cgi?id=3612
 
 Timeout options
 ---------------
 
 A number of **Timeout** options may be configured in slurm.conf_.
 
-In ticket_3941_ is discussed the problem of nodes being drained due to the killing of jobs taking too long to complete.
+In `ticket 3941`_ is discussed the problem of nodes being drained due to the killing of jobs taking too long to complete.
 To extend this timeout you can configure the UnkillableStepTimeout_ parameter in slurm.conf_, for example::
 
   UnkillableStepTimeout=180
@@ -768,7 +777,7 @@ If this timeout is reached, the node will also be **drained** with reason *batch
 .. _MessageTimeout: https://slurm.schedmd.com/slurm.conf.html#OPT_MessageTimeout
 .. _UnkillableStepTimeout: https://slurm.schedmd.com/slurm.conf.html#OPT_UnkillableStepTimeout
 .. _UnkillableStepProgram: https://slurm.schedmd.com/slurm.conf.html#OPT_UnkillableStepProgram
-.. _ticket_3941: https://support.schedmd.com/show_bug.cgi?id=3941
+.. _ticket 3941: https://support.schedmd.com/show_bug.cgi?id=3941
 
 ReturnToService option
 ----------------------
@@ -795,13 +804,15 @@ Add a higher value of MaxJobCount_ to slurm.conf_, for example::
 
   MaxJobCount=20000
 
-Another parameter MinJobAge_ in slurm.conf_ may perhaps need modification with a higher MaxJobCount_ value::
+Another parameter MinJobAge_ in slurm.conf_ may perhaps need modification with a higher MaxJobCount_ value:
+
+.. code-block:: none
 
     The minimum age of a completed job before its record is purged from Slurm's active database.
     Set the values of MaxJobCount and to insure the slurmctld daemon does not exhaust its memory or other resources.
     The default value is 300 seconds. 
 
-In addition, it may be a good idea use sacctmgr_ to configure MaxSubmitJobs_ and MaxJobs_ resource_limits_ for user associations or QOSes, for example::
+In addition, it may be a good idea use sacctmgr_ to configure MaxSubmitJobs_ and MaxJobs_ `resource limits`_ for user associations or QOSes, for example::
 
   sacctmgr modify user where name=<username> set MaxJobs=100 MaxSubmitJobs=500
 
@@ -809,24 +820,24 @@ In addition, it may be a good idea use sacctmgr_ to configure MaxSubmitJobs_ and
 .. _MinJobAge: https://slurm.schedmd.com/slurm.conf.html#OPT_MinJobAge
 .. _MaxSubmitJobs: https://slurm.schedmd.com/sacctmgr.html#OPT_MaxSubmitJobs
 .. _MaxJobs: https://slurm.schedmd.com/sacctmgr.html#OPT_MaxJobs
-.. _resource_limits: https://slurm.schedmd.com/resource_limits.html
+.. _resource limits: https://slurm.schedmd.com/resource_limits.html
 .. _sacctmgr: https://slurm.schedmd.com/sacctmgr.html
 
 Job arrays
 ----------
 
-The job_arrays_ offer a mechanism for submitting and managing collections of similar jobs quickly and easily;
-job_arrays_ with millions of tasks can be submitted in milliseconds (subject to configured size limits).
+The `job arrays <job_arrays_>`__ offer a mechanism for submitting and managing collections of similar jobs quickly and easily;
+`job arrays <job_arrays_>`__ with millions of tasks can be submitted in milliseconds (subject to configured size limits).
 
-A slurm.conf_ configuration parameter MaxArraySize_ controls the maximum job_arrays_ size. 
-Be mindful about the value of MaxArraySize_ as job_arrays_ offer an easy way for users to submit large numbers of jobs very quickly.
+A slurm.conf_ configuration parameter MaxArraySize_ controls the maximum `job arrays <job_arrays_>`__ size. 
+Be mindful about the value of MaxArraySize_ as `job arrays <job_arrays_>`__ offer an easy way for users to submit large numbers of jobs very quickly.
 
 However, note that the slurm.conf_ parameter MaxJobCount_ explains::
 
   NOTE: Each task of a job array counts as one job even though they will not occupy separate job records until modified or initiated.
 
-As explained above it is a good idea to configure MaxSubmitJobs_ and MaxJobs_ resource_limits_
-to prevent job_arrays_ from filling up the job queue.
+As explained above it is a good idea to configure MaxSubmitJobs_ and MaxJobs_ `resource limits`_
+to prevent `job arrays <job_arrays_>`__ from filling up the job queue.
 
 .. _job_arrays: https://slurm.schedmd.com/job_array.html
 .. _MaxArraySize: https://slurm.schedmd.com/slurm.conf.html#OPT_MaxArraySize
@@ -876,9 +887,11 @@ see these papers:
 * `RAPL (Running Average Power Limit) driver <https://lwn.net/Articles/545745/>`_.
 * `Running Average Power Limit – RAPL <https://01.org/blogs/2014/running-average-power-limit-%E2%80%93-rapl>`_.
 
-**Notice:** Please beware that the power monitoring may or may not cover entire compute node cabinets and other infrastructure!
-For example, the RAPL_ method described below monitors CPUs and RAM only, 
-and does not cover other power usage within the node such as GPUs, motherboard, fans, power supplies, PCIe network and storage adapters.
+.. note::
+
+   Please beware that the power monitoring may or may not cover entire compute node cabinets and other infrastructure!
+   For example, the RAPL_ method described below monitors CPUs and RAM only, 
+   and does not cover other power usage within the node such as GPUs, motherboard, fans, power supplies, PCIe network and storage adapters.
 
 With Slurm_ several *AcctGatherEnergyType* types are defined in the slurm.conf_ manual page.
 RAPL_ data gathering can be enabled in Slurm_ by::
@@ -895,7 +908,7 @@ Building IPMI power monitoring into Slurm
 .........................................
 
 Many types of *Baseboard Management Controllers* (BMC_) permit the reading of power consumption values using the IPMI_ DCMI_ extensions.
-Note that Slurm_ ``version 23.02.7 (or later)`` should be used for correct functionality, see ticket_17639_.
+Note that Slurm_ ``version 23.02.7 (or later)`` should be used for correct functionality, see `ticket 17639`_.
 
 Install the FreeIPMI_ prerequisite packages **version 1.6.12 or later** on the Slurm_ RPM-building server.
 FreeIPMI_ version 1.6.14 is available with RockyLinux_ and AlmaLinux_ (EL8) 8.10::
@@ -915,7 +928,7 @@ Note that the Slurm_ `quickstart admin guide <https://slurm.schedmd.com/quicksta
 
   IPMI Energy Consumption: The acct_gather_energy/ipmi accounting plugin will be built if the freeipmi development library is present.
 
-See also the discussion about IPMI_ *Data Center Manageability Interface* (DCMI_) in bug ticket_17704_.
+See also the discussion about IPMI_ *Data Center Manageability Interface* (DCMI_) in bug `ticket 17704`_.
 
 You can check if Slurm_ has been built with the **acct_gather_energy/ipmi** accounting plugin,
 and verify that the ``libfreeipmi.so.*`` library file is also available on the system::
@@ -928,8 +941,8 @@ and verify that the ``libfreeipmi.so.*`` library file is also available on the s
   -rwxr-xr-x 1 root root 5469832 Apr  6 17:05 /usr/lib64/libfreeipmi.so.17.2.12
 
 
-.. _ticket_17639: https://support.schedmd.com/show_bug.cgi?id=17639
-.. _ticket_17704: https://support.schedmd.com/show_bug.cgi?id=17704
+.. _ticket 17639: https://support.schedmd.com/show_bug.cgi?id=17639
+.. _ticket 17704: https://support.schedmd.com/show_bug.cgi?id=17704
 .. _RockyLinux: https://www.rockylinux.org
 .. _AlmaLinux: https://www.almalinux.org
 .. _BMC: https://www.techopedia.com/definition/15941/baseboard-management-controller-bmc
@@ -938,11 +951,11 @@ and verify that the ``libfreeipmi.so.*`` library file is also available on the s
 Using IPMI power monitoring (from Slurm 23.02.7)
 ................................................
 
-**IMPORTANT**:
+.. important::
 
-* The *acct_gather_energy/ipmi* plugin should **not be used** with Slurm_ prior to 23.02.7!
-  The reason is that this plugin has a bug where file descriptors in slurmd_ are not closed when making IPMI_ DCMI_ library calls.
-  This issue was fixed in ticket_17639_ starting with Slurm_ 23.02.7.
+   * The *acct_gather_energy/ipmi* plugin should **not be used** with Slurm_ prior to 23.02.7!
+     The reason is that this plugin has a bug where file descriptors in slurmd_ are not closed when making IPMI_ DCMI_ library calls.
+     This issue was fixed in `ticket 17639`_ starting with Slurm_ 23.02.7.
 
 On each type of compute node to be monitored, test whether the power values can be read by the commands::
 
@@ -959,7 +972,7 @@ At the same time you must configure the acct_gather.conf_ file in ``/etc/slurm/`
   EnergyIPMIPowerSensors=Node=DCMI
   EnergyIPMIFrequency=30
 
-However, **avoid** the ``EnergyIPMICalcAdjustment`` parameter in acct_gather.conf_, see ticket_20207_ Comment 26.
+However, **avoid** the ``EnergyIPMICalcAdjustment`` parameter in acct_gather.conf_, see `ticket 20207`_ Comment 26.
 
 Set also this slurm.conf_ parameter, where example values may be::
 
@@ -971,7 +984,7 @@ as described in the manual page::
   The default  value  for  all other intervals is 0.
   Smaller (non-zero) values have a greater impact upon job performance, but a value of 30 seconds is not likely to be noticeable for applications having less than 10,000 tasks.
 
-The ``JobAcctGatherFrequency`` should be >= ``EnergyIPMIFrequency``, see ticket_20207_.
+The ``JobAcctGatherFrequency`` should be >= ``EnergyIPMIFrequency``, see `ticket 20207`_.
 
 * **IMPORTANT**:
 
@@ -989,18 +1002,20 @@ As a test you can monitor some power values as shown in the section below.
 
 .. _DCMI: https://www.gnu.org/software/freeipmi/manpages/man8/ipmi-dcmi.8.html
 .. _FreeIPMI: https://www.gnu.org/software/freeipmi/
-.. _ticket_20207: https://support.schedmd.com/show_bug.cgi?id=20207#c26
+.. _ticket 20207: https://support.schedmd.com/show_bug.cgi?id=20207#c26
 
 Energy accounting of individual jobs
 ........................................
 
 When power monitoring has been enabled as shown above,
 it becomes possible to make **energy accounting of individual jobs**.
-The accounting command sacct_ command has an output field ``ConsumedEnergyRaw`` that can be specified using the ``--format`` option::
+The accounting command sacct_ command has an output field ``ConsumedEnergyRaw`` that can be specified using the ``--format`` option:
+
+.. code-block:: none
 
   ConsumedEnergyRaw: Total energy consumed by all tasks in a job, in joules.  Note: Only in the case of an exclusive job allocation does this value reflect the job's real energy consumption.
 
-However, job energy accounting is not fully reliable as of Slurm_ 23.11.8 (July 2024) due to a number of issues in slurmd_ that are tracked in ticket_20207_, 
+However, job energy accounting is not fully reliable as of Slurm_ 23.11.8 (July 2024) due to a number of issues in slurmd_ that are tracked in `ticket 20207`_, 
 see the list of issues in Comment 31.
 
 Note: Joule_ is the unit of energy equal to the power in Watt_ multiplied by time.
@@ -1027,7 +1042,9 @@ which is what has been implemented by Slurm_.
 The ``scontrol show node`` will report zero values for ``CurrentWatts`` and ``AveWatts`` for such nodes (note the definition of Watt_).
 
 For nodes which do not support the IPMI_ DCMI_ extensions,
-some error messages may be logged to ``slurmd.log``::
+some error messages may be logged to ``slurmd.log``:
+
+.. code-block:: none
 
   error: _get_joules_task: can't get info from slurmd
   error: slurm_get_node_energy: Zero Bytes were transmitted or received
@@ -1047,12 +1064,12 @@ Note the definition of Watt_ .
 
 Notice some potentially incorrect power and CPU load values:
 
-* ticket_17759_: ``scontrol show node`` shows *CurrentWatts* and *CPULoad* greater than zero for nodes that are powered off (fixed in Slurm_ 23.11).
+* `ticket 17759`_: ``scontrol show node`` shows *CurrentWatts* and *CPULoad* greater than zero for nodes that are powered off (fixed in Slurm_ 23.11).
 
-* Beware that the Slurm_ ticket_9956_ states: *RAPL plugin: incorrect \*Watts and ConsumedEnergy values*.
+* Beware that the Slurm_ `ticket 9956`_ states: *RAPL plugin: incorrect \*Watts and ConsumedEnergy values*.
 
-.. _ticket_17759: https://support.schedmd.com/show_bug.cgi?id=17759
-.. _ticket_9956: https://support.schedmd.com/show_bug.cgi?id=9956
+.. _ticket 17759: https://support.schedmd.com/show_bug.cgi?id=17759
+.. _ticket 9956: https://support.schedmd.com/show_bug.cgi?id=9956
 
 A convenient script showpower_ is available for printing node power values as well as the total/average for sets of nodes with 1 line per node::
 
@@ -1109,10 +1126,10 @@ Slurm_ provides an integrated power_save_ mechanism for powering down idle nodes
 Nodes that remain idle for a configurable period of time can be placed in a power saving mode, which can reduce power consumption or fully power down the node.
 The nodes will be restored to normal operation once work is assigned to them. 
 
-We describe the power_save_ configuration in the Slurm_cloud_bursting_ page section on :ref:`configuring-slurm-conf-for-power-saving`.
+We describe the power_save_ configuration in the `Slurm cloud bursting`_ page section on :ref:`configuring-slurm-conf-for-power-saving`.
 
 .. _power_save: https://slurm.schedmd.com/power_save.html
-.. _Slurm_cloud_bursting: https://wiki.fysik.dtu.dk/Niflheim_system/Slurm_cloud_bursting
+.. _Slurm cloud bursting: https://wiki.fysik.dtu.dk/Niflheim_system/Slurm_cloud_bursting
 
 PrivateData hiding of information
 --------------------------------------
@@ -1144,7 +1161,9 @@ Create the (Linux default) accounting file::
   touch /var/log/slurm/slurm_jobacct.log /var/log/slurm/slurm_jobcomp.log
   chown slurm: /var/log/slurm/slurm_jobacct.log /var/log/slurm/slurm_jobcomp.log
 
-**NOTICE:** If you plan to enable job accounting, it is mandatory to configure the database and accounting as explained in the :ref:`Slurm_accounting` page.
+.. note::
+
+   If you plan to enable job accounting, it is mandatory to configure the database and accounting as explained in the :ref:`Slurm_accounting` page.
 
 slurmctld daemon
 ----------------
@@ -1195,8 +1214,10 @@ For example a node may be defined as::
 
   NodeName=test001 Boards=1 SocketsPerBoard=2 CoresPerSocket=2 ThreadsPerCore=1 RealMemory=8010 TmpDisk=32752 Feature=xeon
 
-**Warning:** You should configure the *RealMemory* value slightly less than what is reported by ``slurmd -C``,
-because kernel upgrades may give a slightly lower *RealMemory* value in the future and cause problems with the node's health status.
+.. warning::
+
+   You should configure the *RealMemory* value slightly less than what is reported by ``slurmd -C``,
+   because kernel upgrades may give a slightly lower *RealMemory* value in the future and cause problems with the node's health status.
 
 For recent Xeon and EPYC CPUs, the *Sub NUMA Cluster* (SNC_) BIOS setting has been shown to improve performance, see
 `BIOS characterization for HPC with Intel Cascade Lake processors <https://www.dell.com/support/kbdoc/da-dk/000176921/bios-characterization-for-hpc-with-intel-cascade-lake-processors>`_.
@@ -1224,29 +1245,29 @@ Kernel configuration
 
 It is recommended to consider some of the default limits in the Linux kernel.
 
-The High_Throughput_Computing_Administration_Guide_ contains Slurm_ administrator information specifically for high throughput computing, namely the execution of many short jobs.
-See also the Large_Cluster_Administration_Guide_.
+The `High Throughput Computing Administration Guide`_ contains Slurm_ administrator information specifically for high throughput computing, namely the execution of many short jobs.
+See also the `Large Cluster Administration Guide`_.
 
 If configurations in ``/etc/sysctl.conf`` are updated, you need to run::
 
   sysctl -p
 
-.. _High_Throughput_Computing_Administration_Guide: https://slurm.schedmd.com/high_throughput.html
-.. _Large_Cluster_Administration_Guide: https://slurm.schedmd.com/big_sys.html
+.. _High Throughput Computing Administration Guide: https://slurm.schedmd.com/high_throughput.html
+.. _Large Cluster Administration Guide: https://slurm.schedmd.com/big_sys.html
 
 Configure ARP cache for large networks
 ......................................
 
 If the number of network devices (including cluster nodes, BMC_ s, servers, switches, etc.) approaches or exceeds the value ``512``,
-you must consider the Linux kernel's limited dynamic ARP_Cache_ size, see the arp_command_ manual page.
+you must consider the Linux kernel's limited dynamic `ARP Cache`_ size, see the `arp command`_ manual page.
 
-ARP_ (*Address Resolution Protocol*) is the Linux kernel’s mapping between IP_address_ (such as 10.1.2.3) and Ethernet_ MAC_address_ (such as *00:08:02:8E:05:F2*).
-If the soft maximum number of entries to keep in the ARP_Cache_, ``gc_thresh2=512``, is exceeded, the kernel will try to remove ARP_Cache_ entries by a garbage collection process.
+ARP_ (*Address Resolution Protocol*) is the Linux kernel’s mapping between `IP address`_ (such as 10.1.2.3) and Ethernet_ `MAC address`_ (such as *00:08:02:8E:05:F2*).
+If the soft maximum number of entries to keep in the `ARP Cache`_, ``gc_thresh2=512``, is exceeded, the kernel will try to remove `ARP Cache`_ entries by a garbage collection process.
 This is going to hit you in terms of sporadic loss of connectivitiy between pairs of nodes.
-No garbage collection will take place if the ARP_Cache_ has fewer than ``gc_thresh1=128`` entries, so you should be safe if your network is smaller than this number.
+No garbage collection will take place if the `ARP Cache`_ has fewer than ``gc_thresh1=128`` entries, so you should be safe if your network is smaller than this number.
 Documentation is in the kernel page for `ip-sysctl <https://docs.kernel.org/next/networking/ip-sysctl.html>`_.
 
-The best solution to this ARP_Cache_ trashing problem is to increase the kernel's ARP_Cache_ garbage collection (gc) parameters by adding these lines to ``/etc/sysctl.conf``::
+The best solution to this `ARP Cache`_ trashing problem is to increase the kernel's `ARP Cache`_ garbage collection (gc) parameters by adding these lines to ``/etc/sysctl.conf``::
 
   # Don't allow the arp table to become bigger than(clusters containing 1024 nodes or more). this
   net.ipv4.neigh.default.gc_thresh3 = 4096
@@ -1260,22 +1281,22 @@ The best solution to this ARP_Cache_ trashing problem is to increase the kernel'
   # ARP cache entry timeout
   net.ipv4.neigh.default.gc_stale_time = 3600
 
-Display the current ARP_Cache_ values by::
+Display the current `ARP Cache`_ values by::
 
   sysctl net.ipv4.neigh.default
 
 You may also consider increasing the SOMAXCONN_ limit
-(see Large_Cluster_Administration_Guide_)::
+(see `Large Cluster Administration Guide`_)::
 
   # Limit of socket listen() backlog, known in userspace as SOMAXCONN
   net.core.somaxconn = 2048
 
 .. _Ethernet: https://en.wikipedia.org/wiki/Ethernet
-.. _IP_address: https://en.wikipedia.org/wiki/IP_address
+.. _IP address: https://en.wikipedia.org/wiki/IP_address
 .. _ARP: https://en.wikipedia.org/wiki/Address_Resolution_Protocol
-.. _ARP_Cache: https://en.wikipedia.org/wiki/ARP_cache
-.. _MAC_address: https://en.wikipedia.org/wiki/MAC_address
-.. _arp_command: https://man7.org/linux/man-pages/man8/arp.8.html
+.. _ARP Cache: https://en.wikipedia.org/wiki/ARP_cache
+.. _MAC address: https://en.wikipedia.org/wiki/MAC_address
+.. _arp command: https://man7.org/linux/man-pages/man8/arp.8.html
 .. _SOMAXCONN: https://docs.kernel.org/networking/ip-sysctl.html?highlight=net+core+somaxconn
 
 .. _configure_maximum_number_of_open_files:
@@ -1364,13 +1385,13 @@ Features include:
   Access is granted to root, any user with an Slurm-launched job currently running on the node, or any user who has allocated resources on the node according to the Slurm.
 
 Usage of pam_slurm_adopt_ is described in the source files pam_slurm_adopt_.
-There is also a nice description in ticket_4098_.
-Documentation of pam_slurm_adopt_ is discussed in ticket_3567_.
+There is also a nice description in `ticket 4098`_.
+Documentation of pam_slurm_adopt_ is discussed in `ticket 3567`_.
 
 The PAM usage of, for example, ``/etc/pam.d/system-auth`` on RHEL and clones is configured through the authconfig_ command.
 
-.. _ticket_4098: https://support.schedmd.com/show_bug.cgi?id=4098
-.. _ticket_3567: https://support.schedmd.com/show_bug.cgi?id=3567
+.. _ticket 4098: https://support.schedmd.com/show_bug.cgi?id=4098
+.. _ticket 3567: https://support.schedmd.com/show_bug.cgi?id=3567
 .. _pam_slurm_adopt: https://slurm.schedmd.com/pam_slurm_adopt.html
 .. _pam: https://github.com/SchedMD/slurm/tree/master/contribs/pam
 .. _pam_slurm: https://slurm.schedmd.com/faq.html#pam
@@ -1380,8 +1401,10 @@ The PAM usage of, for example, ``/etc/pam.d/system-auth`` on RHEL and clones is 
 Configure PrologFlags
 .....................
 
-**Warning: Do NOT** configure ``UsePAM=1`` in slurm.conf_ (this advice can be found on the net).
-Please see ticket_4098_ (comment 3).
+.. warning::
+
+   **Do NOT** configure ``UsePAM=1`` in slurm.conf_ (this advice can be found on the net).
+   Please see `ticket 4098`_ (comment 3).
 
 You need to configure slurm.conf_ with::
 
@@ -1392,17 +1415,17 @@ Reconfigure the slurmctld_ service::
 
   scontrol reconfigure
 
-This can be done while the cluster is in production, see ticket_4098_ (comment 3).
+This can be done while the cluster is in production, see `ticket 4098`_ (comment 3).
 
 PAM configuration
 .................
 
-**Warnings:** 
+.. warning::
 
-* First make the ``PrologFlags=contain`` configuration described above.
-* **DO NOT** configure ``UsePAM=1`` in slurm.conf_!
-* Reconfiguration of the PAM setup should only be done on compute nodes that can't run jobs (for example, drained nodes).
-* You should only configure this on Slurm_ 17.02.2 or later.
+   * First make the ``PrologFlags=contain`` configuration described above.
+   * **DO NOT** configure ``UsePAM=1`` in slurm.conf_!
+   * Reconfiguration of the PAM setup should only be done on compute nodes that can't run jobs (for example, drained nodes).
+   * You should only configure this on Slurm_ 17.02.2 or later.
 
 First make sure that you have installed this Slurm_ package::
 
@@ -1519,11 +1542,13 @@ There are several possible solutions discussed below.
 The namespace/tmpfs (renamed from job_container/tmpfs) plugin
 ......................................................................
 
-**Note:** From Slurm_ `25.11 <https://github.com/SchedMD/slurm/blob/slurm-25.11/RELEASE_NOTES.md#configuration-changes>`_
-the ``JobContainerType`` has been renamed as ``NamespaceType``.
+.. note::
 
-There is a `tmpfs_jobcontainer FAQ <https://slurm.schedmd.com/faq.html#tmpfs_jobcontainer>`_ as well as ticket_11183_ and ticket_11135_ for further details.
-The namespace_plugins_ uses Linux_namespaces_.
+   From Slurm_ `25.11 <https://github.com/SchedMD/slurm/blob/slurm-25.11/RELEASE_NOTES.md#configuration-changes>`_
+   the ``JobContainerType`` has been renamed as ``NamespaceType``.
+
+There is a `tmpfs_jobcontainer FAQ <https://slurm.schedmd.com/faq.html#tmpfs_jobcontainer>`_ as well as `ticket 11183`_ and `ticket 11135`_ for further details.
+The namespace_plugins_ uses `Linux namespaces`_.
 
 The slurm.conf_ must be configured for the namespace_plugins_::
 
@@ -1539,11 +1564,12 @@ The job_container.conf_ configuration file ``/etc/slurm/job_container.conf`` mus
   AutoBasePath=true
   BasePath=/scratch Dirs=/tmp,/var/tmp,/dev/shm Shared=true
 
-**NOTE:** 
-NFS automount and ``job_container/tmpfs`` did not play well together prior to Slurm_ 23.02:
-If a directory does not exist *when the tmpfs is created*, then that directory cannot be accessed by the job, see ticket_14344_ and ticket_12567_.
-The issue has been resolved in Slurm_ 23.02 according to ticket_12567_.
-It is **important** to use the new 23.02 option ``Shared=true`` since it enables using autofs_ on the node. 
+.. note::
+
+   NFS automount and ``job_container/tmpfs`` did not play well together prior to Slurm_ 23.02:
+   If a directory does not exist *when the tmpfs is created*, then that directory cannot be accessed by the job, see `ticket 14344`_ and `ticket 12567`_.
+   The issue has been resolved in Slurm_ 23.02 according to `ticket 12567`_.
+   It is **important** to use the new 23.02 option ``Shared=true`` since it enables using autofs_ on the node. 
 
 .. _namespace_plugins: https://slurm.schedmd.com/namespace.html
 .. _job_container_tmpfs: https://slurm.schedmd.com/faq.html#tmpfs_jobcontainer
@@ -1613,7 +1639,7 @@ You can build a customized RPM package for the auto_tmpdir_ plugin:
 
   * If the ``plugstack.conf`` file is installed on a submit/login or compute node, it is **mandatory** that all plugins listed in the file are actually installed as well,
     otherwise user commands or slurmd_ will fail with errors.
-    See a discussion in ticket_14483_.
+    See a discussion in `ticket 14483`_.
 
 * **Quickly restart** the slurmd_ service on **all compute nodes** to actually activate the ``/etc/slurm/plugstack.conf`` feature::
 
@@ -1624,18 +1650,18 @@ You can build a customized RPM package for the auto_tmpdir_ plugin:
 
     Note: Plugins loaded in slurmd context persist for the entire time slurmd is running, so if configuration is changed or plugins are updated, slurmd must be restarted for the changes to take effect. 
 
-* For information about Linux_namespaces_ currently mounted on the compute nodes use::
+* For information about `Linux namespaces`_ currently mounted on the compute nodes use::
 
     lsns -t mnt
 
 .. _auto_tmpdir: https://github.com/University-of-Delaware-IT-RCI/auto_tmpdir 
 .. _autofs: https://wiki.archlinux.org/title/autofs
-.. _ticket_11183: https://support.schedmd.com/show_bug.cgi?id=11183
-.. _ticket_11135: https://support.schedmd.com/show_bug.cgi?id=11135
-.. _ticket_14344: https://support.schedmd.com/show_bug.cgi?id=14344
-.. _ticket_12567: https://support.schedmd.com/show_bug.cgi?id=12567
-.. _ticket_14483: https://support.schedmd.com/show_bug.cgi?id=14483
-.. _Linux_namespaces: https://en.wikipedia.org/wiki/Linux_namespaces
+.. _ticket 11183: https://support.schedmd.com/show_bug.cgi?id=11183
+.. _ticket 11135: https://support.schedmd.com/show_bug.cgi?id=11135
+.. _ticket 14344: https://support.schedmd.com/show_bug.cgi?id=14344
+.. _ticket 12567: https://support.schedmd.com/show_bug.cgi?id=12567
+.. _ticket 14483: https://support.schedmd.com/show_bug.cgi?id=14483
+.. _Linux namespaces: https://en.wikipedia.org/wiki/Linux_namespaces
 .. _SPANK: https://slurm.schedmd.com/spank.html
 .. _CMake: https://cmake.org/
 
@@ -1670,7 +1696,7 @@ some additional configuration is required:
    The DNS must be set up so that the login node can resolve all compute node hostnames.
    Test this by pinging a nodename.
 
-3. The login node firewall must be opened as described in login_node_firewall_.
+3. The login node firewall must be opened as described in `login node firewall <login_node_firewall_>`__.
 
 For example, to launch an interactive job and get a shell with srun_ on the compute node use the salloc_ command::
 
@@ -1697,23 +1723,23 @@ rather than in a temporary file under TmpFS (see namespace_plugins_)::
 
   X11Parameters=home_xauthority
 
-You may want to check ticket_18492_ and ticket_22034_ for an issue with X11_ forwarding.
+You may want to check `ticket 18492`_ and `ticket 22034`_ for an issue with X11_ forwarding.
 
 Note that X11_ uses TCP_ as its transport protocol.
 The well known TCP_ ports for X11_ are 6000-6063: typically the port number used is 6000 plus the server/display number. 
 
 .. _X11: https://en.wikipedia.org/wiki/X_Window_System
 .. _X11Parameters: https://slurm.schedmd.com/slurm.conf.html#OPT_X11Parameters
-.. _ticket_22034: https://support.schedmd.com/show_bug.cgi?id=22034
-.. _ticket_18492: https://support.schedmd.com/show_bug.cgi?id=18492
+.. _ticket 22034: https://support.schedmd.com/show_bug.cgi?id=22034
+.. _ticket 18492: https://support.schedmd.com/show_bug.cgi?id=18492
 
 Bash command completion for Slurm
 ==================================
 
-The Bash_ shell includes a Command_line_completion_ feature, see:
+The Bash_ shell includes a `Command line completion`_ feature, see:
 
-* bash_command_completion_ tutorial.
-* Programmable_Completion_Builtins_ manual page.
+* `bash command completion`_ tutorial.
+* `Programmable Completion Builtins`_ manual page.
 * bash-completion_ source on GitHub.
 
 On EL8/EL9 Linux enable this feature by::
@@ -1721,7 +1747,7 @@ On EL8/EL9 Linux enable this feature by::
   dnf install bash-completion
 
 Slurm_ includes a slurm_completion_help_ script which offers completion for user commands like squeue_, sbatch_ etc.,
-which is installed by the ``slurm`` package starting from Slurm_ 24.11 (see ticket_20932_).
+which is installed by the ``slurm`` package starting from Slurm_ 24.11 (see `ticket 20932`_).
 The installed file is ``/usr/share/bash-completion/completions/slurm_completion.sh``.
 
 To enable the slurm_completion_help_ script on Slurm_ 24.05 or older,
@@ -1732,26 +1758,26 @@ When upgrading to Slurm_ 24.11 (or later), remember to remove the file again::
 
 .. _squeue: https://slurm.schedmd.com/squeue.html
 .. _Bash: https://en.wikipedia.org/wiki/Bash_(Unix_shell)
-.. _Command_line_completion: https://en.wikipedia.org/wiki/Command-line_completion
-.. _bash_command_completion: https://www.gnu.org/software/gnuastro/manual/html_node/Bash-TAB-completion-tutorial.html
+.. _Command line completion: https://en.wikipedia.org/wiki/Command-line_completion
+.. _bash command completion: https://www.gnu.org/software/gnuastro/manual/html_node/Bash-TAB-completion-tutorial.html
 .. _bash-completion: https://github.com/scop/bash-completion
-.. _Programmable_Completion_Builtins: https://www.gnu.org/software/bash/manual/html_node/Programmable-Completion-Builtins.html
+.. _Programmable Completion Builtins: https://www.gnu.org/software/bash/manual/html_node/Programmable-Completion-Builtins.html
 .. _slurm_completion_help: https://github.com/SchedMD/slurm/tree/master/contribs/slurm_completion_help
 .. _slurm_completion.sh: https://github.com/SchedMD/slurm/blob/master/contribs/slurm_completion_help/slurm_completion.sh
-.. _ticket_20932: https://support.schedmd.com/show_bug.cgi?id=20932
+.. _ticket 20932: https://support.schedmd.com/show_bug.cgi?id=20932
 
 Configure Prolog and Epilog scripts
 ===================================
 
 It may be necessary to execute Prolog_ and/or Epilog_ scripts on the compute nodes when slurmd_ executes a task step (by default none are executed),
-see the Prolog_and_Epilog_Guide_.
+see the `Prolog and Epilog Guide`_.
 In the slurm.conf_ manual page a number of Prolog_ and Epilog_ parameters are described, for example:
 
 * Prolog_ 
 
   Pathname of a program for the slurmd_ to execute whenever it is asked to run a job step from a new job allocation.
   If it is not an absolute path name (i.e. it does not start with a slash), it will be searched for in the same directory as the slurm.conf_ file.
-  A glob_pattern_ may also be used to specify more than one program to run (e.g. ``/etc/slurm/prolog.d/*``).
+  A `glob pattern`_ may also be used to specify more than one program to run (e.g. ``/etc/slurm/prolog.d/*``).
   When more than one prolog script is configured, they are executed in reverse alphabetical order (z-a -> Z-A -> 9-0).
   The slurmd_ executes the prolog before starting the first job step.
   The Prolog_ script or scripts may be used to purge files, enable user login, etc.
@@ -1759,7 +1785,7 @@ In the slurm.conf_ manual page a number of Prolog_ and Epilog_ parameters are de
   Any configured script is expected to complete execution quickly (in less time than MessageTimeout_).
   If the Prolog_ fails (returns a non-zero exit code), this will result in the node being set to a DRAIN state and the job being requeued.
   The job will be placed in a held state, unless nohold_on_prolog_fail_ is configured in SchedulerParameters_.
-  See Prolog_and_Epilog_Scripts_ for more information.
+  See `Prolog and Epilog Scripts`_ for more information.
 
   NOTE: It is possible to configure multiple prolog scripts by including this option on multiple lines. 
 
@@ -1779,18 +1805,22 @@ In the slurm.conf_ manual page a number of Prolog_ and Epilog_ parameters are de
 
   Fully qualified pathname of a program to be execute as the slurm job's owner after termination of each task. See TaskProlog_ for execution order details. 
 
-**NOTE:** Prior to Slurm_ 25.11 the TaskProlog_ and TaskEpilog_ files in ``/etc/slurm/`` are **not distributed** in configless_ mode.
-This has now been implemented in 25.11 (see ticket_23523_).
+.. note::
 
-**WARNING:** The Prolog_ or TaskProlog_ programs could potentially fail if 1) the file isn't found,
-2) the file doesn't have the executable bit set, 3) the program has an error which causes it to exit with a non-zero exit code.
-A Prolog_ error will cause the above mentioned DRAIN and requeueing.
-A TaskProlog_ error will cause the job to be cancelled.
+   Prior to Slurm_ 25.11 the TaskProlog_ and TaskEpilog_ files in ``/etc/slurm/`` are **not distributed** in configless_ mode.
+   This has now been implemented in 25.11 (see `ticket 23523`_).
+
+.. warning::
+
+   The Prolog_ or TaskProlog_ programs could potentially fail if 1) the file isn't found,
+   2) the file doesn't have the executable bit set, 3) the program has an error which causes it to exit with a non-zero exit code.
+   A Prolog_ error will cause the above mentioned DRAIN and requeueing.
+   A TaskProlog_ error will cause the job to be cancelled.
 
 See also the parameters PrologEpilogTimeout_ PrologTimeout_ EpilogTimeout_ PrologFlags_ SrunProlog_ SrunEpilog_.
 
 .. _Prolog: https://slurm.schedmd.com/slurm.conf.html#OPT_Prolog
-.. _Prolog_and_Epilog_Guide: https://slurm.schedmd.com/prolog_epilog.html
+.. _Prolog and Epilog Guide: https://slurm.schedmd.com/prolog_epilog.html
 .. _PrologEpilogTimeout: https://slurm.schedmd.com/slurm.conf.html#OPT_PrologEpilogTimeout
 .. _PrologTimeout: https://slurm.schedmd.com/slurm.conf.html#OPT_PrologTimeout
 .. _PrologFlags: https://slurm.schedmd.com/slurm.conf.html#OPT_PrologFlags
@@ -1798,20 +1828,20 @@ See also the parameters PrologEpilogTimeout_ PrologTimeout_ EpilogTimeout_ Prolo
 .. _EpilogTimeout:  https://slurm.schedmd.com/slurm.conf.html#OPT_EpilogTimeout
 .. _TaskProlog: https://slurm.schedmd.com/slurm.conf.html#OPT_TaskProlog
 .. _TaskEpilog: https://slurm.schedmd.com/slurm.conf.html#OPT_TaskEpilog
-.. _glob_pattern: https://man7.org/linux/man-pages/man7/glob.7.html
+.. _glob pattern: https://man7.org/linux/man-pages/man7/glob.7.html
 .. _SrunProlog: https://slurm.schedmd.com/slurm.conf.html#OPT_SrunProlog
 .. _SrunEpilog: https://slurm.schedmd.com/slurm.conf.html#OPT_SrunEpilog
 .. _MessageTimeout: https://slurm.schedmd.com/slurm.conf.html#OPT_MessageTimeout
-.. _Prolog_and_Epilog_Scripts: https://slurm.schedmd.com/slurm.conf.html#SECTION_PROLOG-AND-EPILOG-SCRIPTS
+.. _Prolog and Epilog Scripts: https://slurm.schedmd.com/slurm.conf.html#SECTION_PROLOG-AND-EPILOG-SCRIPTS
 .. _nohold_on_prolog_fail: https://slurm.schedmd.com/slurm.conf.html#OPT_nohold_on_prolog_fail
 .. _SchedulerParameters: https://slurm.schedmd.com/slurm.conf.html#OPT_SchedulerParameters
-.. _ticket_23523: https://support.schedmd.com/show_bug.cgi?id=23523
+.. _ticket 23523: https://support.schedmd.com/show_bug.cgi?id=23523
 
 Prolog and epilog examples
 --------------------------
 
 Note: All prolog and epilog script files must be **executable** (have the execute bit set).
-The Prolog_and_Epilog_Guide_ states::
+The `Prolog and Epilog Guide`_ states::
 
   Note that for security reasons, these programs do not have a search path set.
   Either specify fully qualified path names in the program or set the PATH environment variable.
@@ -1867,7 +1897,7 @@ By default nodes are allocated exclusively to jobs, but it is possible to permit
 This is configured using **Consumable Resource Allocation Plugin** or cons_tres_ in slurm.conf_.
 The cons_tres_ plugin has improved support for GPU nodes as compared to the older cons_res_,
 and is described in the *Presentations from Slurm_ User Group Meeting, September 2019*,
-see Slurm_publications_.
+see `Slurm publications`_.
 
 The required slurm.conf_ configuration is::
 
@@ -1891,7 +1921,7 @@ Upgrade cons_res to cons_tres
 ---------------------------------
 
 The newer cons_tres_ plugin should be used in stead of cons_res_.
-Upgrading from cons_res_ to cons_tres_ on a running system must be done very carefully, however, as discussed in ticket_15470_.
+Upgrading from cons_res_ to cons_tres_ on a running system must be done very carefully, however, as discussed in `ticket 15470`_.
 The procedure is:
 
 1. In slurm.conf_ change into ``SelectType=select/cons_tres``.
@@ -1905,7 +1935,7 @@ The procedure is:
 Here we have used :ref:`ClusterShell` to run the command on all nodes.
 One **must not** make a ``scontrol reconfigure`` during this process!
 
-.. _ticket_15470: https://support.schedmd.com/show_bug.cgi?id=15470
+.. _ticket 15470: https://support.schedmd.com/show_bug.cgi?id=15470
 
 Configure multiple nodes and their features
 ===========================================
@@ -2010,12 +2040,12 @@ See also the examples in the gres.conf_ page.
 Configure network topology
 ==========================
 
-Slurm_ can be configured to support topology-aware resource allocation to optimize job performance, see the Topology_Guide_ and the topology.conf_ manual page.
+Slurm_ can be configured to support topology-aware resource allocation to optimize job performance, see the `Topology Guide`_ and the topology.conf_ manual page.
 
 Check consistency of ``/etc/slurm/topology.conf`` with nodelist in ``/etc/slurm/slurm.conf`` using the checktopology_ tool.
 
 There exists tools that can create a ``topology.conf`` file by discovery of the network,
-see the Configuration_generators_ section in the topology.conf_ manual page.
+see the `Configuration generators`_ section in the topology.conf_ manual page.
 
 * For :ref:`OmniPath` the opa2slurm_ tool is recommended.
   Install some required packages from the OS::
@@ -2037,10 +2067,10 @@ see the Configuration_generators_ section in the topology.conf_ manual page.
 
     dnf install infiniband-diags
 
-.. _Topology_Guide: https://slurm.schedmd.com/topology.html
+.. _Topology Guide: https://slurm.schedmd.com/topology.html
 .. _topology.conf: https://slurm.schedmd.com/topology.conf.html
 .. _checktopology: https://github.com/OleHolmNielsen/Slurm_tools/tree/master/nodes
-.. _Configuration_generators: https://slurm.schedmd.com/topology.html#config_generators
+.. _Configuration generators: https://slurm.schedmd.com/topology.html#config_generators
 .. _opa2slurm: https://gitlab.com/jtfrey/opa2slurm
 .. _slurmibtopology: https://github.com/OleHolmNielsen/Slurm_tools/tree/master/slurmibtopology
 
@@ -2135,11 +2165,13 @@ List the trusted_ zone by::
     sources: 1.2.3.4/32 10.2.0.0/16 
     ....
 
-**Warning:** The srun_ command only works if the login node can:
+.. warning::
 
-* Connect to the Head node port 6817.
-* Connect to the Compute nodes port 6818.
-* Resolve the DNS name of the compute nodes.
+   The srun_ command only works if the login node can:
+
+   * Connect to the Head node port 6817.
+   * Connect to the Compute nodes port 6818.
+   * Resolve the DNS name of the compute nodes.
 
 .. _trusted: https://firewalld.org/documentation/zone/predefined-zones.html
 .. _srun: https://slurm.schedmd.com/srun.html
@@ -2149,7 +2181,7 @@ List the trusted_ zone by::
 Firewall between slurmctld and slurmdbd
 =======================================
 
-See advice from the Slurm_publications_ presentation *Technical: Field Notes Mark 2: Random Musings From Under A New Hat, Tim Wickberg, SchedMD* (2018).
+See advice from the `Slurm publications`_ presentation *Technical: Field Notes Mark 2: Random Musings From Under A New Hat, Tim Wickberg, SchedMD* (2018).
 
 SchedMD recommends to run slurmctld_ and slurmdbd_ daemons on **separate servers**, see the *My Preferred Deployment Pattern* slides in the presentation.
 If you use this configuration, the firewall is an important issue.
@@ -2166,7 +2198,7 @@ See the *Related Networking Notes* slides in the presentation:
 Open firewall between servers
 -----------------------------
 
-On these servers, insert a firewalld_ direct_rule_ so that any incoming source IP packet (src) from a specific IP_address_ (A.B.C.D) gets accepted, for example::
+On these servers, insert a firewalld_ `direct rule`_ so that any incoming source IP packet (src) from a specific `IP address`_ (A.B.C.D) gets accepted, for example::
 
   firewall-cmd --permanent --direct --add-rule ipv4 filter INPUT_direct 0 -s A.B.C.D/32 -j ACCEPT
 
@@ -2178,9 +2210,9 @@ List the rules by::
 
   firewall-cmd  --permanent --direct --get-all-rules
 
-.. _Slurm_publications: https://slurm.schedmd.com/publications.html
+.. _Slurm publications: https://slurm.schedmd.com/publications.html
 .. _firewalld: https://fedoraproject.org/wiki/FirewallD
-.. _direct_rule: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Security_Guide/sec-Using_Firewalls.html#sec-Understanding_the_Direct_Interface
+.. _direct rule: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Security_Guide/sec-Using_Firewalls.html#sec-Understanding_the_Direct_Interface
 
 
 Checking the Slurm daemons
@@ -2202,7 +2234,7 @@ To display the compute nodes::
 
   scontrol show nodes
 
-One may also run the daemons interactively as described in Slurm_Quick_Start_ (*Starting the Daemons*).
+One may also run the daemons interactively as described in `Slurm Quick Start`_ (*Starting the Daemons*).
 You can use one window to execute *slurmctld -D -vvvvvv*, a second window to execute *slurmd -D -vvvvv*.
 
 .. _scontrol: https://slurm.schedmd.com/scontrol.html
@@ -2213,11 +2245,11 @@ Slurm plugins
 A Slurm_ plugin_ is a dynamically linked code object which is loaded explicitly at run time by the Slurm_ libraries. 
 A plugin_ provides a customized implementation of a well-defined API connected to tasks such as authentication, interconnect fabric, and task scheduling. 
 
-For plugin_ documentation see items in the section ``Slurm Developers`` in the Slurm_documentation_ page.
+For plugin_ documentation see items in the section ``Slurm Developers`` in the `Slurm documentation`_ page.
 
 Plugins include:
 
-* Job_Submit_Plugin_.
+* `Job Submit Plugin`_.
 
 * Slurm_ scheduler plugins (schedplugins_) are Slurm_ plugins that implement the Slurm_ scheduler API.
 
@@ -2228,8 +2260,8 @@ Plugins include:
 * The site_factor_ plugin_ is designed to provide the site a way to build a custom multifactor priority factor, and will only be loaded and operation alongside *PriorityType=priority/multifactor*.
 
 .. _plugin: https://slurm.schedmd.com/plugins.html
-.. _Slurm_documentation: https://slurm.schedmd.com/documentation.html
-.. _Job_Submit_Plugin: https://slurm.schedmd.com/job_submit_plugins.html
+.. _Slurm documentation: https://slurm.schedmd.com/documentation.html
+.. _Job Submit Plugin: https://slurm.schedmd.com/job_submit_plugins.html
 .. _site_factor: https://slurm.schedmd.com/site_factor.html
 .. _schedplugins: https://slurm.schedmd.com/schedplugins.html
 .. _SPANK: https://slurm.schedmd.com/spank.html
@@ -2240,8 +2272,8 @@ Plugins include:
 Job submit plugins
 ------------------
 
-The Job_Submit_Plugin_ (a Lua_ plugin) will execute a Lua_ script named ``/etc/slurm/job_submit.lua`` on the slurmctld_ host.
-Some clarification of the documentation is needed, however, see ticket_14472_ and ticket_14500_.
+The `Job Submit Plugin`_ (a Lua_ plugin) will execute a Lua_ script named ``/etc/slurm/job_submit.lua`` on the slurmctld_ host.
+Some clarification of the documentation is needed, however, see `ticket 14472`_ and `ticket 14500`_.
 
 Sample Lua_ scripts can be copied from the Slurm_ source distribution in the directories ``contribs/lua/`` and ``etc/``:
 
@@ -2255,15 +2287,15 @@ We also provide a job submit plugin in https://github.com/OleHolmNielsen/Slurm_t
 .. _job_submit.lua: https://github.com/SchedMD/slurm/blob/master/contribs/lua/job_submit.lua
 .. _job_submit.license.lua: https://github.com/SchedMD/slurm/blob/master/contribs/lua/job_submit.license.lua
 
-Please note that job_submit.lua.example_ has an issue with use of ``log.user()`` in ``job_modify()`` prior to Slurm_ 23.02, see ticket_14539_.
+Please note that job_submit.lua.example_ has an issue with use of ``log.user()`` in ``job_modify()`` prior to Slurm_ 23.02, see `ticket 14539`_.
 
-.. _ticket_14539: https://support.schedmd.com/show_bug.cgi?id=14539
+.. _ticket 14539: https://support.schedmd.com/show_bug.cgi?id=14539
 
 On the slurmctld_ server you may start with this example::
 
   cp ~/rpmbuild/BUILD/slurm-23.11.8/etc/job_submit.lua.example /etc/slurm/job_submit.lua
 
-(replace the 23.11 version number) and read in the Lua_manual_ about Lua_ programming.
+(replace the 23.11 version number) and read in the `Lua manual`_ about Lua_ programming.
 Install also the Lua_ package::
 
   dnf install lua
@@ -2285,16 +2317,16 @@ Other Lua_ syntax checker tools can be found on the net, for example:
 
 * https://code.google.com/archive/p/lua-checker/
 
-.. _ticket_14472: https://support.schedmd.com/show_bug.cgi?id=14472
-.. _ticket_14500: https://support.schedmd.com/show_bug.cgi?id=14500
+.. _ticket 14472: https://support.schedmd.com/show_bug.cgi?id=14472
+.. _ticket 14500: https://support.schedmd.com/show_bug.cgi?id=14500
 .. _Lua: https://en.wikipedia.org/wiki/Lua_(programming_language)
-.. _Lua_manual: https://www.lua.org/manual/
+.. _Lua manual: https://www.lua.org/manual/
 .. _luac: https://www.lua.org/manual/4.0/luac.html
 
 Lua functions for the job_submit plugin
 .......................................
 
-When writing the Job_Submit_Plugin_ Lua_ script it is nice to have an overview of available functions and variables.
+When writing the `Job Submit Plugin`_ Lua_ script it is nice to have an overview of available functions and variables.
 This is not well documented at present.
 
 We have discovered the following functions (TODO: is there a list of all functions?)::
@@ -2319,19 +2351,21 @@ The function ``_get_job_req_field`` in job_submit_lua.c_ lists all available *jo
   job_desc.tres_per_task
   job_desc.user_name
 
-**NOTE:** If some field is **undefined** in the user's job script, for example ``max_nodes``, slurmctld_ sets an "invalid" value (see ticket_15012_) which can be tested for in ``/etc/slurm/job_submit.lua``:
+.. note::
 
-* Numeric values (a Lua_ double) if absent will be set to ``slurm.NO_VAL`` (32-bit, as defined in ``/usr/include/slurm/slurm.h``).
+   If some field is **undefined** in the user's job script, for example ``max_nodes``, slurmctld_ sets an "invalid" value (see `ticket 15012`_) which can be tested for in ``/etc/slurm/job_submit.lua``:
 
-  For completeness, there are both 16, 32, and 64-bit integer values ``NO_VAL16, NO_VAL, NO_VAL64`` defined in ``slurm.h`` struct ``job_desc_msg_t``.
+   * Numeric values (a Lua_ double) if absent will be set to ``slurm.NO_VAL`` (32-bit, as defined in ``/usr/include/slurm/slurm.h``).
 
-* String values (if absent) will be set to the nil_ Lua_ type.
+     For completeness, there are both 16, 32, and 64-bit integer values ``NO_VAL16, NO_VAL, NO_VAL64`` defined in ``slurm.h`` struct ``job_desc_msg_t``.
 
-.. _ticket_15012:  https://support.schedmd.com/show_bug.cgi?id=15012.
+   * String values (if absent) will be set to the nil_ Lua_ type.
+
+.. _ticket 15012:  https://support.schedmd.com/show_bug.cgi?id=15012.
 .. _nil: https://www.lua.org/pil/2.1.html
 
 Slurm_ error symbols ``ESLURM*`` and corresponding numeric values are defined in the file ``/usr/include/slurm/slurm_errno.h`` (from Slurm_ 23.02),
-see also ticket_14500_.
+see also `ticket 14500`_.
 
 Your ``/etc/slurm/job_submit.lua`` script can test for undefined values like in this example:
 
@@ -2347,16 +2381,16 @@ Your ``/etc/slurm/job_submit.lua`` script can test for undefined values like in 
     return slurm.ESLURM_INVALID_PARTITION_NAME
   end
 
-It is worth noting that the Lua_ version 5.1.4 does not handle nil_ values well in all cases as discussed in ticket_19564_.
+It is worth noting that the Lua_ version 5.1.4 does not handle nil_ values well in all cases as discussed in `ticket 19564`_.
 The only known solution is to upgrade Lua_ to version 5.3.4 (available in EL8).
 
 .. _job_submit_lua.c: https://github.com/SchedMD/slurm/blob/master/src/plugins/job_submit/lua/job_submit_lua.c#L518
-.. _ticket_19564: https://support.schedmd.com/show_bug.cgi?id=19564
+.. _ticket 19564: https://support.schedmd.com/show_bug.cgi?id=19564
 
 Configure Slurm for Lua JobSubmitPlugins
 ........................................
 
-The Job_Submit_Plugin_ will only execute the Lua_ script named ``/etc/slurm/job_submit.lua`` on the slurmctld_ host, and it is not used by any other nodes.
+The `Job Submit Plugin`_ will only execute the Lua_ script named ``/etc/slurm/job_submit.lua`` on the slurmctld_ host, and it is not used by any other nodes.
 
 Then configure slurm.conf_ with this parameter::
 
@@ -2370,7 +2404,8 @@ Then reconfigure slurmctld_::
   scontrol reconfigure
 
 If slurmctld_ gets an error when executing ``/etc/slurm/job_submit.lua``, it will use any previously cached script and ignore the file on disk henceforth
-(see `comment 15 <https://support.schedmd.com/show_bug.cgi?id=14472#c15>`_ in ticket_14472_).
+(see `comment 15 <https://support.schedmd.com/show_bug.cgi?id=14472#c15>`_ in `ticket 14472`_).
 
-**WARNING:**
-If slurmctld_ does not have a cached script (because it was just restarted, for example) it may crash!
+.. warning::
+
+   If slurmctld_ does not have a cached script (because it was just restarted, for example) it may crash!

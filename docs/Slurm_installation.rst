@@ -8,22 +8,22 @@ Click on a heading to expand or collapse it, or use the menu bar on the left.
 
 Jump to our top-level Slurm_ page: :ref:`SLURM`
 
-To get started with Slurm_ see the Slurm_Quick_Start_ Administrator Guide.
+To get started with Slurm_ see the `Slurm Quick Start`_ Administrator Guide.
 See also `CECI Slurm Quick Start Tutorial <https://www.ceci-hpc.be/slurm_tutorial.html>`_.
 
-.. _Slurm_Quick_Start: https://slurm.schedmd.com/quickstart_admin.html
+.. _Slurm Quick Start: https://slurm.schedmd.com/quickstart_admin.html
 
 .. _Slurm: https://www.schedmd.com/
 .. _SchedMD: https://www.schedmd.com/
-.. _Slurm_docs: https://slurm.schedmd.com/
-.. _Slurm_FAQ: https://slurm.schedmd.com/faq.html
-.. _Slurm_download: https://slurm.schedmd.com/download.html
-.. _Slurm_mailing_lists: https://lists.schedmd.com/cgi-bin/dada/mail.cgi/list
-.. _slurm_devel_archive: https://groups.google.com/forum/#!forum/slurm-devel
-.. _Slurm_publications: https://slurm.schedmd.com/publications.html
-.. _Slurm_tutorials: https://slurm.schedmd.com/tutorials.html
-.. _Slurm_bugs: https://support.schedmd.com
-.. _Slurm_man_pages: https://slurm.schedmd.com/man_index.html
+.. _Slurm docs: https://slurm.schedmd.com/
+.. _Slurm FAQ: https://slurm.schedmd.com/faq.html
+.. _Slurm download: https://slurm.schedmd.com/download.html
+.. _Slurm mailing lists: https://lists.schedmd.com/cgi-bin/dada/mail.cgi/list
+.. _slurm devel archive: https://groups.google.com/forum/#!forum/slurm-devel
+.. _Slurm publications: https://slurm.schedmd.com/publications.html
+.. _Slurm tutorials: https://slurm.schedmd.com/tutorials.html
+.. _Slurm bugs: https://support.schedmd.com
+.. _Slurm man pages: https://slurm.schedmd.com/man_index.html
 .. _slurm.conf: https://slurm.schedmd.com/slurm.conf.html
 .. _slurmctld: https://slurm.schedmd.com/slurmctld.html
 .. _slurmdbd.conf: https://slurm.schedmd.com/slurmdbd.conf.html
@@ -47,7 +47,7 @@ Create global user accounts
 ===========================
 
 There must be a uniform user and group name space (including UIDs and GIDs) across the cluster,
-see the Slurm_Quick_Start_ Administrator Guide.
+see the `Slurm Quick Start`_ Administrator Guide.
 
 It is not necessary to permit user logins to the control hosts (*ControlMachine* or *BackupController*),
 but the users and groups must be configured on those hosts.
@@ -58,7 +58,7 @@ including the ``slurm`` and ``munge`` users.
 
 **Very important: Avoid UID and GID values below 1000**,
 as defined in the standard configuration file ``/etc/login.defs`` by the parameters ``UID_MIN, UID_MAX, GID_MIN, GID_MAX``,
-see also the User_identifier_ page.
+see also the `User identifier`_ page.
 
 Create the users/groups for ``slurm`` and ``munge``, for example:
 
@@ -71,33 +71,35 @@ Create the users/groups for ``slurm`` and ``munge``, for example:
   groupadd -g $SlurmUSER slurm
   useradd  -m -c "Slurm workload manager" -d /var/lib/slurm -u $SlurmUSER -g slurm  -s /bin/bash slurm
 
-**Important:** Make sure that these same users are **created identically on all nodes**.
-User/group creation must be done **prior to installing RPMs**
-(which would create random UID/GID pairs if these users don't exist).
+.. important::
+
+   Make sure that these same users are **created identically on all nodes**.
+   User/group creation must be done **prior to installing RPMs**
+   (which would create random UID/GID pairs if these users don't exist).
 
 Please note that UIDs and GIDs up to 1000 are currently reserved for EL Linux system users,
 see `this article <https://unix.stackexchange.com/questions/343445/user-id-less-than-1000-on-centos-7>`_
 and the file ``/etc/login.defs``.
 
-.. _User_identifier: https://en.wikipedia.org/wiki/User_identifier
+.. _User identifier: https://en.wikipedia.org/wiki/User_identifier
 .. _sshd_config: https://linux.die.net/man/5/sshd_config
 
 Slurm authentication plugins
 ============================
 
-For an overview of authentication see the Authentication_Plugins_ page.
+For an overview of authentication see the `Authentication Plugins`_ page.
 The authentication method for communications between Slurm components is defined in slurm.conf_
 by the AuthType_ parameter which can take one of these **mutually exclusive values:**
 
 * ``auth/munge`` (Slurm's default plugin)
 * ``auth/slurm`` (A new plugin from 23.11)
 
-**WARNINGS:**
+.. warning::
 
-* All **Slurm daemons, jobs and commands must be terminated** in the entire cluster prior to changing the value of AuthType_!!
-* Changes to the AuthType_ value will interrupt outstanding job steps and prevent them from completing. 
+   * All **Slurm daemons, jobs and commands must be terminated** in the entire cluster prior to changing the value of AuthType_!!
+   * Changes to the AuthType_ value will interrupt outstanding job steps and prevent them from completing. 
 
-.. _Authentication_Plugins: https://slurm.schedmd.com/authentication.html
+.. _Authentication Plugins: https://slurm.schedmd.com/authentication.html
 .. _AuthType: https://slurm.schedmd.com/slurm.conf.html#OPT_AuthType
 
 Munge authentication service
@@ -105,19 +107,19 @@ Munge authentication service
 
 Munge_ is the default plugin used since the early days of Slurm_ (2003 and before).
 The Munge_ authentication plugin identifies and authenticates the user originating a message within Slurm_.
-It is recommended to read the Munge_installation_ guide and the Munge_wiki_.
+It is recommended to read the `Munge installation`_ guide and the `Munge wiki`_.
 
 On busy servers such as the slurmctld_ server,
 the munged_ daemon could become a bottleneck,
-see the presentation *Field Notes 5: From The Frontlines of Slurm Support* in the Slurm_publications_ page.
+see the presentation *Field Notes 5: From The Frontlines of Slurm Support* in the `Slurm publications`_ page.
 It is therefore recommended to increase the number of threads,
-see the munged_ manual page, however, this is the default in the latest Munge_release_.
+see the munged_ manual page, however, this is the default in the latest `Munge release`_.
 The issue is discussed in 
 `excessive logging of: "Suspended new connections while processing backlog" <https://github.com/dun/munge/issues/94>`_.
 
 .. _Munge: https://github.com/dun/munge
-.. _Munge_installation: https://github.com/dun/munge/wiki/Installation-Guide
-.. _Munge_wiki: https://github.com/dun/munge/wiki
+.. _Munge installation: https://github.com/dun/munge/wiki/Installation-Guide
+.. _Munge wiki: https://github.com/dun/munge/wiki
 .. _munged: https://github.com/dun/munge/wiki/Man-8-munged
 
 .. _install_the_latest_munge_version:
@@ -125,7 +127,7 @@ The issue is discussed in
 Install the latest Munge version
 ....................................
 
-It is strongly recommended to install the latest Munge_release_ RPMs (currently 0.5.18)
+It is strongly recommended to install the latest `Munge release`_ RPMs (currently 0.5.18)
 due to new features and bug fixes.
 In particular, Munge_ 0.5.x prior to 0.5.18 has a security vulnerability 
 `Buffer overflow in message unpacking allows key leakage and credential forgery <https://github.com/dun/munge/security/advisories/GHSA-r9cr-jf4v-75gh>`_!
@@ -151,12 +153,12 @@ Notes on Munge_ configuration:
 
     OPTIONS="--key-file=/etc/munge/munge.key --num-threads=10"
 
-* Munge_ prior to version 0.5.15 has an issue_94_ *excessive logging of: "Suspended new connections while processing backlog"*
+* Munge_ prior to version 0.5.15 has an `issue 94`_ *excessive logging of: "Suspended new connections while processing backlog"*
   which might cause the `munged.log` file to **fill up the system disk**,
   so upgrading to 0.5.18 or greater is recommended.
 
-.. _Munge_release: https://github.com/dun/munge/releases
-.. _issue_94: https://github.com/dun/munge/issues/94
+.. _Munge release: https://github.com/dun/munge/releases
+.. _issue 94: https://github.com/dun/munge/issues/94
 
 Install in-distro version of Munge
 ....................................
@@ -206,7 +208,7 @@ Generate the Munge key
 ......................
 
 On the **Head node (only)** create a **global secret key** file ``/etc/munge/munge.key`` with the mungekey_ command
-(see the Munge_installation_ guide) to be used on **every** node in the cluster::
+(see the `Munge installation`_ guide) to be used on **every** node in the cluster::
 
   mungekey --create --verbose
 
@@ -218,8 +220,10 @@ Alternatively use this command::
   chown munge: /etc/munge/munge.key
   chmod 400 /etc/munge/munge.key
 
-**NOTE:** For a discussion of using ``/dev/random`` in stead of ``/dev/urandom`` (pseudo-random) as recommended in the Munge_installation_ guide,
-see `Myths about /dev/urandom <https://www.2uo.de/myths-about-urandom/>`_.
+.. note::
+
+   For a discussion of using ``/dev/random`` in stead of ``/dev/urandom`` (pseudo-random) as recommended in the `Munge installation`_ guide,
+   see `Myths about /dev/urandom <https://www.2uo.de/myths-about-urandom/>`_.
 
 Securely propagate ``/etc/munge/munge.key`` (e.g., via SSH) to all other hosts within the same security realm::
 
@@ -244,7 +248,7 @@ Enable and start the Munge_ service on all nodes::
   systemctl enable munge
   systemctl start  munge
 
-Run some **tests** as described in the Munge_installation_ guide::
+Run some **tests** as described in the `Munge installation`_ guide::
 
   munge -n 
   munge -n | unmunge          # Displays information about the Munge key
@@ -256,21 +260,26 @@ You may check the Munge_ log file ``/var/log/munge/munged.log`` for any warnings
 The new auth/slurm authentication plugin
 --------------------------------------------------
 
-For an overview of authentication see the Authentication_Plugins_ page.
+For an overview of authentication see the `Authentication Plugins`_ page.
 Beginning with version 23.11, Slurm_ has its own ``auth/slurm`` authentication plugin 
 (as an alternative to the Munge_ plugin) that can create and validate credentials.
 It validates that the requests come from legitimate UIDs and GIDs on other hosts with matching users and groups.
 
-**WARNING:** All **Slurm daemons, jobs and commands must be terminated**
-in the entire cluster prior to changing the value of AuthType_ in slurm.conf_!!
+.. warning::
+
+   All **Slurm daemons, jobs and commands must be terminated**
+   in the entire cluster prior to changing the value of AuthType_ in slurm.conf_!!
 
 For the ``auth/slurm`` authentication you must have a shared key file ``/etc/slurm/slurm.key``,
 but beginning with version 24.05 you may alternatively create a ``/etc/slurm/slurm.jwks`` file with multiple keys as shown below.
-**Note:** The key file(s) must be distributed securely to all nodes in the cluster (for example using clush_).
 
-The ticket_21683_ discusses ``How to get started with auth/slurm?``
+.. note::
 
-.. _ticket_21683: https://support.schedmd.com/show_bug.cgi?id=21683
+   The key file(s) must be distributed securely to all nodes in the cluster (for example using clush_).
+
+The `ticket 21683`_ discusses ``How to get started with auth/slurm?``
+
+.. _ticket 21683: https://support.schedmd.com/show_bug.cgi?id=21683
 
 Single slurm.key setup
 .........................
@@ -302,7 +311,7 @@ Multiple key setup
 .........................
 
 Beginning with version 24.05, you may alternatively create a ``/etc/slurm/slurm.jwks`` file with multiple keys defined,
-see the Authentication_Plugins_ page.
+see the `Authentication Plugins`_ page.
 
 The ``slurm.jwks`` file aids with key rotation, as the cluster does not need to be restarted at once when a key is rotated.
 Instead, an ``scontrol reconfigure`` is sufficient.
@@ -335,7 +344,7 @@ To generate a random secret key "k" string this command may be helpful::
 Build Slurm RPMs
 ================
 
-Read the Slurm_Quick_Start_ Administrator Guide, especially the section below this text::
+Read the `Slurm Quick Start`_ Administrator Guide, especially the section below this text::
 
   Optional Slurm plugins will be built automatically when the configure script detects that the required build requirements are present. 
   Build dependencies for various plugins and commands are denoted below: 
@@ -356,7 +365,7 @@ Install prerequisites
 ---------------------
 
 You will need to enable the repositories ``PowerTools`` (EL8) or ``CRB`` (EL9),
-see the discussion of Rocky_Linux_Repositories_, and then enable also the EPEL_ repository::
+see the discussion of `Rocky Linux Repositories`_, and then enable also the EPEL_ repository::
 
   dnf config-manager --set-enabled powertools # EL8
   dnf config-manager --set-enabled crb        # EL9
@@ -364,14 +373,14 @@ see the discussion of Rocky_Linux_Repositories_, and then enable also the EPEL_ 
   dnf clean all
 
 Slurm_ can be built with a number of **optional plugins**, each of which has some prerequisite library.
-The Slurm_Quick_Start_ guide lists these in the section `Building and Installing Slurm <https://slurm.schedmd.com/quickstart_admin.html#build_install>`_.
+The `Slurm Quick Start`_ guide lists these in the section `Building and Installing Slurm <https://slurm.schedmd.com/quickstart_admin.html#build_install>`_.
 
 Install required Slurm_ prerequisite packages, as well as several optional packages that enable the desired Slurm_ plugins::
 
   dnf install mariadb-server mariadb-devel
   dnf install rpm-build gcc python3 openssl openssl-devel pam-devel numactl numactl-devel hwloc hwloc-devel lua lua-devel readline-devel rrdtool-devel ncurses-devel gtk2-devel libibmad libibumad perl-Switch perl-ExtUtils-MakeMaker xorg-x11-xauth dbus-devel libbpf bash-completion lz4
 
-We recommend to install_the_latest_munge_version_ (currently 0.5.18) because of bug fixes improving the EL8/EL9 version::
+We recommend to `install the latest munge version <install_the_latest_munge_version_>`__ (currently 0.5.18) because of bug fixes improving the EL8/EL9 version::
 
   dnf install munge munge-libs munge-devel
 
@@ -379,7 +388,7 @@ Install the following packages from EPEL_::
 
   dnf install libssh2-devel man2html
 
-.. _Rocky_Linux_Repositories: https://wiki.rockylinux.org/rocky/repo/
+.. _Rocky Linux Repositories: https://wiki.rockylinux.org/rocky/repo/
 .. _EPEL: https://fedoraproject.org/wiki/EPEL
 
 .. rst-class:: collapse-all
@@ -394,11 +403,11 @@ Certain Slurm_ tools and plugins require additional prerequisites **before** bui
 IPMI library
 ................
 
-IPMI_ library: If you want to implement power saving as described in the Power_Saving_Guide_ then you must install the FreeIPMI_ development library prerequisite::
+IPMI_ library: If you want to implement power saving as described in the `Power Saving Guide`_ then you must install the FreeIPMI_ development library prerequisite::
 
   dnf install freeipmi-devel
 
-See the presentation *Saving Power with Slurm by Ole Nielsen* in the Slurm_publications_ page,
+See the presentation *Saving Power with Slurm by Ole Nielsen* in the `Slurm publications`_ page,
 and the section on :ref:`ipmi_power_monitoring`.
 
 To build your own EL8/EL9 RPMs with Systemd support from the source tar-ball::
@@ -409,19 +418,19 @@ To build your own EL8/EL9 RPMs with Systemd support from the source tar-ball::
 
 .. _IPMI: https://en.wikipedia.org/wiki/Intelligent_Platform_Management_Interface
 .. _FreeIPMI: https://www.gnu.org/software/freeipmi/
-.. _Power_Saving_Guide: https://slurm.schedmd.com/power_save.html
+.. _Power Saving Guide: https://slurm.schedmd.com/power_save.html
 
 OpenPMIx library
 ............................
 
-The acronyms *Process Management Interface (PMI)* and *PMI Exascale (PMIx)* are described in the PMIx_history_ page.
+The acronyms *Process Management Interface (PMI)* and *PMI Exascale (PMIx)* are described in the `PMIx history`_ page.
 
-OpenPMIx_ library usage is documented in the Slurm_ MPI_UsersGuide_, however, the links provided there are outdated!
-You should consult the current OpenPMIx_documentation_ in stead.
-There is an OpenPMIx_GitHub_ development project.
-A PMIx_features_ page describes the PMIx server and client model.
+OpenPMIx_ library usage is documented in the Slurm_ `MPI UsersGuide`_, however, the links provided there are outdated!
+You should consult the current `OpenPMIx documentation`_ in stead.
+There is an `OpenPMIx GitHub`_ development project.
+A `PMIx features`_ page describes the PMIx server and client model.
 
-The Slurm_ MPI_UsersGuide_ has some important notes:
+The Slurm_ `MPI UsersGuide`_ has some important notes:
 
 * NOTE: Since Slurm and PMIx lower than 4.x both provide ``libpmi[2].so`` libraries, we recommend you install both pieces of software in different locations.
   Otherwise, these same libraries might end up being installed under standard locations like ``/usr/lib64`` and the package manager would error out, reporting the conflict.
@@ -436,15 +445,15 @@ Install prerequisite packages::
 
   dnf install libevent-devel python3-devel hwloc-devel
 
-**WARNINGS:**
-   
-* If your cluster employs Omni-Path_ fabrics,
-  the recommended OpenPMIx_ version is 5.0.7 and **not** the later 5.0.8 or 6.0.y versions!
-  The reason is that OpenPMIx_ had removed_OPA_support_ starting with version 5.0.8 due to the issues mentioned in this ticket.
+.. warning::
 
-* When using OpenMPI_v5.0_ you should be running Slurm_24.11.1_ (or later) due to this fix::
+   * If your cluster employs Omni-Path_ fabrics,
+     the recommended OpenPMIx_ version is 5.0.7 and **not** the later 5.0.8 or 6.0.y versions!
+     The reason is that OpenPMIx_ had `removed OPA support`_ starting with version 5.0.8 due to the issues mentioned in this ticket.
 
-    Inject OMPI_MCA_orte_precondition_transports when using PMIx.
+   * When using `OpenMPI v5.0`_ you should be running `Slurm 24.11.1`_ (or later) due to this fix::
+
+       Inject OMPI_MCA_orte_precondition_transports when using PMIx.
 
 Download the OpenPMIx_ tar-ball::
 
@@ -463,7 +472,7 @@ Notes:
 
 * Setting ``build_all_in_one_rpm`` to 0 will build separate RPM packages.
 
-* The ``--with-munge`` enables Munge_ authentification as recommended in the MPI_UsersGuide_.
+* The ``--with-munge`` enables Munge_ authentification as recommended in the `MPI UsersGuide`_.
   
 * The ``per-user-config-files`` is disabled as described in the ``configure`` script::
 
@@ -472,20 +481,20 @@ Notes:
     Note that this can also be achieved by environment variables at run-time.
     (default: enabled)
 
-* A documented OpenPMIx_ ``configure`` option ``--with-slurm`` was actually removed as explained in issue_3611_,
+* A documented OpenPMIx_ ``configure`` option ``--with-slurm`` was actually removed as explained in `issue 3611`_,
   so you should not try to use it.
 
 .. _OpenPMIx: https://pmix.org/
-.. _OpenPMIx_documentation: https://docs.openpmix.org/en/v5.0.8/
-.. _OpenPMIx_GitHub: https://github.com/openpmix/openpmix
-.. _PMIx_features: https://pmix.org/features
-.. _PMIx_history: https://docs.openpmix.org/en/latest/history.html
-.. _issue_3611: https://github.com/openpmix/openpmix/issues/3611
-.. _MPI_UsersGuide: https://slurm.schedmd.com/mpi_guide.html
+.. _OpenPMIx documentation: https://docs.openpmix.org/en/v5.0.8/
+.. _OpenPMIx GitHub: https://github.com/openpmix/openpmix
+.. _PMIx features: https://pmix.org/features
+.. _PMIx history: https://docs.openpmix.org/en/latest/history.html
+.. _issue 3611: https://github.com/openpmix/openpmix/issues/3611
+.. _MPI UsersGuide: https://slurm.schedmd.com/mpi_guide.html
 .. _Omni-Path: https://www.cornelisnetworks.com/products/omni-path-100
-.. _removed_OPA_support: https://github.com/open-mpi/ompi/issues/13397#issuecomment-3258354734
-.. _Slurm_24.11.1: https://github.com/SchedMD/slurm/blob/master/CHANGELOG/slurm-24.11.md#changes-in-slurm-24111
-.. _OpenMPI_v5.0: https://www.open-mpi.org/software/ompi/v5.0/
+.. _removed OPA support: https://github.com/open-mpi/ompi/issues/13397#issuecomment-3258354734
+.. _Slurm 24.11.1: https://github.com/SchedMD/slurm/blob/master/CHANGELOG/slurm-24.11.md#changes-in-slurm-24111
+.. _OpenMPI v5.0: https://www.open-mpi.org/software/ompi/v5.0/
 
 Slurm REST API
 ..........................
@@ -495,13 +504,15 @@ then you must install these prerequisites also::
 
   dnf install http-parser-devel json-c-devel libjwt-devel 
 
-**Notice:** The minimum version requirements are listed in the rest_quickstart_ guide:
+.. note::
 
-* HTTP Parser (>= v2.6.0),
-* LibYAML (optional, >= v0.2.5),
-* JSON-C (>= v1.12.0).
+   The minimum version requirements are listed in the rest_quickstart_ guide:
 
-See the presentation *Slurm's REST API by Nathan Rini, SchedMD* in the Slurm_publications_ page.
+   * HTTP Parser (>= v2.6.0),
+   * LibYAML (optional, >= v0.2.5),
+   * JSON-C (>= v1.12.0).
+
+See the presentation *Slurm's REST API by Nathan Rini, SchedMD* in the `Slurm publications`_ page.
 You may like to install the `jq - Command-line JSON processor <https://jqlang.github.io/jq/>`_ also::
    
   dnf install jq
@@ -516,12 +527,12 @@ For **EL9 only**: Enable YAML_ command output (for example, ``sinfo --yaml``) by
 
   dnf install libyaml-devel  # EL9 only
 
-* **Important**: The `libyaml` **must** be version >= 0.2.5, see ticket_17673_,
+* **Important**: The `libyaml` **must** be version >= 0.2.5, see `ticket 17673`_,
   and EL9 provides this version.
   The `libyaml` provided by EL8 is version 0.1.X and **should not be used**!
    
 .. _YAML: https://en.wikipedia.org/wiki/YAML
-.. _ticket_17673: https://support.schedmd.com/show_bug.cgi?id=17673
+.. _ticket 17673: https://support.schedmd.com/show_bug.cgi?id=17673
 
 .. _nvidia-nvml-LIBRARY-AND-gpu-gres:
 
@@ -567,10 +578,11 @@ Now :ref:`build-slurm-packages` including NVML_ support::
 
 The Slurm_ RPM building is going to look for and find the NVML_ files ``libnvidia-ml.so`` and ``nvml.h`` in ``/usr/local/cuda``.
 
-**IMPORTANT:** 
-A `CUDA NVML` library must be installed on all **build hosts** 
-as well as on all **NVIDIA GPU nodes** which are defined in gres.conf_ file with the ``AutoDetect=nvml`` option.
-Please note that this library is **not required** on CPU-only nodes which are not listed in the gres.conf_ file.
+.. important::
+
+   A `CUDA NVML` library must be installed on all **build hosts** 
+   as well as on all **NVIDIA GPU nodes** which are defined in gres.conf_ file with the ``AutoDetect=nvml`` option.
+   Please note that this library is **not required** on CPU-only nodes which are not listed in the gres.conf_ file.
 
 .. _GRES: https://slurm.schedmd.com/gres.html
 .. _AutoDetect: https://slurm.schedmd.com/gres.html#AutoDetect
@@ -586,7 +598,9 @@ First install the MariaDB_ database version 10.3::
 
   dnf install mariadb-server mariadb-devel
 
-**NOTICE:** Do not forget to configure the database as described in the :ref:`Slurm_database` page!
+.. note::
+
+   Do not forget to configure the database as described in the :ref:`Slurm_database` page!
 
 If you plan to use Ansible_ to manage the database, it will require this Python package::
 
@@ -600,7 +614,7 @@ If you plan to use Ansible_ to manage the database, it will require this Python 
 Build Slurm packages
 --------------------
 
-Get the Slurm_ source code from the Slurm_download_ page.
+Get the Slurm_ source code from the `Slurm download`_ page.
 
 Set the version (for example, 26.05.6 and build Slurm_ RPM packages by::
 
@@ -610,7 +624,7 @@ Set the version (for example, 26.05.6 and build Slurm_ RPM packages by::
 Notes about the ``--with mysql`` option:
 
 * The ``--with mysql`` option is not strictly necessary because the ``slurm-slurmdbd`` package will be built by default, 
-  but using this option will catch the scenario where your forgot to install the ``mariadb-devel`` packages as described above, see also ticket_8882_
+  but using this option will catch the scenario where your forgot to install the ``mariadb-devel`` packages as described above, see also `ticket 8882`_
   and this `mailing list posting <https://lists.schedmd.com/pipermail/slurm-users/2020-April/005245.html>`_.
 * From Slurm_ 23.11 the ``--with mysql`` option has been removed, see the NEWS_ file.
   The default behavior now is to always require one of the sql development libraries.
@@ -624,21 +638,21 @@ In our setup we build packages with these options::
 The RPM packages will typically be found in ``$HOME/rpmbuild/RPMS/x86_64/`` and should be installed on all relevant nodes.
 
 .. _LTO: https://johanengelen.github.io/ldc/2016/11/10/Link-Time-Optimization-LDC.html
-.. _ticket_14565: https://support.schedmd.com/show_bug.cgi?id=14565
+.. _ticket 14565: https://support.schedmd.com/show_bug.cgi?id=14565
 .. _MariaDB: https://mariadb.org/
 .. _MySQL: https://www.mysql.com/
-.. _ticket_8882: https://support.schedmd.com/show_bug.cgi?id=8882
+.. _ticket 8882: https://support.schedmd.com/show_bug.cgi?id=8882
 
 Build Slurm with optional features
 .......................................
 
-You may build Slurm_ packages including optional features as documented above in Optional_prerequisites_:
+You may build Slurm_ packages including optional features as documented above in `Optional prerequisites <Optional_prerequisites_>`__:
 
-* If you want to implement power saving as described in the Power_Saving_Guide_ then you can ensure that FreeIPMI_ gets built in by adding::
+* If you want to implement power saving as described in the `Power Saving Guide`_ then you can ensure that FreeIPMI_ gets built in by adding::
 
     rpmbuild <...> --with freeipmi
 
-  This will be available from Slurm_ 23.11 where the presense of the ``freeipmi-devel`` package gets verified, see ticket_17900_.
+  This will be available from Slurm_ 23.11 where the presense of the ``freeipmi-devel`` package gets verified, see `ticket 17900`_.
 
 * Build with PMIx (OpenPMIx_) support::
 
@@ -661,14 +675,14 @@ You may build Slurm_ packages including optional features as documented above in
   **Notice** that `libyaml` version 0.2.5 or later is required (see above), and this is only available starting with EL9,
   so the ``--with yaml`` option should **not** be used on EL8 and older releases!
 
-.. _ticket_17900: https://support.schedmd.com/show_bug.cgi?id=17900
+.. _ticket 17900: https://support.schedmd.com/show_bug.cgi?id=17900
 
 .. _Installing_RPMs:
 
 Installing RPMs
 ===============
 
-Study the configuration information in the Quick Start Administrator_Guide_.
+Study the configuration information in the Quick Start `Administrator Guide`_.
 The RPMs to be installed on the head node, compute nodes, and slurmdbd_ node can vary by configuration, but here is a suggested starting point:
 
 Head node
@@ -770,10 +784,10 @@ Configure Slurm logging
     mkdir /var/log/slurm
     chown slurm.slurm /var/log/slurm
 
-  See the more general description in ticket_8272_.
+  See the more general description in `ticket 8272`_.
 
-.. _Administrator_Guide: https://slurm.schedmd.com/quickstart_admin.html
-.. _ticket_8272: https://support.schedmd.com/show_bug.cgi?id=8272
+.. _Administrator Guide: https://slurm.schedmd.com/quickstart_admin.html
+.. _ticket 8272: https://support.schedmd.com/show_bug.cgi?id=8272
 
 .. _upgrading-slurm:
 
@@ -784,11 +798,11 @@ Preparing for an upgrade of Slurm
 ---------------------------------
 
 New Slurm_ updates are released about every 6 months (the interval was 9 months prior to Slurm_ 24.05).
-Follow the Upgrade_Guide_ instructions in the Slurm_Quick_Start_ page,
-see also presentations by Tim Wickberg in the Slurm_publications_ page.
+Follow the `Upgrade Guide`_ instructions in the `Slurm Quick Start`_ page,
+see also presentations by Tim Wickberg in the `Slurm publications`_ page.
 Pay attention to these statements: 
 
-* You may upgrade **at most by 2 major versions** (and 3 versions starting from 24.11), see the Upgrade_Guide_ page.
+* You may upgrade **at most by 2 major versions** (and 3 versions starting from 24.11), see the `Upgrade Guide`_ page.
 * When upgrading the version to a higher release number (e.g from 22.05.x to 23.02.x) **always** upgrade the slurmdbd_ daemon first.
 * Be mindful of your configured ``SlurmdTimeout`` and ``SlurmctldTimeout`` values:
   Increase/decrease them as needed.
@@ -798,14 +812,14 @@ Pay attention to these statements:
 
   Actually, the term "commands" here primarily refers to the **login nodes**,
   because all Slurm_ commands (sinfo_ , squeue_ etc.) are **not interoperable** with an older slurmctld_ version,
-  as explained in ticket_17418_, due to RPC_ changes!
+  as explained in `ticket 17418`_, due to RPC_ changes!
   It is OK to upgrade Slurm_ on login nodes **after** slurmctld_ has been upgraded.
   The slurmd_ on compute nodes can be upgraded over a period of time,
   and older slurmd_ versions will continue to work with an upgraded slurmctld_,
   although it is recommended to upgrade as soon as possible.
 * The following command can report current jobs that have been orphaned on the local cluster,
   and for correct accounting it is important to clean up such jobs.
-  Display and fix any Runaway_jobs_::
+  Display and fix any `Runaway jobs`_::
 
     sacctmgr show RunawayJobs
 
@@ -815,7 +829,7 @@ Pay attention to these statements:
 Regarding the Slurm_ database, also make sure to:
 
 * Make a database dump (see :ref:`backup-and-restore-of-database`) prior to the slurmdbd_ upgrade.
-* Start the slurmdbd_ service manually after the upgrade in order to avoid timeouts (see ticket_4450_).
+* Start the slurmdbd_ service manually after the upgrade in order to avoid timeouts (see `ticket 4450`_).
   In stead of starting the slurmdbd_ Systemd_ service, it **strongly recommended to start the slurmdbd daemon manually**.
   If you use the ``systemctl`` command, it is very likely to **exceed a Systemd_ time limit** and kill slurmdbd_ before the database conversion has been completed!
   
@@ -825,13 +839,13 @@ Regarding the Slurm_ database, also make sure to:
 
   See further info below.
 
-.. _Upgrade_Guide: https://slurm.schedmd.com/upgrades.html
-.. _ticket_4450: https://support.schedmd.com/show_bug.cgi?id=4450
+.. _Upgrade Guide: https://slurm.schedmd.com/upgrades.html
+.. _ticket 4450: https://support.schedmd.com/show_bug.cgi?id=4450
 .. _sinfo: https://slurm.schedmd.com/sinfo.html
 .. _squeue: https://slurm.schedmd.com/squeue.html
 .. _sacctmgr: https://slurm.schedmd.com/sacctmgr.html
 .. _RPC: https://en.wikipedia.org/wiki/Remote_procedure_call
-.. _Runaway_jobs: https://slurm.schedmd.com/sacctmgr.html#OPT_RunawayJobs
+.. _Runaway jobs: https://slurm.schedmd.com/sacctmgr.html#OPT_RunawayJobs
 .. _cron: https://en.wikipedia.org/wiki/Cron
 
 Upgrade of MySQL/MariaDB
@@ -857,9 +871,9 @@ Make a dry run database upgrade
 
 **Optional but strongly recommended**: You can test the database upgrade procedure before doing the real upgrade.
 
-In order to verify and time the slurmdbd_ database upgrade you may make a dry_run_ upgrade for testing before actual deployment.
+In order to verify and time the slurmdbd_ database upgrade you may make a `dry run`_ upgrade for testing before actual deployment.
 
-.. _dry_run: https://en.wikipedia.org/wiki/Dry_run_(testing)
+.. _dry run: https://en.wikipedia.org/wiki/Dry_run_(testing)
 
 Here is a suggested procedure:
 
@@ -881,19 +895,21 @@ Here is a suggested procedure:
 
    The MariaDB_/MySQL_ *password* will be asked for.
 
-   **IMPORTANT:**
-   Make sure the MariaDB_/MySQL_ database disk space (typically ``/var/lib/mysql``)
-   is **at least twice** as big as the normal usage in this folder, see :ref:`database_disk_space`.
-   If this is not the case, you must expand the filesystem's disk space sufficiently
-   before beginning the upgrade!
-   Verify that the disk space usage is well below 50%::
+   .. important::
 
-     df -Ph /var/lib/mysql/
+      Make sure the MariaDB_/MySQL_ database disk space (typically ``/var/lib/mysql``)
+      is **at least twice** as big as the normal usage in this folder, see :ref:`database_disk_space`.
+      If this is not the case, you must expand the filesystem's disk space sufficiently
+      before beginning the upgrade!
+      Verify that the disk space usage is well below 50%::
 
-   **IMPORTANT:**
-   Reading in the database dump may take **many minutes** or even **several hours**
-   depending on the size of the dump file, the storage system speed, and the CPU performance.
-   The ``time`` command will report the actual time usage.
+        df -Ph /var/lib/mysql/
+
+   .. important::
+
+      Reading in the database dump may take **many minutes** or even **several hours**
+      depending on the size of the dump file, the storage system speed, and the CPU performance.
+      The ``time`` command will report the actual time usage.
 
    If the dump file is in some compressed format use these commands in stead::
 
@@ -913,7 +929,9 @@ Here is a suggested procedure:
      SHOW VARIABLES LIKE 'innodb_lock_wait_timeout';
      quit;
 
-   **WARNING:** Use the *slurm* database user's password **in stead of** ``XXXXXXXX``.
+   .. warning::
+
+      Use the *slurm* database user's password **in stead of** ``XXXXXXXX``.
 
 6. The following actions must be performed on the drained compute node.
 
@@ -942,7 +960,9 @@ Here is a suggested procedure:
      /etc/slurm/slurmdbd.conf
      /etc/slurm/slurm.conf
 
-   **Important**: Edit these files to replace the database server name by ``localhost`` so that all further actions take place on the compute node, **not** the *real* database server.
+   .. important::
+
+      Edit these files to replace the database server name by ``localhost`` so that all further actions take place on the compute node, **not** the *real* database server.
 
    Configure this in ``slurmdbd.conf``::
 
@@ -1054,7 +1074,7 @@ The upgrading steps for the slurmdbd_ host are:
      export VER=26.05.6
      dnf update slurm*$VER*.rpm
 
-5. Start the slurmdbd_ service **manually** after the upgrade in order to avoid Systemd_ timeouts (see ticket_4450_).
+5. Start the slurmdbd_ service **manually** after the upgrade in order to avoid Systemd_ timeouts (see `ticket 4450`_).
    In stead of starting the slurmdbd_ service with ``systemctl``, it is necessary to **start the daemon manually**.
    If you were to use the ``systemctl`` command, it is very likely to 
    **exceed a system time limit** and kill slurmdbd_ before the database conversion has been completed,
@@ -1070,10 +1090,11 @@ The upgrading steps for the slurmdbd_ host are:
 
    Then stop slurmdbd_ with a Control-C_.
 
-   **IMPORTANT:**
-   Reading in the database dump may take **many minutes** or even **several hours**
-   depending on the size of the dump file, the storage system speed, and the CPU performance.
-   The ``time`` command will report the actual time usage.
+   .. important::
+
+      Reading in the database dump may take **many minutes** or even **several hours**
+      depending on the size of the dump file, the storage system speed, and the CPU performance.
+      The ``time`` command will report the actual time usage.
 
 6. Now start the slurmdbd_ service normally::
 
@@ -1083,10 +1104,12 @@ The upgrading steps for the slurmdbd_ host are:
 
      sacctmgr show user -s
 
-**WARNING:** Newer versions of user commands like ``sinfo``, ``squeue`` etc. are **not interoperable** with an older 
-slurmctld_ version, as explained in ticket_17418_, due to RPC_ changes!
+.. warning::
 
-.. _ticket_17418: https://support.schedmd.com/show_bug.cgi?id=17418
+   Newer versions of user commands like ``sinfo``, ``squeue`` etc. are **not interoperable** with an older
+   slurmctld_ version, as explained in `ticket 17418`_, due to RPC_ changes!
+
+.. _ticket 17418: https://support.schedmd.com/show_bug.cgi?id=17418
 .. _Control-C: https://en.wikipedia.org/wiki/Control-C
 
 Upgrade slurmctld
@@ -1215,7 +1238,7 @@ On the compute nodes, only, you may consider installing the Slurm_ implementatio
 
   Optional: dnf install slurm-libpmi-$VER*rpm
 
-However, it is recommended to install in stead the OpenPMIx_ libraries as described in Optional_prerequisites_.
+However, it is recommended to install in stead the OpenPMIx_ libraries as described in `Optional prerequisites <Optional_prerequisites_>`__.
 
 Upgrade the login nodes
 ..........................
@@ -1226,7 +1249,7 @@ your cluster's login nodes must be upgraded, for example::
   export VER=26.05.6
   dnf update slurm*$VER-*.rpm
 
-Login nodes should have the RPMs described in the Installing_RPMs_ section above.
+Login nodes should have the RPMs described in the `Installing RPMs <Installing_RPMs_>`__ section above.
 
 Migrate the slurmctld service to another server
 =================================================
@@ -1242,15 +1265,15 @@ since a major improvement is stated in the
 * *Update slurmstepd processes with current SlurmctldHost settings, allowing for controller changes without draining all compute jobs.*
 
 This change allows slurmstepd_ to receive an updated ``SlurmctldHost`` setting so that running jobs will report back to the new controller when they finish.
-See the Slurm_publications_ presentation ``Slurm 23.02, 23.11, and Beyond`` by Tim Wickberg, SchedMD.
-Notice, however, that slurmd_ ignores any changes in slurm.conf_ or the DNS SRV_record_ (i.e., when running a :ref:`configless-slurm-setup`):
+See the `Slurm publications`_ presentation ``Slurm 23.02, 23.11, and Beyond`` by Tim Wickberg, SchedMD.
+Notice, however, that slurmd_ ignores any changes in slurm.conf_ or the DNS `SRV record`_ (i.e., when running a :ref:`configless-slurm-setup`):
 
-* When slurmd_ is started, it caches its configuration files as is discussed in ticket_20462_.
+* When slurmd_ is started, it caches its configuration files as is discussed in `ticket 20462`_.
 
-* Therefore it is required to restart slurmd_ on all compute notes after modifying slurm.conf_ and the DNS SRV_record_ (if applicable).
+* Therefore it is required to restart slurmd_ on all compute notes after modifying slurm.conf_ and the DNS `SRV record`_ (if applicable).
 
 The slurmctld_ migration process for Slurm_ 23.11 and later does **not** require to stop all running jobs,
-and the details are discussed in ticket_20070_ .
+and the details are discussed in `ticket 20070`_ .
 
 We have successfully performed a slurmctld_ migration following this procedure:
 
@@ -1273,7 +1296,7 @@ We have successfully performed a slurmctld_ migration following this procedure:
      touch /var/log/slurm/slurmctld.log
      chown -R slurm.slurm /var/log/slurm
 
-4. In configless_ Slurm_ clusters update the DNS SRV_record_, see :ref:`configless-slurm-setup`
+4. In configless_ Slurm_ clusters update the DNS `SRV record`_, see :ref:`configless-slurm-setup`
 
 5. Migrate slurmctld_ to new machine:
    Make a tar-ball copy or rsync_ the ``StateSaveLocation`` directory (typically ``/var/spool/slurmctld``)
@@ -1291,7 +1314,7 @@ We have successfully performed a slurmctld_ migration following this procedure:
      systemctl start slurmctld
      systemctl enable slurmctld
 
-8. As discussed in ticket_20462_ it is necessary to restart slurmd_ on **all compute nodes**
+8. As discussed in `ticket 20462`_ it is necessary to restart slurmd_ on **all compute nodes**
    so they can pick up the new ``SlurmctldHost`` value in slurm.conf_.
    For example, use the clush_ command (see the :ref:`SLURM` page about ClusterShell_)::
 
@@ -1306,10 +1329,10 @@ We have successfully performed a slurmctld_ migration following this procedure:
 
 If **not** using :ref:`configless-slurm-setup` you must distribute slurm.conf_ manually to all nodes in step 4.
 
-.. _SRV_record: https://en.wikipedia.org/wiki/SRV_record
+.. _SRV record: https://en.wikipedia.org/wiki/SRV_record
 .. _slurmstepd: https://slurm.schedmd.com/slurmstepd.html
-.. _ticket_20070: https://support.schedmd.com/show_bug.cgi?id=20070
-.. _ticket_20462: https://support.schedmd.com/show_bug.cgi?id=20462
+.. _ticket 20070: https://support.schedmd.com/show_bug.cgi?id=20070
+.. _ticket 20462: https://support.schedmd.com/show_bug.cgi?id=20462
 .. _rsync: https://en.wikipedia.org/wiki/Rsync
 
 Migrate slurmctld version <= 23.02
@@ -1335,7 +1358,7 @@ Especially the ``slurmctld.log`` file on the controller machine may grow very la
 Therefore you probably want to configure logrotate_ to administer your log files.
 On RHEL Linux and clones the logrotate_ configuration files are in the ``/etc/logrotate.d/`` directory.
 
-Manual configuration of logging is required because the SchedMD_ RPM files do not contain the logrotate setup, see ticket_3904_, ticket_2215_, and ticket_4393_.
+Manual configuration of logging is required because the SchedMD_ RPM files do not contain the logrotate setup, see `ticket 3904`_, `ticket 2215`_, and `ticket 4393`_.
 See also the section *LOGGING* at the end of the slurm.conf_ page with an example logrotate script.
 
 First install the relevant RPM::
@@ -1364,17 +1387,19 @@ Create the following script ``/etc/logrotate.d/slurm`` which will rotate and com
         endscript
   }
 
-**Warning:** Do **not** run ``scontrol reconfig`` or restart slurmctld_ to rotate the log files, since this will incur a huge overhead.
+.. warning::
+
+   Do **not** run ``scontrol reconfig`` or restart slurmctld_ to rotate the log files, since this will incur a huge overhead.
 
 See the NEWS_ file for changes related to SIGUSR2_ in Slurm_ 17.11.0pre2::
 
   Modify all daemons to re-open log files on receipt of SIGUSR2 signal. This is much than using SIGHUP to re-read the configuration file and rebuild various tables.
 
 .. _logrotate: https://github.com/logrotate/logrotate
-.. _ticket_3402: https://support.schedmd.com/show_bug.cgi?id=3402
-.. _ticket_3904: https://support.schedmd.com/show_bug.cgi?id=3904
-.. _ticket_2215: https://support.schedmd.com/show_bug.cgi?id=2215
-.. _ticket_4393: https://support.schedmd.com/show_bug.cgi?id=4393
-.. _ticket_9264: https://support.schedmd.com/show_bug.cgi?id=9264
+.. _ticket 3402: https://support.schedmd.com/show_bug.cgi?id=3402
+.. _ticket 3904: https://support.schedmd.com/show_bug.cgi?id=3904
+.. _ticket 2215: https://support.schedmd.com/show_bug.cgi?id=2215
+.. _ticket 4393: https://support.schedmd.com/show_bug.cgi?id=4393
+.. _ticket 9264: https://support.schedmd.com/show_bug.cgi?id=9264
 .. _NEWS: https://github.com/SchedMD/slurm/blob/master/NEWS
 .. _SIGUSR2: https://www.gnu.org/software/libc/manual/html_node/Miscellaneous-Signals.html

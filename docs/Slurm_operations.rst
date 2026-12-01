@@ -9,18 +9,18 @@ Click on a heading to expand or collapse it, or use the menu bar on the left.
 Jump to our top-level Slurm page: :ref:`SLURM`
 
 .. _Slurm: https://www.schedmd.com/
-.. _Slurm_homepage: https://www.schedmd.com/
-.. _Slurm_docs: https://slurm.schedmd.com/
-.. _Slurm_Quick_Start: https://slurm.schedmd.com/quickstart_admin.html
-.. _Command_Summary: https://slurm.schedmd.com/pdfs/summary.pdf
-.. _Slurm_FAQ: https://slurm.schedmd.com/faq.html
-.. _Slurm_download: https://slurm.schedmd.com/download.html
-.. _Slurm_mailing_lists: https://lists.schedmd.com/cgi-bin/dada/mail.cgi/list
-.. _slurm_devel_archive: https://groups.google.com/forum/#!forum/slurm-devel
-.. _Slurm_publications: https://slurm.schedmd.com/publications.html
-.. _Slurm_tutorials: https://slurm.schedmd.com/tutorials.html
-.. _Slurm_bugs: https://support.schedmd.com
-.. _Slurm_man_pages: https://slurm.schedmd.com/man_index.html
+.. _Slurm homepage: https://www.schedmd.com/
+.. _Slurm docs: https://slurm.schedmd.com/
+.. _Slurm Quick Start: https://slurm.schedmd.com/quickstart_admin.html
+.. _Command Summary: https://slurm.schedmd.com/pdfs/summary.pdf
+.. _Slurm FAQ: https://slurm.schedmd.com/faq.html
+.. _Slurm download: https://slurm.schedmd.com/download.html
+.. _Slurm mailing lists: https://lists.schedmd.com/cgi-bin/dada/mail.cgi/list
+.. _slurm devel archive: https://groups.google.com/forum/#!forum/slurm-devel
+.. _Slurm publications: https://slurm.schedmd.com/publications.html
+.. _Slurm tutorials: https://slurm.schedmd.com/tutorials.html
+.. _Slurm bugs: https://support.schedmd.com
+.. _Slurm man pages: https://slurm.schedmd.com/man_index.html
 .. _slurm.conf: https://slurm.schedmd.com/slurm.conf.html
 .. _scontrol: https://slurm.schedmd.com/scontrol.html
 .. _sacctmgr: https://slurm.schedmd.com/sacctmgr.html
@@ -79,8 +79,8 @@ Useful sysadmin commands:
 MPI setup
 =========
 
-MPI use under Slurm_ depends upon the type of MPI being used, see MPI_Users_Guide_.
-The current versions of Slurm_ and OpenMPI_ support task launch using the srun_ command, see the MPI_Guide_OpenMPI_.
+MPI use under Slurm_ depends upon the type of MPI being used, see `MPI Users Guide`_.
+The current versions of Slurm_ and OpenMPI_ support task launch using the srun_ command, see the `MPI Guide OpenMPI`_.
 
 For OpenPMIx_ please see the :ref:`Optional_prerequisites` page.
 
@@ -88,8 +88,8 @@ It may be convenient to add this line to slurm.conf_::
 
   MpiDefault=pmi2
 
-.. _MPI_Users_Guide: https://slurm.schedmd.com/mpi_guide.html
-.. _MPI_Guide_OpenMPI: https://slurm.schedmd.com/mpi_guide.html#open_mpi
+.. _MPI Users Guide: https://slurm.schedmd.com/mpi_guide.html
+.. _MPI Guide OpenMPI: https://slurm.schedmd.com/mpi_guide.html#open_mpi
 .. _OpenMPI: https://www.open-mpi.org/
 .. _OpenPMIx: https://github.com/openpmix/openpmix
 
@@ -112,7 +112,7 @@ CPU management
 ==============
 
 It is important to understand how Slurm_ manages nodes, CPUs, tasks etc.
-This is documented in the cpu_management_ page.
+This is documented in the `cpu management <cpu_management_>`__ page.
 
 .. _cpu_management: https://slurm.schedmd.com/cpu_management.html
 
@@ -188,7 +188,7 @@ Our Slurm_ monitoring tools psjob_ and psnode_ use gpustat_ on nodes with GPU GR
 The *Slurm Profiling Service* sps_ is a lightweight job profiler which bridges the gap between numerical job stats and full-blown application profiling.
 The sps_ is a SPANK_ plugin.
 When built with GPU support it will also monitor any NVIDIA or AMD GPUs.
-After the job finishes, a job Epilog_ task (see Prolog_and_Epilog_Guide_) calls a series of linked clean up scripts which visualise the data into both ASCII and PNG plots,
+After the job finishes, a job Epilog_ task (see `Prolog and Epilog Guide`_) calls a series of linked clean up scripts which visualise the data into both ASCII and PNG plots,
 then writes the ASCII charts to the Slurm job log and compresses everything into a tarball.
 
 .. _gpustat: https://github.com/wookayin/gpustat
@@ -198,7 +198,7 @@ then writes the ASCII charts to the Slurm job log and compresses everything into
 .. _psnode: https://github.com/OleHolmNielsen/Slurm_tools/blob/master/nodes/psnode
 .. _sps: https://github.com/mhagdorn/sps
 .. _SPANK: https://slurm.schedmd.com/spank.html
-.. _Prolog_and_Epilog_Guide: https://slurm.schedmd.com/prolog_epilog.html
+.. _Prolog and Epilog Guide: https://slurm.schedmd.com/prolog_epilog.html
 .. _Epilog: https://slurm.schedmd.com/slurm.conf.html#OPT_Epilog
 
 .. _Slurm_power_saving:
@@ -208,12 +208,12 @@ Slurm power saving
 
 Slurm_ provides an integrated power saving mechanism for powering down idle nodes, 
 and starting them again when jobs need to be scheduled, 
-see the Slurm_Power_Saving_Guide_.
+see the `Slurm Power Saving Guide`_.
 
-We provide some Slurm_power_saving_scripts_ which may be useful for power management using IPMI_ or with cloud services.
+We provide some `Slurm power saving scripts`_ which may be useful for power management using IPMI_ or with cloud services.
 
-.. _Slurm_Power_Saving_Guide: https://slurm.schedmd.com/power_save.html
-.. _Slurm_power_saving_scripts: https://github.com/OleHolmNielsen/Slurm_tools/tree/master/power_save
+.. _Slurm Power Saving Guide: https://slurm.schedmd.com/power_save.html
+.. _Slurm power saving scripts: https://github.com/OleHolmNielsen/Slurm_tools/tree/master/power_save
 .. _IPMI: https://en.wikipedia.org/wiki/Intelligent_Platform_Management_Interface
 
 Utilities for Slurm
@@ -221,7 +221,7 @@ Utilities for Slurm
 
 Here we list some useful third-party utilities that Slurm_ administrators or users may find useful:
 
-* A comprehensive list of tools on the Slurm_download_ page.
+* A comprehensive list of tools on the `Slurm download`_ page.
 
 * Slurm_ tools by Ole Holm Nielsen: https://github.com/OleHolmNielsen/Slurm_tools
   including:
@@ -260,8 +260,8 @@ There exist a number of Open Source tools for graphical monitoring of Slurm:
 * `Graphing sdiag with Graphite <https://giovannitorres.me/graphing-sdiag-with-graphite.html>`_ using Graphite_.
   See also `slurm-diamond-collector <https://github.com/fasrc/slurm-diamond-collector>`_.
 
-* `Prometheus Slurm Exporter <https://github.com/vpenso/prometheus-slurm-exporter>`_ with a Grafana_ Slurm_dashboard_.
-  These tools may be used with the Slurm_metrics_ system (from Slurm_ 25.11).
+* `Prometheus Slurm Exporter <https://github.com/vpenso/prometheus-slurm-exporter>`_ with a Grafana_ `Slurm dashboard`_.
+  These tools may be used with the `Slurm metrics`_ system (from Slurm_ 25.11).
 
 * `Slurmbrowser <https://source.uit.no/roy.dragseth/slurmbrowser/blob/master/README.md>`_ A really thin web layer above Slurm.
   This tool requires *Ganglia*.  Install first the RPMs ``python-virtualenv python2-bottle``.
@@ -270,8 +270,8 @@ There exist a number of Open Source tools for graphical monitoring of Slurm:
 .. _XDMoD: https://open.xdmod.org/
 .. _Graphite: https://graphite.readthedocs.org/en/latest/
 .. _Grafana: https://grafana.com/
-.. _Slurm_dashboard: https://grafana.com/dashboards/4323
-.. _Slurm_metrics: https://slurm.schedmd.com/metrics.html
+.. _Slurm dashboard: https://grafana.com/dashboards/4323
+.. _Slurm metrics: https://slurm.schedmd.com/metrics.html
 
 Working with Compute nodes
 ==========================
@@ -306,7 +306,7 @@ some non-Slurm tools may be used as shown below.
 The nodeset command
 ...................
 
-The ClusterShell_tool_ 's nodeset_ command (see below) enables easy manipulation of node sets, as well as node groups, at the command line level. 
+The `ClusterShell tool`_ 's nodeset_ command (see below) enables easy manipulation of node sets, as well as node groups, at the command line level. 
 For example::
 
   $ nodeset --expand node[13-15,17-19]
@@ -345,7 +345,7 @@ Hostlist expressions for left-hand and right-hand nodes or other node increments
 
 When managing separately the left-hand and right-hand nodes in a Lenovo compute tray,
 or any other subset of compute nodes,
-the ClusterShell_tool_ comes in handily for selecting subsets of nodes.
+the `ClusterShell tool`_ comes in handily for selecting subsets of nodes.
 Let us assume that nodes are named numerically so that left-hand nodes have odd numbers,
 whereas right-hand nodes have even numbers, for example the *left,right,left,right,...* nodes::
 
@@ -357,7 +357,7 @@ The clush_ command can now perform commands separately::
   clush -bw e[002-024/2] echo I am a right-hand node
 
 Unfortunately, Slurm_ doesn't recognize this syntax of node number increments.
-Here you can use the ClusterShell_tool_'s command nodeset_ to print Slurm_ compatible nodelists to be used as Slurm_ command arguments::
+Here you can use the `ClusterShell tool`_'s command nodeset_ to print Slurm_ compatible nodelists to be used as Slurm_ command arguments::
 
   $ nodeset -f e[001-024/2]
   e[001,003,005,007,009,011,013,015,017,019,021,023]
@@ -398,7 +398,7 @@ First the user must generate personal SSH keys (placed in the ``$HOME/.ssh/`` fo
 
 Each user may use the convenient tool authorized_keys_ for generating SSH keys and adding them to the ``$HOME/.ssh/authorized_keys`` file.
 
-For external computers the personal SSH_authorized_keys_
+For external computers the personal `SSH authorized keys`_
 (preferably protected with a *passphrase* or *Multi-Factor Authentication*) should be used.
 
 For the servers running the slurmctld_ and slurmdbd_ services it is strongly recommended **not** to permit login by normal users because they have no business on those servers!
@@ -416,16 +416,16 @@ Then restart the SSH service::
 Host-based authentication
 .........................
 
-Another way to enable password-less SSH login is to configure login nodes and compute nodes in the cluster to allow Host-based_Authentication_.
+Another way to enable password-less SSH login is to configure login nodes and compute nodes in the cluster to allow `Host-based Authentication <Host-based_Authentication_>`__.
 Please beware that:
 
-* For security reasons it is strongly recommended **not** to include the Slurm_ slurmctld_ and slurmdbd_ servers in the Host-based_Authentication_
+* For security reasons it is strongly recommended **not** to include the Slurm_ slurmctld_ and slurmdbd_ servers in the `Host-based Authentication <Host-based_Authentication_>`__
   because normal users have no business on those servers!
-* For security reasons the **root** user is not allowed to use Host-based_Authentication_.
+* For security reasons the **root** user is not allowed to use `Host-based Authentication <Host-based_Authentication_>`__.
   You can add root's public key to the ``/root/.ssh/authorized_keys`` file on all compute nodes for easy SSH access.
 * Furthermore, personal computers and other computers outside the cluster **MUST NOT be trusted** by the cluster nodes!
-  For external computers the personal SSH_authorized_keys_ (preferably protected with a *passphrase* or Multi_Factor_Authentication_) should be used.
-* You need to understand that Host-based_Authentication_ is a *bad idea in general*,
+  For external computers the personal `SSH authorized keys`_ (preferably protected with a *passphrase* or `Multi Factor Authentication`_) should be used.
+* You need to understand that `Host-based Authentication <Host-based_Authentication_>`__ is a *bad idea in general*,
   but that it is a good and secure solution within a single Linux cluster's security perimeter, see for example:
 
   * `Implementing ssh hostbased authentication <https://hea-www.harvard.edu/~fine/Tech/ssh-host-based.html>`_.
@@ -433,7 +433,7 @@ Please beware that:
 
 * It is recommended to configure the slurm-pam-adopt_ module on the nodes to control and restrict SSH access, see :ref:`pam-module-restrictions`.
 
-Here are the steps for configuring Host-based_Authentication_:
+Here are the steps for configuring `Host-based Authentication <Host-based_Authentication_>`__:
 
 1. First populate all SSH keys in the file ``/etc/ssh/ssh_known_hosts`` as shown above.
 
@@ -495,28 +495,28 @@ and the verbose output should inform you::
 .. _ssh-keyscan: https://linux.die.net/man/1/ssh-keyscan
 .. _ssh-keygen: https://www.ssh.com/ssh/keygen/
 .. _ssh_config: https://linux.die.net/man/5/ssh_config
-.. _SSH_authorized_keys: https://www.ssh.com/ssh/authorized_keys/openssh
+.. _SSH authorized keys: https://www.ssh.com/ssh/authorized_keys/openssh
 .. _Host-based_Authentication: https://en.wikibooks.org/wiki/OpenSSH/Cookbook/Host-based_Authentication
 .. _authorized_keys: https://github.com/OleHolmNielsen/Slurm_tools/tree/master/SSH
 .. _rfc4462: https://www.ietf.org/rfc/rfc4462.txt
-.. _Multi_Factor_Authentication: https://www.redhat.com/sysadmin/mfa-linux
+.. _Multi Factor Authentication: https://www.redhat.com/sysadmin/mfa-linux
 
 .. _clustershell:
 
 ClusterShell
 ------------
 
-The ClusterShell_tool_ is an event-driven open source Python library, designed to run local or distant commands in parallel on server farms or on large Linux clusters.
+The `ClusterShell tool`_ is an event-driven open source Python library, designed to run local or distant commands in parallel on server farms or on large Linux clusters.
 It provides a light and unified command execution Python framework to help administer GNU/Linux or BSD clusters.
-There is a ClusterShell_manual_ and a ClusterShell_configuration_ guide,
-and you can view the ClusterShell_source_.
+There is a `ClusterShell manual`_ and a `ClusterShell configuration`_ guide,
+and you can view the `ClusterShell source`_.
 
-.. _ClusterShell_manual: https://clustershell.readthedocs.io/en/latest/
-.. _ClusterShell_configuration: https://clustershell.readthedocs.io/en/latest/config.html
-.. _ClusterShell_tool: https://clustershell.readthedocs.io/en/latest/intro.html
-.. _ClusterShell_source: https://github.com/cea-hpc/clustershell
+.. _ClusterShell manual: https://clustershell.readthedocs.io/en/latest/
+.. _ClusterShell configuration: https://clustershell.readthedocs.io/en/latest/config.html
+.. _ClusterShell tool: https://clustershell.readthedocs.io/en/latest/intro.html
+.. _ClusterShell source: https://github.com/cea-hpc/clustershell
 
-Install the ClusterShell_tool_ from the EPEL_ repository::
+Install the `ClusterShell tool`_ from the EPEL_ repository::
 
   dnf install epel-release
   dnf install clustershell
@@ -532,12 +532,12 @@ You should define *slurm* as the default group in ``/etc/clustershell/groups.con
   default: slurm
 
 .. _zero-padding: https://clustershell.readthedocs.io/en/latest/tools/nodeset.html#zero-padding
-.. _issue_293: https://github.com/cea-hpc/clustershell/issues/293
+.. _issue 293: https://github.com/cea-hpc/clustershell/issues/293
 
 Using ClusterShell
 ....................
 
-You can list all node groups including hostnames and node counts using this ClusterShell_tool_ command::
+You can list all node groups including hostnames and node counts using this `ClusterShell tool`_ command::
 
   cluset -LLL
 
@@ -545,12 +545,12 @@ Simple usage of clush_::
 
   clush -w node[001-003] date
 
-For convenience you can use bash_command_completion_ for the clush_ command::
+For convenience you can use `bash command completion`_ for the clush_ command::
 
   clush -w node[TAB][TAB] [-b|-B]
   clush -g group[TAB][TAB] [-b|-B]
 
-(note that additional arguments ``-b`` or ``-B`` must come last, they are missing in clush_PR_563_).
+(note that additional arguments ``-b`` or ``-B`` must come last, they are missing in `clush PR 563`_).
 
 For a Slurm_ partition::
 
@@ -590,14 +590,14 @@ For example::
 .. _clush: https://clustershell.readthedocs.io/en/latest/tools/clush.html
 .. _nodeset: https://clustershell.readthedocs.io/en/latest/tools/nodeset.html
 .. _bash-completion: https://github.com/scop/bash-completion
-.. _bash_command_completion: https://www.gnu.org/software/gnuastro/manual/html_node/Bash-TAB-completion-tutorial.html
-.. _clush_PR_563: https://github.com/cea-hpc/clustershell/pull/563
+.. _bash command completion: https://www.gnu.org/software/gnuastro/manual/html_node/Bash-TAB-completion-tutorial.html
+.. _clush PR 563: https://github.com/cea-hpc/clustershell/pull/563
 
 Skipping powered_down nodes
 .............................
 
 The clush_ command will obviously be unable to run commands on nodes that have been powered down by :ref:`Slurm_power_saving`.
-It is therefore desirable to configure the ClusterShell_tool_ to skip powered down nodes.
+It is therefore desirable to configure the `ClusterShell tool`_ to skip powered down nodes.
 
 A **very useful** new state filtering was added to the sinfo_ command starting from Slurm_ 25.05::
 
@@ -605,7 +605,7 @@ A **very useful** new state filtering was added to the sinfo_ command starting f
 
 We can use this to specify the state ``~POWERED_DOWN`` (meaning *not powered down*),
 so that nodes that have been powered down by :ref:`Slurm_power_saving` will be skipped by clush_.
-See also ticket_21428_.
+See also `ticket 21428`_.
 
 An example usage of this is::
 
@@ -621,12 +621,12 @@ You can even configure the ``clush -a`` command to include **only** the ``~POWER
 
 Note that nodes with states such as ``Down`` (for example, crashed nodes) will not be skipped!
 
-.. _ticket_21428: https://support.schedmd.com/show_bug.cgi?id=21428
+.. _ticket 21428: https://support.schedmd.com/show_bug.cgi?id=21428
 
 Copying files with ClusterShell
 ...............................
 
-When ClusterShell_tool_ has been set up, it's very simply to copy files and folders to nodes, see the clush_ manual page.
+When `ClusterShell tool`_ has been set up, it's very simply to copy files and folders to nodes, see the clush_ manual page.
 Example::
 
   clush -bw node[001-099] --copy /etc/slurm/slurm.conf --dest /etc/slurm/
@@ -680,7 +680,7 @@ like ``boot``, ``down`` or ``drained`` nodes (but **not** ``draining`` nodes)::
   sacctmgr show event where nodes=XXX
 
 Optional flags can be used to modify the database search or the output fields,
-see SPECIFICATIONS_FOR_EVENTS_ and SHOW-EVENT-FORMAT-OPTIONS_.
+see `SPECIFICATIONS FOR EVENTS`_ and SHOW-EVENT-FORMAT-OPTIONS_.
 Default period of start of events is 00:00:00 of the previous day.
 For example::
 
@@ -690,7 +690,7 @@ For example::
   sacctmgr show event where nodes=XXX Format=NodeName,TimeStart,Duration,State,Reason
   sacctmgr show event where nodes=XXX Format=NodeName,TimeStart,Duration,State,Reason%-40
 
-.. _SPECIFICATIONS_FOR_EVENTS: https://slurm.schedmd.com/sacctmgr.html#SECTION_SPECIFICATIONS-FOR-EVENTS
+.. _SPECIFICATIONS FOR EVENTS: https://slurm.schedmd.com/sacctmgr.html#SECTION_SPECIFICATIONS-FOR-EVENTS
 .. _SHOW-EVENT-FORMAT-OPTIONS: https://slurm.schedmd.com/sacctmgr.html#SECTION_LIST/SHOW-EVENT-FORMAT-OPTIONS
 
 Resume an offline node
@@ -755,9 +755,9 @@ Nodes can be added or removed by modifying the slurm.conf_ file and distributing
 If you use the topology.conf_ configuration, that file must also be updated and distributed to all nodes.
 If you run a :ref:`configless-slurm-setup` setup then the configuration files are served automatically to nodes by the slurmctld_.
 
-Starting in Slurm_ 22.05, nodes can be dynamically added and removed from Slurm, see dynamic_nodes_.
+Starting in Slurm_ 22.05, nodes can be dynamically added and removed from Slurm, see `dynamic nodes`_.
 
-.. _dynamic_nodes: https://slurm.schedmd.com/dynamic_nodes.html
+.. _dynamic nodes: https://slurm.schedmd.com/dynamic_nodes.html
 
 If nodes must initially be unavailable for starting jobs, define them in slurm.conf_ with a *State* and optionally a *Reason* parameter::
 
@@ -789,7 +789,7 @@ Furthermore, the slurmd_ service on all compute nodes must also be restarted in 
 
   clush -ba systemctl restart slurmd
 
-See advice from the Slurm_publications_ talk *Technical: Field Notes Mark 2: Random Musings From Under A New Hat, Tim Wickberg, SchedMD* (2018) on the *Safe procedure*:
+See advice from the `Slurm publications`_ talk *Technical: Field Notes Mark 2: Random Musings From Under A New Hat, Tim Wickberg, SchedMD* (2018) on the *Safe procedure*:
 
 1. Stop slurmctld
 2. Change configs
@@ -807,7 +807,9 @@ See also https://thread.gmane.org/gmane.comp.distributed.slurm.devel/3039 (comme
 Rebooting nodes
 ---------------
 
-Slurm_ can reboot nodes by::
+Slurm_ can reboot nodes by:
+
+.. code-block:: none
 
   scontrol reboot [ASAP] [NodeList]
     Reboot  all nodes in the system when they become idle using the RebootProgram as configured in Slurm's slurm.conf file.
@@ -815,12 +817,14 @@ Slurm_ can reboot nodes by::
     Accepts an option list of nodes to reboot.
     By default all nodes are rebooted. 
 
-**NOTE**: The reboot request will be ignored for hosts in the following states: ``FUTURE, POWER_DOWN, POWERED_DOWN, POWERING_DOWN, REBOOT_ISSUED, REBOOT_REQUESTED``,
-see ticket_18505_.
-Currently, no warning is issued in such cases.
-From Slurm_ 24.08 an error message will be printed by ``scontrol reboot`` when a node reboot request is ignored due to the current node state.
+.. note::
 
-.. _ticket_18505: https://support.schedmd.com/show_bug.cgi?id=18505
+   The reboot request will be ignored for hosts in the following states: ``FUTURE, POWER_DOWN, POWERED_DOWN, POWERING_DOWN, REBOOT_ISSUED, REBOOT_REQUESTED``,
+   see `ticket 18505`_.
+   Currently, no warning is issued in such cases.
+   From Slurm_ 24.08 an error message will be printed by ``scontrol reboot`` when a node reboot request is ignored due to the current node state.
+
+.. _ticket 18505: https://support.schedmd.com/show_bug.cgi?id=18505
 
 Compute node OS and firmware updates
 ------------------------------------
@@ -855,7 +859,7 @@ Error messages such as this one may occur::
   getshmem_C in getshmem.c: cannot create shared segment 8
   No space left on device 
 
-See also ticket_7232_.
+See also `ticket 7232`_.
 
 Information on the inter-process communication facilities::
 
@@ -865,7 +869,7 @@ Users and root can clean up unused data by::
 
   ipcrm -a
 
-.. _ticket_7232: https://support.schedmd.com/show_bug.cgi?id=7232
+.. _ticket 7232: https://support.schedmd.com/show_bug.cgi?id=7232
 
 .. _resource_reservation:
 
@@ -932,7 +936,7 @@ See the FAQ `How can I get shell prompts in interactive mode? <https://slurm.sch
 
   srun --pty bash -i [additional options]
 
-If you need to run MPI tasks, see MPI_Guide_OpenMPI_.
+If you need to run MPI tasks, see `MPI Guide OpenMPI`_.
 It is required to invoke srun_ with pmi2 or pmix support as shown above in the MPI section, for example::
 
   srun --pty --mpi=pmi2 bash -i [additional options]
@@ -940,8 +944,8 @@ It is required to invoke srun_ with pmi2 or pmix support as shown above in the M
 Job arrays
 ----------
 
-Slurm_ job_arrays_ offer a mechanism for submitting and managing collections of similar jobs quickly and easily.
-Please note that job_arrays_ are subject to the **same limits**
+Slurm_ `job arrays <job_arrays_>`__ offer a mechanism for submitting and managing collections of similar jobs quickly and easily.
+Please note that `job arrays <job_arrays_>`__ are subject to the **same limits**
 (such as MaxSubmitJobs_) as ordinary batch jobs.
 
 It is important to understand that job arrays, only at the moment when an individual job starts running, become independent jobs (similar to non-array jobs) 
@@ -961,7 +965,7 @@ To see the relationship between job arrays and JobIDs, this is a useful command 
 Useful commands
 ---------------
 
-See the overview of Slurm_man_pages_ as well as the individual command man-pages.
+See the overview of `Slurm man pages`_ as well as the individual command man-pages.
 
 .. list-table::
   :widths: 4 4

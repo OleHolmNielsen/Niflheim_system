@@ -16,11 +16,11 @@ System and network setup
 PXE Network Booting
 -------------------------
 
-An OS installation using Kickstart_ can be made with PXE-booting_ or PXE_and_UEFI_ network booting.
+An OS installation using Kickstart_ can be made with PXE-booting_ or `PXE and UEFI`_ network booting.
 
 .. _PXE-booting: https://wiki.fysik.dtu.dk/ITwiki/PXE-booting
-.. _PXE_and_UEFI: https://wiki.fysik.dtu.dk/ITwiki/PXE_and_UEFI
-.. _PXE: http://en.wikipedia.org/wiki/Preboot_Execution_Environment
+.. _PXE and UEFI: https://wiki.fysik.dtu.dk/ITwiki/PXE_and_UEFI
+.. _PXE: https://en.wikipedia.org/wiki/Preboot_Execution_Environment
 
 Node's BIOS boot order
 ----------------------
@@ -63,7 +63,7 @@ Our configuration in ``/etc/dhcpd.conf`` is (partially)::
 
 Of course, you have to change IP addresses and domain-names for your own cluster. 
 
-If your cluster is on a `private Internet <http://en.wikipedia.org/wiki/Private_network>`_ 
+If your cluster is on a `private Internet <https://en.wikipedia.org/wiki/Private_network>`_ 
 (such as the 10.x.y.z net) and your DHCP server has multiple network interfaces, 
 you must make sure that your DHCP server doesn't offer DHCP-service to the non-cluster networks (a sure way to find a lot of angry colleagues before long :-). 
 Edit the Redhat configuration file ``/etc/sysconfig/dhcpd`` to contain::
@@ -122,15 +122,15 @@ See a general description from the Fedora page:
   Using Kickstart_, a system administrator can create a single file containing the answers to all the questions that would normally be asked during a typical installation.
 
 * Kickstart_ files can be kept on a server system and read by individual computers during the installation.
-  This installation method can support the use of a single Kickstart_file_ to install Fedora_ or Red Hat Enterprise Linux on multiple machines,
+  This installation method can support the use of a single `Kickstart file`_ to install Fedora_ or Red Hat Enterprise Linux on multiple machines,
   making it ideal for network and system administrators.
 
-There is documentation of the Kickstart_file_ syntax.
+There is documentation of the `Kickstart file`_ syntax.
 
-A Kickstart_ installation can be made using PXE-booting_ or PXE_and_UEFI_ network booting.
+A Kickstart_ installation can be made using PXE-booting_ or `PXE and UEFI`_ network booting.
 
 .. _Kickstart: https://pykickstart.readthedocs.io/en/latest/kickstart-docs.html#chapter-1-introduction
-.. _Kickstart_file: https://anaconda-installer.readthedocs.io/en/latest/kickstart.html
+.. _Kickstart file: https://anaconda-installer.readthedocs.io/en/latest/kickstart.html
 .. _RHEL: https://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux
 .. _AlmaLinux: https://almalinux.org/
 .. _RockyLinux: https://www.rockylinux.org

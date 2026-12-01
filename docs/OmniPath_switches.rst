@@ -13,13 +13,13 @@ From early 2021 the Intel Omni-Path product has been taken over by a spin-out co
 
 Download of software and documentation is available from CornelisNetworks_:
 
-* Download of OmniPath_software_ (free of charge, but registration is needed).
+* Download of `OmniPath software`_ (free of charge, but registration is needed).
 
 There is a *Omni-Path User Group* OPUG_ for public discussions about OmniPath.
 
 .. _OPUG: https://www.psc.edu/user-resources/computing/omni-path-user-group
 .. _CornelisNetworks: https://www.cornelisnetworks.com/
-.. _OmniPath_software: https://customercenter.cornelisnetworks.com/#/login?returnUrl=%2Fcustomer%2Fassets%2Fsoftware-and-documentation%2Frelease
+.. _OmniPath software: https://customercenter.cornelisnetworks.com/#/login?returnUrl=%2Fcustomer%2Fassets%2Fsoftware-and-documentation%2Frelease
 
 Console CLI connection
 ======================
@@ -61,14 +61,14 @@ Windows serial port configuration
 
 The switch contains a serial port device of type FT231X_ USB UART from *FTDI Chip*:
 
-* Download and unpack the appropriate FT231X_drivers_.
+* Download and unpack the appropriate `FT231X drivers`_.
 * Update device drivers from the downloaded files.
 * A new USB serial port device appears, update its drivers from the same files.
 * Connect to the serial port using a terminal (for example, PuTTy_) with port speed 115200 baud and 8-N-1.
   Select **No Flow Control**.
 
 .. _FT231X: http://www.ftdichip.com/Products/ICs/FT231X.html
-.. _FT231X_drivers: http://www.ftdichip.com/Drivers/VCP.htm
+.. _FT231X drivers: http://www.ftdichip.com/Drivers/VCP.htm
 .. _PuTTy: http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html
 
 Ethernet CLI connection
@@ -106,7 +106,9 @@ If the ``ping`` is successful, try to login by **SSH** to the IP address:
 Please note that the SSH connection will appear to be very slow (up to 1 minute) because SSH will try public-key logins before trying the password for login.
 Question: How to make SSH logins and ignoring the public-keys?
 
-**Notice:** The **telnet** connection doesn't work, even though the Intel manual advises to use it!
+.. note::
+
+   The **telnet** connection doesn't work, even though the Intel manual advises to use it!
 
 Managed switches
 ================
@@ -326,7 +328,7 @@ Install the ``snmpwalk`` and ``unzip`` commands::
 
 Documentation of the Net-SNMP_ tools include:
 
-* Using_and_loading_MIBS_ tutorial.
+* `Using and loading MIBS`_ tutorial.
 
 * The default MIBs directory search paths are displayed by::
 
@@ -339,12 +341,12 @@ Documentation of the Net-SNMP_ tools include:
 * See ``man net-snmp-config`` about installed Net-SNMP_ libraries and binaries.
 
 .. _Net-SNMP: https://en.wikipedia.org/wiki/Net-SNMP
-.. _Using_and_loading_MIBS: http://net-snmp.sourceforge.net/wiki/index.php/TUT:Using_and_loading_MIBS
+.. _Using and loading MIBS: http://net-snmp.sourceforge.net/wiki/index.php/TUT:Using_and_loading_MIBS
 
 Omni-Path MIB files
 -------------------
 
-Download the MIB files from OmniPath_software_ page, for example::
+Download the MIB files from `OmniPath software`_ page, for example::
 
   IntelOPA-STL1_MIBs-10.8.0.0.186.zip
 
@@ -440,11 +442,15 @@ Every time the ``/etc/opa/switches`` file is modified you **must push** the swit
     Do you wish to configure the switch Node Description as it is set in the switches file? [n]: y
     (lines deleted)
 
-**Notice:** When the switch firmware is updated, a ``opaswitchadmin configure`` is performed implicitly, thus pushing updated information to the switches.
+.. note::
 
-**Notice:** The switch names only take effect when the switch is rebooted::
+   When the switch firmware is updated, a ``opaswitchadmin configure`` is performed implicitly, thus pushing updated information to the switches.
 
-  opaswitchadmin reboot
+.. note::
+
+   The switch names only take effect when the switch is rebooted::
+
+     opaswitchadmin reboot
 
 An example ``/etc/opa/switches`` file::
 
@@ -613,8 +619,10 @@ Reboot **all switches**::
 
   /usr/sbin/opaswitchadmin reboot
 
-**WARNING**: The *Reboot Switch* action will reboot **all switches**.
-To select a subset of switches, use the **-N <nodes>** flag or other options shown above.
+.. warning::
+
+   The *Reboot Switch* action will reboot **all switches**.
+   To select a subset of switches, use the **-N <nodes>** flag or other options shown above.
 
 To operate on subsets of switches that are defined in the file specified by -L add flags like::
 
@@ -630,4 +638,6 @@ To install a new firmware on unmanaged switches using the TUI tool::
     6) Reboot Switch  # When all is OK
     7) Report Switch Firmware & Hardware Info  # Verification
 
-**WARNING**: The *Reboot Switch* action will reboot **all switches**.
+.. warning::
+
+   The *Reboot Switch* action will reboot **all switches**.

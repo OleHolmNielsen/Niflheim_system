@@ -8,7 +8,7 @@ Click on a heading to expand or collapse it, or use the menu bar on the left.
 
 On the Niflheim_ cluster (based on RockyLinux 8/9) we use the Lmod_ and EasyBuild_ environment modules for software packages.
 
-.. _Niflheim: https://wiki.fysik.dtu.dk/Niflheim_Getting_started/niflheim/
+.. _Niflheim: https://wiki.fysik.dtu.dk/Niflheim_users/niflheim/
 
 EasyBuild documentation
 =======================
@@ -17,11 +17,11 @@ Documentation:
 
 * EasyBuild_ homepage.
 * Documentation_ page.
-* Release_notes_.
+* `Release notes`_.
 * `Demos <https://docs.easybuild.io/demos/>`_ of EasyBuild_.
 * Paper: `Modern Scientific Software Management Using EasyBuild and Lmod <http://dl.acm.org/citation.cfm?id=2691141>`_.
 * `EasyBuild mailinglist <https://lists.ugent.be/wws/info/easybuild>`_.
-* Github_information_ and Integration_with_GitHub_.
+* `Github information`_ and `Integration with GitHub`_.
 * EasyBuild_ channel on Youtube_.
 * News on Twitter_.
 * Slack: Contact the EasyBuild community via Slack: https://easybuild.slack.com, self-request an invite via https://easybuild-slack.herokuapp.com.
@@ -31,14 +31,14 @@ Documentation:
 
 Software provided by EasyBuild_:
 
-* List_of_supported_software_
+* `List of supported software`_
 
-.. _List_of_supported_software: https://docs.easybuild.io/version-specific/supported-software/
+.. _List of supported software: https://docs.easybuild.io/version-specific/supported-software/
 .. _EasyBuild: https://github.com/hpcugent/easybuild
 .. _Documentation: https://docs.easybuild.io/
-.. _Release_notes: https://docs.easybuild.io/release-notes/
-.. _Github_information: https://easybuilders.github.io/easybuild/
-.. _Integration_with_GitHub: https://docs.easybuild.io/integration-with-github/
+.. _Release notes: https://docs.easybuild.io/release-notes/
+.. _Github information: https://easybuilders.github.io/easybuild/
+.. _Integration with GitHub: https://docs.easybuild.io/integration-with-github/
 .. _Twitter: https://twitter.com/easy_build
 .. _Youtube: https://www.youtube.com/easybuilders
 
@@ -65,11 +65,11 @@ Lmod_ documentation:
 
 * `Lmod: A New Environment Module System <http://lmod.readthedocs.org>`_.
 
-* Lmod_User_Guide_ (PDF version lmod.pdf_)
+* `Lmod User Guide`_ (PDF version lmod.pdf_)
 
 * The `lmod-users mailing list <https://lists.sourceforge.net/lists/listinfo/lmod-users>`_.
 
-.. _Lmod_User_Guide: http://lmod.readthedocs.io/en/latest/010_user.html
+.. _Lmod User Guide: https://lmod.readthedocs.io/en/latest/010_user.html
 .. _lmod.pdf: https://media.readthedocs.org/pdf/lmod/latest/lmod.pdf
 
 Install Lmod
@@ -105,10 +105,11 @@ You must rebuild the package for your own OS::
   dnf install bc tcl-devel zsh
   rpmbuild --rebuild Lmod-9.3.1-1.fc46.src.rpm
 
-**NOTICE:** 
-A security update Lmod_ version 9.4 was `released <https://sourceforge.net/p/lmod/mailman/message/59385994/>`_
-against CVE-2026-85013_.
-This also affects the `environment-modules <https://access.redhat.com/security/cve/cve-2026-85013>`_ software.
+.. note::
+
+   A security update Lmod_ version 9.4 was `released <https://sourceforge.net/p/lmod/mailman/message/59385994/>`_
+   against CVE-2026-85013_.
+   This also affects the `environment-modules <https://access.redhat.com/security/cve/cve-2026-85013>`_ software.
 
 Since repositories may be slow in providing new versions,
 the following procedure can be used to build the latest Lmod_ version (which we assume to be 9.4.2 here)
@@ -169,13 +170,13 @@ Lmod spider cache
 
 It is now very important that sites with large modulefile installations build system spider cache files. 
 There is a shell script called ``update_lmod_system_cache_files`` that builds a system cache file.
-See the Spider_cache_ page.
+See the `Spider cache`_ page.
 
 If you work on different CPU architectures, it may be convenient to turm off Lmod_'s caching feature by::
 
   export LMOD_IGNORE_CACHE=1
 
-.. _Spider_cache: https://lmod.readthedocs.io/en/latest/130_spider_cache.html
+.. _Spider cache: https://lmod.readthedocs.io/en/latest/130_spider_cache.html
 
 Forbid a module
 ---------------
@@ -249,12 +250,14 @@ The steps required for a normal (**non-root**) user are:
 
 * Read the Installation_ page, especially the *Bootstrapping procedure* section.
 
-  **IMPORTANT:** You may want to use `Installing EasyBuild with EasyBuild <https://docs.easybuild.io/installation/#eb_as_module>`_
-  to build an EasyBuild_ module.
-  This is assumed in the sections below.
-  At our site we install modules into the ``/home/modules`` using this bootstrap command::
+  .. important::
 
-    eb --install-latest-eb-release --prefix /home/modules
+     You may want to use `Installing EasyBuild with EasyBuild <https://docs.easybuild.io/installation/#eb_as_module>`_
+     to build an EasyBuild_ module.
+     This is assumed in the sections below.
+     At our site we install modules into the ``/home/modules`` using this bootstrap command::
+
+       eb --install-latest-eb-release --prefix /home/modules
 
 .. _Installation: https://docs.easybuild.io/installation/
 
@@ -328,9 +331,11 @@ Add the following to the normal user's ``.bashrc`` file::
   module use $EASYBUILD_PREFIX/modules/all
   module load EasyBuild
 
-**Notice:** Except for the last line, the modules environment can be set up for all users using ``/etc/profile.d/`` files as shown below.
+.. note::
 
-Read the Concepts_and_Terminology_ and command_line_ pages.
+   Except for the last line, the modules environment can be set up for all users using ``/etc/profile.d/`` files as shown below.
+
+Read the `Concepts and Terminology`_ and `command line`_ pages.
 See also the command help::
 
   eb --help
@@ -351,15 +356,15 @@ Of particular interest is:
 
     eb --list-easyblocks
 
-* Searching_for_easyconfigs_, for example::
+* `Searching for easyconfigs`_, for example::
 
     eb -S ^GCC-14.3
 
-.. _command_line: https://docs.easybuild.io/using-easybuild/
+.. _command line: https://docs.easybuild.io/using-easybuild/
 .. _toolchains: https://docs.easybuild.io/version-specific/toolchains/
 .. _easyblocks: https://docs.easybuild.io/using-easybuild/#list_easyblocks
-.. _Concepts_and_Terminology: https://docs.easybuild.io/terminology/
-.. _Searching_for_easyconfigs: https://docs.easybuild.io/using-easybuild/#searching_for_easyconfigs
+.. _Concepts and Terminology: https://docs.easybuild.io/terminology/
+.. _Searching for easyconfigs: https://docs.easybuild.io/using-easybuild/#searching_for_easyconfigs
 .. _easyconfig: https://docs.easybuild.io/terminology/#easyconfig_files
 
 Building in a RAM disk
@@ -400,17 +405,19 @@ Install ``ebstack`` in a Python 3.11 or later virtual environment. When activati
 Global setup of modules for all users
 =====================================
 
-**Notice:** Normal users of the modules **do not** need to load the *EasyBuild* module - this is only for module builders.
+.. note::
+
+   Normal users of the modules **do not** need to load the *EasyBuild* module - this is only for module builders.
 
 If desired the system administrator can set up shell initialization scripts so that all users automatically have the EasyBuild_ modules set up,
 see:
 
-* `Providing A Standard Set Of Modules for all Users <http://lmod.readthedocs.io/en/latest/070_standard_modules.html>`_.
+* `Providing A Standard Set Of Modules for all Users <https://lmod.readthedocs.io/en/latest/070_standard_modules.html>`_.
 * Mailing list thread https://lists.ugent.be/wws/arc/easybuild/2016-10/msg00052.html
 
 On RHEL based systems the shell initialization scripts are in ``/etc/profile.d/``.
 The Lmod_ RPM has installed several scripts here.
-See also the Lmod_User_Guide_.
+See also the `Lmod User Guide`_.
 
 To set up the EasyBuild_ environment create in ``/etc/profile.d/`` the file :download:`z01_EasyBuild.sh <attachments/z01_EasyBuild.sh>`::
 
@@ -459,7 +466,7 @@ Determining the current CPU architecture
 ........................................
 
 It is surprisingly difficult to determine the CPU hardware architecture of any given system for selecting hardware-optimized modules.
-A useful list of CPU-architectures is in the Safe_CFLAGS_ page.
+A useful list of CPU-architectures is in the `Safe CFLAGS`_ page.
 
 We have found the following solutions:
 
@@ -480,7 +487,7 @@ We have found the following solutions:
     cpuid -1 | grep '(synth)'
     (synth) = Intel Xeon Scalable (4th Gen) Bronze/Silver/Gold/Platinum (Sapphire Rapids E5/B3/S3) {Golden Cove}, Intel 7
 
-  To build the cpuid_ RPM directly from the cpuid_tarball_ you first have to remove the ``.spec`` extension
+  To build the cpuid_ RPM directly from the `cpuid tarball`_ you first have to remove the ``.spec`` extension
   from the file ``cpuid.proto.spec`` and make a new tarball,
   after which you can build the RPM in the usual way::
 
@@ -495,19 +502,21 @@ We have found the following solutions:
 
   GCC version 4.9 or newer should be used in order to reveal processor codenames, since older GCC versions will output less informative names such as *core2*.
   Intel's *Skylake* processor is only recognized by GCC version 6 or newer.
-  On EL8 systems with processors from ~2020 and later, one should use newer compilers from the RHEL Developer_Toolsets_ *Appstream* repository.
+  On EL8 systems with processors from ~2020 and later, one should use newer compilers from the RHEL `Developer Toolsets`_ *Appstream* repository.
   For example using GCC version 14::
 
     # dnf install gcc-toolset-14
     # /opt/rh/gcc-toolset-14/root/bin/gcc -march=native -Q --help=target | awk '$1=="-march=" {print $2}'
     sapphirerapids
 
-  **WARNING:** The Developer_Toolsets_ package pulls in the environment_modules_ package as a prerequisite!
-  The environment_modules_ overwrites the soft-links ``/etc/alternatives/modules.*`` and may therefore break Lmod_,
-  so it is recommended to **uninstall** Developer_Toolsets_ after use!
+  .. warning::
+
+     The `Developer Toolsets`_ package pulls in the `environment modules`_ package as a prerequisite!
+     The `environment modules`_ overwrites the soft-links ``/etc/alternatives/modules.*`` and may therefore break Lmod_,
+     so it is recommended to **uninstall** `Developer Toolsets`_ after use!
 
   The output may be the Intel CPU codenames such as *broadwell, haswell* etc. 
-  See the CPU-specific Safe_CFLAGS_.
+  See the CPU-specific `Safe CFLAGS`_.
 
 * Use the command ``lscpu`` to display the *Model name* (or look into ``/proc/cpuinfo``)
   and lookup the CPU model from the manufacturer's homepage.
@@ -529,11 +538,11 @@ For example, users may choose to select CPU-specific module trees::
   export EASYBUILD_PREFIX=$HOME/$CPU_ARCH
   module use $EASYBUILD_PREFIX/modules/all
 
-.. _Safe_CFLAGS: https://wiki.gentoo.org/wiki/Safe_CFLAGS
-.. _Developer_Toolsets: https://developers.redhat.com/articles/2025/04/16/gcc-and-gcc-toolset-versions-rhel-explainer
-.. _environment_modules: https://modules.readthedocs.io/en/latest/
+.. _Safe CFLAGS: https://wiki.gentoo.org/wiki/Safe_CFLAGS
+.. _Developer Toolsets: https://developers.redhat.com/articles/2025/04/16/gcc-and-gcc-toolset-versions-rhel-explainer
+.. _environment modules: https://modules.readthedocs.io/en/latest/
 .. _cpuid: http://www.etallen.com/cpuid.html
-.. _cpuid_tarball: https://www.etallen.com/cpuid/cpuid-20260220.src.tar.gz
+.. _cpuid tarball: https://www.etallen.com/cpuid/cpuid-20260220.src.tar.gz
 
 Automounting the CPU architecture dependent modules directory
 -------------------------------------------------------------
@@ -570,7 +579,7 @@ Now the ``/etc/auto.home`` file is independent of CPU architecture, since this i
 Install common packages
 =======================
 
-See the List_of_supported_software_.
+See the `List of supported software`_.
 
 Some examples:
 
@@ -590,11 +599,11 @@ Notes:
 
      root# dnf install openssl-devel libibverbs-devel libX11-devel
 
-* If you build the Tk package, there is a TK_bug_ requiring you to preinstall the *libX11-devel* library::
+* If you build the Tk package, there is a `TK bug`_ requiring you to preinstall the *libX11-devel* library::
 
      root# dnf install libX11-devel
 
-.. _Tk_bug: https://github.com/hpcugent/easybuild-easyconfigs/issues/2261
+.. _Tk bug: https://github.com/hpcugent/easybuild-easyconfigs/issues/2261
 
 Uninstall a module
 ==================
@@ -698,9 +707,9 @@ To build one of the foss_ toolchains::
 Toolchain step by step guide
 ----------------------------
 
-The step_by_step_ guide will guide you through putting together a self-contained compiler toolchain, and using that toolchain to build a software package.
+The `step by step`_ guide will guide you through putting together a self-contained compiler toolchain, and using that toolchain to build a software package.
 
-.. _step_by_step: https://github.com/hpcugent/easybuild/wiki/Step-by-step-guide
+.. _step by step: https://github.com/hpcugent/easybuild/wiki/Step-by-step-guide
 
 Modules of commercial software
 ==============================
@@ -716,9 +725,9 @@ Instructions for creating a ``MATLAB`` module are given in https://github.com/ea
 
 * Adjust the 'license_server', 'license_server_port' and 'key' values in the example easyconfig file.
 
-The MATLAB_ ISO_image_ may be about 13 GB in size, and you need > 2*13 GB of free space plus > 13 GB in the `modules` directory!
+The MATLAB_ `ISO image`_ may be about 13 GB in size, and you need > 2*13 GB of free space plus > 13 GB in the `modules` directory!
 The EasyBuild module files, for example ``MATLAB-2024b.eb``,
-The module file refers to the source `R20XXx_Linux.iso` ISO_image_::
+The module file refers to the source `R20XXx_Linux.iso` `ISO image`_::
 
   sources = ['R%s_Linux.iso' % (version)]
 
@@ -727,12 +736,12 @@ Now build the module as user `modules`::
   $ eb MATLAB-2024b.eb
 
 .. _MATLAB: https://www.mathworks.com/products/matlab.html
-.. _ISO_image: https://en.wikipedia.org/wiki/Optical_disc_image
+.. _ISO image: https://en.wikipedia.org/wiki/Optical_disc_image
 
 COMSOL
 ------
 
-When you have a licensed COMSOL_ software, download the ISO_image_ file.
+When you have a licensed COMSOL_ software, download the `ISO image`_ file.
 EB files are in https://github.com/easybuilders/easybuild-easyconfigs/blob/main/easybuild/easyconfigs/c/COMSOL/
 
 You can point to a license server for building the module::

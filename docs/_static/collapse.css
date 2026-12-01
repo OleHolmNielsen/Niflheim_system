@@ -34,5 +34,21 @@
 .section-collapsible > h2:hover, .section-collapsible > h3:hover, .section-collapsible > h4:hover { filter: brightness(.95); }
 .section-toggle:focus-visible { outline: 2px solid #e67e22; outline-offset: 2px; }
 
+/* The "Expand all" and "Collapse all" buttons */
+.section-toggle-all { font: inherit; font-size: 90%; color: #fff; background: var(--h2-color);
+                      border: 0; border-radius: 3px; padding: .25em .8em; cursor: pointer; }
+.section-toggle-all:hover, .section-toggle-all:focus-visible { background: var(--h2-open); }
+
+/* Print dark headings without bars and buttons */
+@media print {
+  .rst-content .section-collapsible > :is(h2, h3, h4) {
+    background: none; color: #000; border: 0; padding: 0; break-after: avoid;
+  }
+  .section-open > .section-body { border: 0; padding: 0; margin-bottom: 0; }
+  .section-toggle { padding: 0; text-indent: 0; }
+  .rst-content .section-toggle::before, .section-toggle-all, .copybtn { display: none; }
+  .wy-nav-content { max-width: none; }
+}
+
 /* Override the theme's [hidden] rule so that Ctrl+F can search collapsed text */
 .rst-content [hidden="until-found"] { display: block; }

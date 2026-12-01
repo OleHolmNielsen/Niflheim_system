@@ -16,7 +16,7 @@ Older archived versions of these pages with information related to CentOS 7 Linu
 
 .. _systemd: https://en.wikipedia.org/wiki/Systemd
 .. _slurm: https://wiki.fysik.dtu.dk/niflheim/SLURM
-.. _Niflheim: https://wiki.fysik.dtu.dk/Niflheim_Getting_started/niflheim/
+.. _Niflheim: https://wiki.fysik.dtu.dk/Niflheim_users/niflheim/
 
 OmniPath software and documentation
 ===================================
@@ -25,12 +25,12 @@ From early 2021 the Intel Omni-Path product has been taken over by a spin-out co
 
 Download of software and documentation is available from CornelisNetworks_:
 
-* Download of OmniPath_software_ (free of charge, but registration is needed).
+* Download of `OmniPath software`_ (free of charge, but registration is needed).
 
 .. _Omni-Path: https://www.cornelisnetworks.com/products/omni-path-100
 .. _OPUG: https://www.psc.edu/user-resources/computing/omni-path-user-group
 .. _CornelisNetworks: https://www.cornelisnetworks.com/
-.. _OmniPath_software: https://customercenter.cornelisnetworks.com/#/login?returnUrl=%2Fcustomer%2Fassets%2Fsoftware-and-documentation%2Frelease
+.. _OmniPath software: https://customercenter.cornelisnetworks.com/#/login?returnUrl=%2Fcustomer%2Fassets%2Fsoftware-and-documentation%2Frelease
 
 OmniPath switches
 -----------------
@@ -72,7 +72,7 @@ Omni-Path_ HFI OPA-100 adapter hardware is supported on compute nodes with the f
 * Haswell_ (HSW, Xeon v3)
 * Broadwell_ (BDW, Xeon v4)
 * Skylake_ (SKL, Xeon v5)
-* Cascade_Lake_ (CSL)
+* `Cascade Lake`_ (CSL)
 * Ice Lake
 * 2nd and 3rd Gen AMD EPYC Processors (Rome, Milan)
 
@@ -100,9 +100,9 @@ https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html-si
 .. _Haswell: https://en.wikichip.org/wiki/intel/microarchitectures/haswell_(client)
 .. _Broadwell: https://en.wikichip.org/wiki/intel/microarchitectures/broadwell_(client)
 .. _Skylake: https://en.wikichip.org/wiki/intel/microarchitectures/skylake_(server)
-.. _Cascade_Lake: https://en.wikichip.org/wiki/intel/microarchitectures/cascade_lake
+.. _Cascade Lake: https://en.wikichip.org/wiki/intel/microarchitectures/cascade_lake
 
-Download the latest version *Intel® Omni-Path Fabric Software (Including Intel® Omni-Path HFI Driver)* from the OmniPath_software_ page:
+Download the latest version *Intel® Omni-Path Fabric Software (Including Intel® Omni-Path HFI Driver)* from the `OmniPath software`_ page:
 
 * ``IntelOPA-Basic.RHEL7*-x86_64.10.X.*.tgz`` for compute nodes.
 * ``IntelOPA-IFS.RHEL7*-x86_64.10.X.*.tgz`` for the management node.
@@ -114,11 +114,11 @@ Cornelis Omni-Path software 12.4
 
 The current Omni-Path software release from CornelisNetworks_ as of October 2026 is **release 12.4** with support for RHEL 8 and 9.
 
-**NOTICE:** 
+.. note::
 
-* The RHEL 8 and 9 (and clones thereof such as AlmaLinux_ and RockyLinux_) distributions
-  include all required kernel modules as well as some (almost) up-to-date OPA software
-  without the need for Cornelis OPX Software!
+   * The RHEL 8 and 9 (and clones thereof such as AlmaLinux_ and RockyLinux_) distributions
+     include all required kernel modules as well as some (almost) up-to-date OPA software
+     without the need for Cornelis OPX Software!
 
 The `RHEL 8.4 Release Notes <https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/8.4_release_notes/index>`_
 introduced Omni-Path support:
@@ -373,8 +373,9 @@ See especially the section *4.1.2 Master FM Failover*.
 
 The configuration file ``/etc/opa-fm/opafm.xml`` must be consistent on all FM hosts, use the tool ``opafmconfigdiff`` to verify this.
 
-**NOTE:**
-All FM hosts must be running the same **exact** same minor version of Omni-Path software.
+.. note::
+
+   All FM hosts must be running the same **exact** same minor version of Omni-Path software.
 
 The FM hosts priority is configured in ``/etc/opa-fm/opafm.xml`` by the parameters::
 
@@ -416,14 +417,16 @@ which should show a status similar to::
 Inactive secondary fabric manager
 .................................
 
-**Note:** The secondary server must have a status of **Standby**, for example::
+.. note::
 
-  $ opareport | tail 
-  ...
-  2 Connected SMs in Fabric:
-  State       GUID               Name
-  Standby     0x00117501010963d1 server2 hfi1_0
-  Master      0x0011750101097827 server1 hfi1_0
+   The secondary server must have a status of **Standby**, for example::
+
+     $ opareport | tail 
+     ...
+     2 Connected SMs in Fabric:
+     State       GUID               Name
+     Standby     0x00117501010963d1 server2 hfi1_0
+     Master      0x0011750101097827 server1 hfi1_0
 
 
 An **Inactive** state indicates an **error condition** which you must resolve.
@@ -489,7 +492,9 @@ Users may verify the correct locked memory limits by the command::
   # ulimit -l
   unlimited
 
-If the locked memory limit is too low, a rather strange error will be printed by the PSM2 library::
+If the locked memory limit is too low, a rather strange error will be printed by the PSM2 library:
+
+.. code-block:: none
 
   PSM2 can't open hfi unit: -1 (err=23)
   PSM2 was unable to open an endpoint. Please make sure that the network link is
@@ -497,7 +502,9 @@ If the locked memory limit is too low, a rather strange error will be printed by
     Error: Failure in initializing endpoint
   hfi_userinit: mmap of rcvhdrq at dabbad0004030000 failed: Resource temporarily unavailable
 
-There will be system syslog messages as well like::
+There will be system syslog messages as well like:
+
+.. code-block:: none
 
   psm2-demo: (hfi/PSM)[4982]: PSM2 can't open hfi unit: -1 (err=23)
   kernel: cache_from_obj: Wrong slab cache. kmalloc-64(382:step_batch) but object is from kmem_cache_node
@@ -535,29 +542,29 @@ IPoIB configuration
 
 .. _IPoIB: https://tools.ietf.org/html/rfc4392
 
-The role of IPoIB_ is to provide an IP network emulation layer on top of InfiniBand RDMA networks, see Understanding_InfiniBand_and_RDMA_technologies_.
+The role of IPoIB_ is to provide an IP network emulation layer on top of InfiniBand RDMA networks, see `Understanding InfiniBand and RDMA technologies`_.
 
-.. _Understanding_InfiniBand_and_RDMA_technologies: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/ch-Configure_InfiniBand_and_RDMA_Networks.html#sec-Understanding_InfiniBand_and_RDMA_technologies
+.. _Understanding InfiniBand and RDMA technologies: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/ch-Configure_InfiniBand_and_RDMA_Networks.html#sec-Understanding_InfiniBand_and_RDMA_technologies
 
 DNS hostnames: For the IPoIB_ convention, append **-opa** to the hostname.
 
 To configure IPoIB_ on RHEL see:
 
-* Configuring_IPoIB_
-* Configure_IPoIB_Using_the_command_line_
-* Configure_InfiniBand_and_RDMA_Networks_
-* Configuring_the_Base_RDMA_Subsystem_
+* `Configuring IPoIB`_
+* `Configure IPoIB Using the command line`_
+* `Configure InfiniBand and RDMA Networks`_
+* `Configuring the Base RDMA Subsystem`_
 
 The ``ibstat`` command is still the best way to display adapter information.
 
-.. _Mellanox_OFED: http://www.mellanox.com/content/pages.php?pg=products_dyn&product_family=26
-.. _Configuring_IPoIB: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Configuring_IPoIB.html
-.. _Configure_IPoIB_Using_the_command_line: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Configure_IPoIB_Using_the_command_line.html
-.. _Configure_InfiniBand_and_RDMA_Networks: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/ch-Configure_InfiniBand_and_RDMA_Networks.html
-.. _Configuring_the_Base_RDMA_Subsystem: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Configuring_the_Base_RDMA_Subsystem.html
-.. _Usage_of_70-persistent-ipoib: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Configuring_the_Base_RDMA_Subsystem.html#sec-Usage_of_70-persistent-ipoib.rules
+.. _Mellanox OFED: http://www.mellanox.com/content/pages.php?pg=products_dyn&product_family=26
+.. _Configuring IPoIB: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Configuring_IPoIB.html
+.. _Configure IPoIB Using the command line: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Configure_IPoIB_Using_the_command_line.html
+.. _Configure InfiniBand and RDMA Networks: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/ch-Configure_InfiniBand_and_RDMA_Networks.html
+.. _Configuring the Base RDMA Subsystem: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Configuring_the_Base_RDMA_Subsystem.html
+.. _Usage of 70-persistent-ipoib: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Configuring_the_Base_RDMA_Subsystem.html#sec-Usage_of_70-persistent-ipoib.rules
 
-You must also configure ``/etc/rdma/rdma.conf`` as shown in Configuring_the_Base_RDMA_Subsystem_.
+You must also configure ``/etc/rdma/rdma.conf`` as shown in `Configuring the Base RDMA Subsystem`_.
 Suggested parameters (including NFS service) are::
 
     IPOIB_LOAD=yes
@@ -600,7 +607,7 @@ then you must configure the Infiniband devices carefully:
 
     ip link show 
 
-* Select device names for the IPoIB_ devices, since there doesn't seem to be any naming standard for these (for Ethernet there is a Consistent_Network_Device_Naming_ standard).
+* Select device names for the IPoIB_ devices, since there doesn't seem to be any naming standard for these (for Ethernet there is a `Consistent Network Device Naming`_ standard).
 
   The ``ibstat`` command lists adapter names::
 
@@ -616,7 +623,7 @@ then you must configure the Infiniband devices carefully:
     mlx4_0ib1
     hfi1_0ib0
 
-* Edit the udev_ file ``/etc/udev/rules.d/70-persistent-ipoib.rules`` as explained in Usage_of_70-persistent-ipoib_ using the last 8 bytes of each link/infiniband hardware address.
+* Edit the udev_ file ``/etc/udev/rules.d/70-persistent-ipoib.rules`` as explained in `Usage of 70-persistent-ipoib`_ using the last 8 bytes of each link/infiniband hardware address.
   An example file may be::
 
     ACTION=="add", SUBSYSTEM=="net", DRIVERS=="?*", ATTR{type}=="32", ATTR{address}=="?*70:10:6f:ff:ff:a0:74:71", NAME="mlx4_0ib0"
@@ -630,7 +637,7 @@ then you must configure the Infiniband devices carefully:
     rmmod ib_ipoib
     modprobe ib_ipoib
 
-.. _Consistent_Network_Device_Naming: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/ch-Consistent_Network_Device_Naming.html
+.. _Consistent Network Device Naming: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/ch-Consistent_Network_Device_Naming.html
 .. _udev: https://www.kernel.org/pub/linux/utils/kernel/hotplug/udev/udev.html
 
 IPoIB network configuration
@@ -638,7 +645,7 @@ IPoIB network configuration
 
 When you have set up the Infiniband devices, the next step is to configure the IPoIB_ interfaces:
 
-* See Configure_IPoIB_Using_the_command_line_ about creating *ifcfg* files in ``/etc/sysconfig/network-scripts/``.
+* See `Configure IPoIB Using the command line`_ about creating *ifcfg* files in ``/etc/sysconfig/network-scripts/``.
   Notice these points:
 
   - The DEVICE field must match the custom name created in any udev_ renaming rules.
