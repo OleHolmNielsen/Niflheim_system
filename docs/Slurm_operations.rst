@@ -710,16 +710,16 @@ For example, you may see this::
 Nodes states listed with \* means that the node is **not responding**.
 
 It is very difficult to find documentation on how to clear such an offline state.
-The solution is to use the scontrol_ undraining_ command
+The solution is to use the scontrol_ undrain_ command
 (in section `NODES - SPECIFICATIONS FOR UPDATE COMMAND <https://slurm.schedmd.com/scontrol.html#SECTION_NODES---SPECIFICATIONS-FOR-UPDATE-COMMAND>`_)::
 
-  scontrol update nodename=a001 state=down reason="undraining"
+  scontrol update nodename=a001 state=down reason="undrain"
   scontrol update nodename=a001 state=resume
 
 See also `How to "undrain" slurm nodes in drain state <https://stackoverflow.com/questions/29535118/how-to-undrain-slurm-nodes-in-drain-state>`_
 where it is recommended to avoid the *down* state (1st command above).
 
-.. _undraining: https://slurm.schedmd.com/scontrol.html#OPT_UNDRAIN
+.. _undrain: https://slurm.schedmd.com/scontrol.html#OPT_UNDRAIN
 
 Slurm trigger information
 -------------------------
