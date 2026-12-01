@@ -4,11 +4,11 @@
 Linux cluster system administration
 ===================================
 
+Click on a heading to expand or collapse it, or use the menu bar on the left.
+
 Some topics of relevance for cluster system administrators is described on this page.
 The **Niflheim** project required the use a number of techniques, and we document below
 in some detail how we install and manage a cluster of some 800 nodes.
-
-.. Contents::
 
 System and network setup
 ========================

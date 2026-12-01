@@ -4,7 +4,7 @@
 Using Multiple Ethernet Cards
 =============================
 
-.. Contents::
+Click on a heading to expand or collapse it, or use the menu bar on the left.
 
 Linux port bonding
 ==================

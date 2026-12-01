@@ -4,7 +4,7 @@
 Slurm cloud bursting
 ====================
 
-.. Contents::
+Click on a heading to expand or collapse it, or use the menu bar on the left.
 
 Slurm and the Cloud
 =======================

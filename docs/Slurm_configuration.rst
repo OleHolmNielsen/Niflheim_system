@@ -4,8 +4,7 @@
 Slurm configuration
 ===================
 
-.. contents:: 
-   :depth: 3
+Click on a heading to expand or collapse it, or use the menu bar on the left.
 
 .. _Slurm_Quick_Start: https://slurm.schedmd.com/quickstart_admin.html
 .. _Slurm: https://www.schedmd.com/
@@ -54,8 +53,6 @@ Copy the HTML files to your $HOME directory, for example:
 
   mkdir $HOME/slurm/
   cp -rp /usr/share/doc/slurm-*/html $HOME/slurm/
-
---------------------------------------------------------------------------
 
 .. _configless-slurm-setup:
 
@@ -158,8 +155,6 @@ The simplest way to achieve this is described in ticket_9832_:
 
 .. _ticket_9832: https://support.schedmd.com/show_bug.cgi?id=9832
 
---------------------------------------------------------------------------
-
 Delay start of slurmd until InfiniBand/Omni-Path network is up
 -----------------------------------------------------------------
 
@@ -200,8 +195,6 @@ An example file ``/etc/systemd/system/slurmd.service.d/override.conf`` file coul
 In this example the slurmd_ option ``-M`` locks ``slurmd`` in memory, and the slurmctld server name is given.
 See configless_ and the slurmd_ manual page.
 
---------------------------------------------------------------------------
-
 Configurator for slurm.conf
 ---------------------------
 
@@ -226,8 +219,6 @@ In slurm.conf_ it's essential that the important spool directories and the slurm
   StateSaveLocation=/var/spool/slurmctld
 
 **NOTE:** These spool directories must be created manually and owned by user *slurm* (see below), as they are **not** part of the RPM installation.
-
---------------------------------------------------------------------------
 
 Configure AccountingStorageType in slurm.conf
 ---------------------------------------------
@@ -284,8 +275,6 @@ and ``describe`` the database tables.
 .. _MySQL: https://www.mysql.com/
 .. _ticket_23818: https://support.schedmd.com/show_bug.cgi?id=23818
 
---------------------------------------------------------------------------
-
 Starting slurm daemons at boot time
 -----------------------------------
 
@@ -320,8 +309,6 @@ If the daemon looks sane, type Control-C_ and start the service in the normal wa
 
 .. _Control-C: https://en.wikipedia.org/wiki/Control-C
 
---------------------------------------------------------------------------
-
 E-mail notification setup
 -------------------------
 
@@ -340,8 +327,6 @@ This will include some job statistics in the message.
 Another possibility is Goslmailer_ (*GoSlurmMailer*).
 
 .. _Goslmailer: https://github.com/CLIP-HPC/goslmailer
-
---------------------------------------------------------------------------
 
 Reconfiguration of slurm.conf
 -----------------------------
@@ -399,8 +384,6 @@ However, such **future** nodes must not be members of any Slurm_ partition.
 .. _ticket_3973: https://support.schedmd.com/show_bug.cgi?id=3973
 .. _slurmd: https://slurm.schedmd.com/slurmd.html
 .. _slurmctld: https://slurm.schedmd.com/slurmctld.html
-
---------------------------------------------------------------------------
 
 Cgroup configuration
 --------------------
@@ -560,8 +543,6 @@ After distributing the cgroup.conf_ file to all nodes, make a ``scontrol reconfi
 .. _Out_of_memory: https://en.wikipedia.org/wiki/Out_of_memory
 .. _slurmstepd: https://slurm.schedmd.com/slurmstepd.html
 
---------------------------------------------------------------------------
-
 Node Health Check
 -----------------
 
@@ -705,8 +686,6 @@ These two bugs should be fixed in NHC_ 1.4.3.
 .. _issue_165: https://github.com/mej/nhc/issues/165
 .. _pr_168: https://github.com/mej/nhc/pull/168
 
---------------------------------------------------------------------------
-
 RPC rate limiting
 ---------------------
 
@@ -747,8 +726,6 @@ We have written a small script sratelimit_ for summarizing such log entries.
 .. _rl_enable: https://slurm.schedmd.com/slurm.conf.html#OPT_rl_enable
 .. _rl_log_freq: https://slurm.schedmd.com/slurm.conf.html#OPT_rl_log_freq=
 
---------------------------------------------------------------------------
-
 Reboot option
 -------------
 
@@ -774,8 +751,6 @@ seem to be ignored for Slurm_ 16.05 until 17.02.3, see ticket_3612_.
 
 .. _ticket_3612: https://support.schedmd.com/show_bug.cgi?id=3612
 
---------------------------------------------------------------------------
-
 Timeout options
 ---------------
 
@@ -795,15 +770,11 @@ If this timeout is reached, the node will also be **drained** with reason *batch
 .. _UnkillableStepProgram: https://slurm.schedmd.com/slurm.conf.html#OPT_UnkillableStepProgram
 .. _ticket_3941: https://support.schedmd.com/show_bug.cgi?id=3941
 
---------------------------------------------------------------------------
-
 ReturnToService option
 ----------------------
 
 The *ReturnToService* option in slurm.conf_ controls when a DOWN node will be returned to service, see slurm.conf_ and the FAQ 
 `Why is a node shown in state DOWN when the node has registered for service? <https://slurm.schedmd.com/faq.html#return_to_service>`_.
-
---------------------------------------------------------------------------
 
 MaxJobCount limit
 -----------------
@@ -841,8 +812,6 @@ In addition, it may be a good idea use sacctmgr_ to configure MaxSubmitJobs_ and
 .. _resource_limits: https://slurm.schedmd.com/resource_limits.html
 .. _sacctmgr: https://slurm.schedmd.com/sacctmgr.html
 
---------------------------------------------------------------------------
-
 Job arrays
 ----------
 
@@ -861,8 +830,6 @@ to prevent job_arrays_ from filling up the job queue.
 
 .. _job_arrays: https://slurm.schedmd.com/job_array.html
 .. _MaxArraySize: https://slurm.schedmd.com/slurm.conf.html#OPT_MaxArraySize
-
---------------------------------------------------------------------------
 
 Requeueing of jobs
 ------------------
@@ -884,8 +851,6 @@ Use::
 
 to change the default behavior for individual jobs.
 
---------------------------------------------------------------------------
- 
 Power monitoring and management
 -------------------------------
 
@@ -1137,8 +1102,6 @@ for example::
 
 The turbostat_ reads the model-specific registers (MSRs) ``/dev/cpu/CPUNUM/msr``, see ``man 4 msr``.
 
---------------------------------------------------------------------------
-
 Power saving configuration
 ---------------------------
 
@@ -1151,8 +1114,6 @@ We describe the power_save_ configuration in the Slurm_cloud_bursting_ page sect
 .. _power_save: https://slurm.schedmd.com/power_save.html
 .. _Slurm_cloud_bursting: https://wiki.fysik.dtu.dk/Niflheim_system/Slurm_cloud_bursting
 
---------------------------------------------------------------------------
-
 PrivateData hiding of information
 --------------------------------------
 
@@ -1162,8 +1123,6 @@ User ``SlurmUser`` and ``root`` can always view all information.
 The values for this option are listed in the PrivateData_ page.
 
 .. _PrivateData: https://slurm.schedmd.com/slurm.conf.html#OPT_PrivateData
-
---------------------------------------------------------------------------
 
 Slurm head server configuration
 ================================

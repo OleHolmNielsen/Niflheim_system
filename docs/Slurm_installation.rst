@@ -4,7 +4,7 @@
 Slurm installation and upgrading
 ================================
 
-.. Contents::
+Click on a heading to expand or collapse it, or use the menu bar on the left.
 
 Jump to our top-level Slurm_ page: :ref:`SLURM`
 
@@ -382,7 +382,7 @@ Install the following packages from EPEL_::
 .. _Rocky_Linux_Repositories: https://wiki.rockylinux.org/rocky/repo/
 .. _EPEL: https://fedoraproject.org/wiki/EPEL
 
------------------------------------------------------------------------------
+.. rst-class:: collapse-all
 
 .. _Optional_prerequisites:
 
@@ -579,8 +579,6 @@ Please note that this library is **not required** on CPU-only nodes which are no
 .. _MIG: https://www.nvidia.com/en-us/technologies/multi-instance-gpu/
 .. _gres.conf: https://slurm.schedmd.com/gres.conf.html
 
------------------------------------------------------------------------------
-
 Install MariaDB database
 ------------------------
 
@@ -673,69 +671,81 @@ Installing RPMs
 Study the configuration information in the Quick Start Administrator_Guide_.
 The RPMs to be installed on the head node, compute nodes, and slurmdbd_ node can vary by configuration, but here is a suggested starting point:
 
-* **Head** node where the slurmctld_ daemon runs::
+Head node
+---------
 
-    export VER=26.05.6
-    dnf install slurm-$VER*rpm slurm-devel-$VER*rpm slurm-perlapi-$VER*rpm slurm-torque-$VER*rpm slurm-example-configs-$VER*rpm
-    systemctl enable slurmctld
+**Head** node where the slurmctld_ daemon runs::
 
-  The following must be done on the Head node because the RPM installation does not include this.
-  Create the spool and log directories and make them owned by the slurm user::
+  export VER=26.05.6
+  dnf install slurm-$VER*rpm slurm-devel-$VER*rpm slurm-perlapi-$VER*rpm slurm-torque-$VER*rpm slurm-example-configs-$VER*rpm
+  systemctl enable slurmctld
 
-    mkdir /var/spool/slurmctld /var/log/slurm
-    chown slurm: /var/spool/slurmctld /var/log/slurm
-    chmod 755 /var/spool/slurmctld /var/log/slurm
+The following must be done on the Head node because the RPM installation does not include this.
+Create the spool and log directories and make them owned by the slurm user::
 
-  Create log files::
+  mkdir /var/spool/slurmctld /var/log/slurm
+  chown slurm: /var/spool/slurmctld /var/log/slurm
+  chmod 755 /var/spool/slurmctld /var/log/slurm
 
-    touch /var/log/slurm/slurmctld.log 
-    chown slurm: /var/log/slurm/slurmctld.log 
+Create log files::
 
-  Servers which should offer slurmrestd_ should install also this package::
+  touch /var/log/slurm/slurmctld.log 
+  chown slurm: /var/log/slurm/slurmctld.log 
 
-    dnf install slurm-slurmrestd-$VER*rpm
+Servers which should offer slurmrestd_ should install also this package::
 
-  The *slurm-torque* package could perhaps be omitted, but it does contain a useful ``/usr/bin/mpiexec`` wrapper script.
+  dnf install slurm-slurmrestd-$VER*rpm
 
-* On **Compute nodes** install slurmd_ and possibly also the *slurm-pam_slurm* RPM package to prevent rogue users from logging in::
+The *slurm-torque* package could perhaps be omitted, but it does contain a useful ``/usr/bin/mpiexec`` wrapper script.
 
-    export VER=26.05.6
-    dnf install slurm-slurmd-$VER*rpm slurm-pam_slurm-$VER*rpm
-    systemctl enable slurmd
+Compute nodes
+-------------
 
-  The following must be done on each compute node because the RPM installation does not include this.
-  Create the slurmd_ spool and log directories and make the correct ownership::
+On **Compute nodes** install slurmd_ and possibly also the *slurm-pam_slurm* RPM package to prevent rogue users from logging in::
 
-    mkdir /var/spool/slurmd /var/log/slurm
-    chown slurm: /var/spool/slurmd  /var/log/slurm
-    chmod 755 /var/spool/slurmd  /var/log/slurm
+  export VER=26.05.6
+  dnf install slurm-slurmd-$VER*rpm slurm-pam_slurm-$VER*rpm
+  systemctl enable slurmd
 
-  Create log files::
+The following must be done on each compute node because the RPM installation does not include this.
+Create the slurmd_ spool and log directories and make the correct ownership::
 
-    touch /var/log/slurm/slurmd.log 
-    chown slurm: /var/log/slurm/slurmd.log 
+  mkdir /var/spool/slurmd /var/log/slurm
+  chown slurm: /var/spool/slurmd  /var/log/slurm
+  chmod 755 /var/spool/slurmd  /var/log/slurm
 
-* **Database** (slurmdbd_ service) node::
+Create log files::
 
-    export VER=26.05.6
-    dnf install slurm-$VER*rpm slurm-devel-$VER*rpm slurm-slurmdbd-$VER*rpm 
+  touch /var/log/slurm/slurmd.log 
+  chown slurm: /var/log/slurm/slurmd.log 
 
-  Create the slurmdbd_ log directory and log file, and make the correct ownership and permissions::
+Database node
+-------------
 
-    mkdir /var/log/slurm
-    touch /var/log/slurm/slurmdbd.log 
-    chown slurm: /var/log/slurm /var/log/slurm/slurmdbd.log
-    chmod 750 /var/log/slurm
-    chmod 640 /var/log/slurm/slurmdbd.log 
+**Database** (slurmdbd_ service) node::
 
-  Explicitly enable the slurmdbd_ service::
+  export VER=26.05.6
+  dnf install slurm-$VER*rpm slurm-devel-$VER*rpm slurm-slurmdbd-$VER*rpm 
 
-    systemctl enable slurmdbd
+Create the slurmdbd_ log directory and log file, and make the correct ownership and permissions::
 
-* On **Login nodes** install these packages::
+  mkdir /var/log/slurm
+  touch /var/log/slurm/slurmdbd.log 
+  chown slurm: /var/log/slurm /var/log/slurm/slurmdbd.log
+  chmod 750 /var/log/slurm
+  chmod 640 /var/log/slurm/slurmdbd.log 
 
-    export VER=26.05.6
-    dnf install slurm-$VER*rpm slurm-devel-$VER*rpm slurm-contribs-$VER*rpm slurm-perlapi-$VER*rpm 
+Explicitly enable the slurmdbd_ service::
+
+  systemctl enable slurmdbd
+
+Login nodes
+-----------
+
+On **Login nodes** install these packages::
+
+  export VER=26.05.6
+  dnf install slurm-$VER*rpm slurm-devel-$VER*rpm slurm-contribs-$VER*rpm slurm-perlapi-$VER*rpm 
 
 .. _configure-slurm-logging:
 
@@ -769,6 +779,9 @@ Configure Slurm logging
 
 Upgrading Slurm
 ===============
+
+Preparing for an upgrade of Slurm
+---------------------------------
 
 New Slurm_ updates are released about every 6 months (the interval was 9 months prior to Slurm_ 24.05).
 Follow the Upgrade_Guide_ instructions in the Slurm_Quick_Start_ page,

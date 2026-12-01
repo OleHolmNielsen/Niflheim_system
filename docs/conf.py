@@ -34,7 +34,19 @@ language = 'en'
 # See https://sphinx-rtd-theme.readthedocs.io/en/stable/
 html_theme = 'sphinx_rtd_theme'
 # html_theme = 'classic'
-# html_static_path = ['_static']
+html_static_path = ['_static']
+
+# Make the sections of all pages collapsible, except these pages:
+not_collapsible_pages = ['index']
+
+def add_collapse(app, pagename, templatename, context, doctree):
+    # The search and index pages have no doctree
+    if doctree is not None and pagename not in not_collapsible_pages:
+        app.add_js_file('collapse.js')
+        app.add_css_file('collapse.css')
+
+def setup(app):
+    app.connect('html-page-context', add_collapse)
 
 html_theme_options = {
         "body_min_width": "0",

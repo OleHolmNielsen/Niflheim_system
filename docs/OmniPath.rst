@@ -4,6 +4,8 @@
 Omni-Path network fabric by Cornelis Networks
 =============================================
 
+Click on a heading to expand or collapse it, or use the menu bar on the left.
+
 The Niflheim_ cluster has a 100 Gbit/s Intel Omni-Path_ high speed network fabric.
 
 This page assumes a RHEL 8 Linux or EL8 clones system.
@@ -11,8 +13,6 @@ Older archived versions of these pages with information related to CentOS 7 Linu
 
 .. _archive: https://wiki.fysik.dtu.dk/Niflheim_system_archive/
 
-
-.. Contents::
 
 .. _systemd: https://en.wikipedia.org/wiki/Systemd
 .. _slurm: https://wiki.fysik.dtu.dk/niflheim/SLURM
@@ -108,8 +108,6 @@ Download the latest version *Intel® Omni-Path Fabric Software (Including Intel�
 * ``IntelOPA-IFS.RHEL7*-x86_64.10.X.*.tgz`` for the management node.
 
 Read the *Intel® Omni-Path Fabric Software Installation Guide* from the *Publications* page.
-
----------------------------------------------------------
 
 Cornelis Omni-Path software 12.4
 =================================
@@ -277,8 +275,6 @@ In Service Request # 60008253 we received the following workaround:
    and reboot the node.
 
 Resolution of this bug: TBD
-
----------------------------------------------------------
 
 Managing the OPA fabric
 =======================

@@ -4,7 +4,7 @@
 Slurm operations
 ================
 
-.. Contents:: 
+Click on a heading to expand or collapse it, or use the menu bar on the left.
 
 Jump to our top-level Slurm page: :ref:`SLURM`
 
@@ -201,6 +201,21 @@ then writes the ASCII charts to the Slurm job log and compresses everything into
 .. _Prolog_and_Epilog_Guide: https://slurm.schedmd.com/prolog_epilog.html
 .. _Epilog: https://slurm.schedmd.com/slurm.conf.html#OPT_Epilog
 
+.. _Slurm_power_saving:
+
+Slurm power saving
+==================
+
+Slurm_ provides an integrated power saving mechanism for powering down idle nodes, 
+and starting them again when jobs need to be scheduled, 
+see the Slurm_Power_Saving_Guide_.
+
+We provide some Slurm_power_saving_scripts_ which may be useful for power management using IPMI_ or with cloud services.
+
+.. _Slurm_Power_Saving_Guide: https://slurm.schedmd.com/power_save.html
+.. _Slurm_power_saving_scripts: https://github.com/OleHolmNielsen/Slurm_tools/tree/master/power_save
+.. _IPMI: https://en.wikipedia.org/wiki/Intelligent_Platform_Management_Interface
+
 Utilities for Slurm
 ===================
 
@@ -260,21 +275,6 @@ There exist a number of Open Source tools for graphical monitoring of Slurm:
 
 Working with Compute nodes
 ==========================
-
-.. _Slurm_power_saving:
-
-Slurm power saving 
---------------------------
-
-Slurm_ provides an integrated power saving mechanism for powering down idle nodes, 
-and starting them again when jobs need to be scheduled, 
-see the Slurm_Power_Saving_Guide_.
-
-We provide some Slurm_power_saving_scripts_ which may be useful for power management using IPMI_ or with cloud services.
-
-.. _Slurm_Power_Saving_Guide: https://slurm.schedmd.com/power_save.html
-.. _Slurm_power_saving_scripts: https://github.com/OleHolmNielsen/Slurm_tools/tree/master/power_save
-.. _IPMI: https://en.wikipedia.org/wiki/Intelligent_Platform_Management_Interface
 
 Expanding and collapsing host lists
 -----------------------------------
