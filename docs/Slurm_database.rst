@@ -6,7 +6,7 @@ Slurm database
 
 Click on a heading to expand or collapse it, or use the menu bar on the left.
 
-This page describes Slurm_ database configuration on RHEL 7 or 8 (and clones) servers.
+This page describes Slurm_ database configuration on RHEL 8 or 9 (and clones) servers.
 
 Jump to our top-level Slurm page: :ref:`SLURM`
 

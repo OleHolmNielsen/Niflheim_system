@@ -273,7 +273,7 @@ It validates that the requests come from legitimate UIDs and GIDs on other hosts
 For the ``auth/slurm`` authentication you must have a shared key file ``/etc/slurm/slurm.key``,
 but beginning with version 24.05 you may alternatively create a ``/etc/slurm/slurm.jwks`` file with multiple keys as shown below.
 
-.. note::
+.. important::
 
    The key file(s) must be distributed securely to all nodes in the cluster (for example using clush_).
 
@@ -527,10 +527,12 @@ For **EL9 only**: Enable YAML_ command output (for example, ``sinfo --yaml``) by
 
   dnf install libyaml-devel  # EL9 only
 
-* **Important**: The `libyaml` **must** be version >= 0.2.5, see `ticket 17673`_,
-  and EL9 provides this version.
-  The `libyaml` provided by EL8 is version 0.1.X and **should not be used**!
-   
+* .. important::
+
+     The `libyaml` **must** be version >= 0.2.5, see `ticket 17673`_,
+     and EL9 provides this version.
+     The `libyaml` provided by EL8 is version 0.1.X and **should not be used**!
+
 .. _YAML: https://en.wikipedia.org/wiki/YAML
 .. _ticket 17673: https://support.schedmd.com/show_bug.cgi?id=17673
 
@@ -598,7 +600,7 @@ First install the MariaDB_ database version 10.3::
 
   dnf install mariadb-server mariadb-devel
 
-.. note::
+.. important::
 
    Do not forget to configure the database as described in the :ref:`Slurm_database` page!
 
@@ -672,8 +674,10 @@ You may build Slurm_ packages including optional features as documented above in
 
     rpmbuild <...> --with yaml
 
-  **Notice** that `libyaml` version 0.2.5 or later is required (see above), and this is only available starting with EL9,
-  so the ``--with yaml`` option should **not** be used on EL8 and older releases!
+  .. note::
+
+     Notice that `libyaml` version 0.2.5 or later is required (see above), and this is only available starting with EL9,
+     so the ``--with yaml`` option should **not** be used on EL8 and older releases!
 
 .. _ticket 17900: https://support.schedmd.com/show_bug.cgi?id=17900
 
@@ -1054,14 +1058,15 @@ Upgrade slurmdbd
 
 The upgrading steps for the slurmdbd_ host are:
 
-1. **IMPORTANT:**
-   Make sure the MariaDB_/MySQL_ database disk space (typically ``/var/lib/mysql``)
-   is **at least twice as big** as the normal usage in this folder, see :ref:`database_disk_space`.
-   If this is not the case, you must expand the filesystem's disk space sufficiently
-   before beginning the upgrade!
-   Verify that the disk space usage is well below 50%::
+1. .. important::
 
-     df -Ph /var/lib/mysql/
+      Make sure the MariaDB_/MySQL_ database disk space (typically ``/var/lib/mysql``)
+      is **at least twice as big** as the normal usage in this folder, see :ref:`database_disk_space`.
+      If this is not the case, you must expand the filesystem's disk space sufficiently
+      before beginning the upgrade!
+      Verify that the disk space usage is well below 50%::
+
+        df -Ph /var/lib/mysql/
 
 2. First stop the slurmdbd_ service::
 

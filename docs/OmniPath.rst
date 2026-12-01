@@ -373,7 +373,7 @@ See especially the section *4.1.2 Master FM Failover*.
 
 The configuration file ``/etc/opa-fm/opafm.xml`` must be consistent on all FM hosts, use the tool ``opafmconfigdiff`` to verify this.
 
-.. note::
+.. important::
 
    All FM hosts must be running the same **exact** same minor version of Omni-Path software.
 

@@ -218,7 +218,7 @@ In slurm.conf_ it's essential that the important spool directories and the slurm
   SlurmdSpoolDir=/var/spool/slurmd
   StateSaveLocation=/var/spool/slurmctld
 
-.. note::
+.. important::
 
    These spool directories must be created manually and owned by user *slurm* (see below), as they are **not** part of the RPM installation.
 
@@ -986,12 +986,12 @@ as described in the manual page::
 
 The ``JobAcctGatherFrequency`` should be >= ``EnergyIPMIFrequency``, see `ticket 20207`_.
 
-* **IMPORTANT**:
+* .. important::
 
-  You **must** configure ``acct_gather_energy/ipmi`` parameters in slurm.conf_ 
-  and at the same time create the above file acct_gather.conf_.
-  All slurmd's may crash if one is configured without the other!
-  If done incorrectly the ``slurmd.log`` will report ``fatal: Could not open/read/parse acct_gather.conf file ...``.
+     You **must** configure ``acct_gather_energy/ipmi`` parameters in slurm.conf_ 
+     and at the same time create the above file acct_gather.conf_.
+     All slurmd's may crash if one is configured without the other!
+     If done incorrectly the ``slurmd.log`` will report ``fatal: Could not open/read/parse acct_gather.conf file ...``.
 
 When the above configuration files are ready and have been distributed to all nodes (not needed with Configless_),
 then perform a reconfiguration::
@@ -1610,17 +1610,19 @@ You can build a customized RPM package for the auto_tmpdir_ plugin:
   Here the ``..`` just refers to the parent directory.
   The generated RPM package may be named similar to ``auto_tmpdir-1.0.1-23.11.8.el8.x86_64.rpm``.
 
-* **Note:** If you are **upgrading Slurm** to a new major version (like 23.11 to 24.05), you **must use a test node** to build the new auto_tmpdir_ RPM:
+* .. note::
 
-  1. Uninstall any preexisting RPM::
+     If you are **upgrading Slurm** to a new major version (like 23.11 to 24.05), you **must use a test node** to build the new auto_tmpdir_ RPM:
 
-       dnf remove auto_tmpdir
+     1. Uninstall any preexisting RPM::
 
-  2. Upgrade Slurm_ to the new version.
+          dnf remove auto_tmpdir
 
-  3. Rebuild the auto_tmpdir_ RPM as shown above.
+     2. Upgrade Slurm_ to the new version.
 
-  4. Copy the auto_tmpdir_ RPM to where you keep the Slurm_ RPMs so that you can upgrade compute nodes with the ``slurm-*`` as well as ``auto_tmpdir`` simultaneously.
+     3. Rebuild the auto_tmpdir_ RPM as shown above.
+
+     4. Copy the auto_tmpdir_ RPM to where you keep the Slurm_ RPMs so that you can upgrade compute nodes with the ``slurm-*`` as well as ``auto_tmpdir`` simultaneously.
 
 * Install the ``auto_tmpdir`` RPM package on all slurmd_ compute nodes, as well as all submit/login nodes (see notes below).
 

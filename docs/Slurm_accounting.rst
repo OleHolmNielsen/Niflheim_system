@@ -78,7 +78,7 @@ possibly organized as a tree::
 
   sacctmgr show associations tree
 
-.. note::
+.. important::
 
    There is an order to set up accounting associations.
    You must define clusters before you add accounts, and you must add accounts before you can add users.
