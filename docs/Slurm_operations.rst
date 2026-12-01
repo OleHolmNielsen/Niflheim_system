@@ -709,11 +709,9 @@ For example, you may see this::
 
 Nodes states listed with \* means that the node is **not responding**.
 
-https://slurm.schedmd.com/scontrol.html#SECTION_NODES---SPECIFICATIONS-FOR-UPDATE-COMMAND
-
 It is very difficult to find documentation on how to clear such an offline state.
 The solution is to use the scontrol_ undraining_ command
-(section `NODES - SPECIFICATIONS FOR UPDATE COMMAND <https://slurm.schedmd.com/scontrol.html#SECTION_NODES---SPECIFICATIONS-FOR-UPDATE-COMMAND>`_)::
+(in section `NODES - SPECIFICATIONS FOR UPDATE COMMAND <https://slurm.schedmd.com/scontrol.html#SECTION_NODES---SPECIFICATIONS-FOR-UPDATE-COMMAND>`_)::
 
   scontrol update nodename=a001 state=down reason="undraining"
   scontrol update nodename=a001 state=resume
