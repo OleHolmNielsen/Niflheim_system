@@ -1,5 +1,6 @@
 // Make the sections (h2) and subsections (h3) of a page collapsible.
 // In a subsection marked with ".. rst-class:: collapse-all", also the h4 level.
+// Sections marked with ".. rst-class:: start-open" are open from the start.
 document.addEventListener('DOMContentLoaded', () => {
   const items = [];
   const main = '.rst-content [itemprop="articleBody"] > section > section';
@@ -30,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => set(body.hasAttribute('hidden')));
     body.addEventListener('beforematch', () => set(true));
     items.push({ sec, set });
-    set(false);
+    set(sec.classList.contains('start-open'));
   });
   if (!items.length) return;
 
