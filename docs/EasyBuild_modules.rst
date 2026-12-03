@@ -8,7 +8,7 @@ Click on a heading to expand or collapse it, or use the menu bar on the left.
 
 On the Niflheim_ cluster (based on RockyLinux 8/9) we use the Lmod_ and EasyBuild_ environment modules for software packages.
 
-.. _Niflheim: https://wiki.fysik.dtu.dk/Niflheim_users/niflheim/
+.. _Niflheim: https://wiki.fysik.dtu.dk/Niflheim_users/
 
 EasyBuild documentation
 =======================
