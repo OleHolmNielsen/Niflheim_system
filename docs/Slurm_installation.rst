@@ -400,22 +400,24 @@ Optional prerequisites
 
 Certain Slurm_ tools and plugins require additional prerequisites **before** building Slurm_ RPM packages as shown in the next sections.
 
-IPMI library
-................
+FreeIPMI Library for Power Saving
+.................................
 
-IPMI_ library: If you want to implement power saving as described in the `Power Saving Guide`_ then you must install the FreeIPMI_ development library prerequisite::
+If you want to implement power saving and monitoring as described in the `Power Saving Guide`_,
+then you must install the FreeIPMI_ development library prerequisite::
 
   dnf install freeipmi-devel
 
 See the presentation *Saving Power with Slurm by Ole Nielsen* in the `Slurm publications`_ page,
 and the section on :ref:`ipmi_power_monitoring`.
 
-To build your own EL8/EL9 RPMs with Systemd support from the source tar-ball::
+To build your own EL8/EL9 RPMs with systemd_ support from the source tar-ball::
 
   dnf install libgcrypt-devel texinfo
   wget https://ftp.gnu.org/gnu/freeipmi/freeipmi-1.6.20.tar.gz
   rpmbuild -ta --with systemd freeipmi-1.6.20.tar.gz
 
+Install the ``freeipmi*`` packages.
 Now :ref:`build-slurm-packages` including FreeIPMI_ support::
 
   rpmbuild <...> --with freeipmi
@@ -423,8 +425,9 @@ Now :ref:`build-slurm-packages` including FreeIPMI_ support::
 .. _IPMI: https://en.wikipedia.org/wiki/Intelligent_Platform_Management_Interface
 .. _FreeIPMI: https://www.gnu.org/software/freeipmi/
 .. _Power Saving Guide: https://slurm.schedmd.com/power_save.html
+.. _systemd: https://en.wikipedia.org/wiki/Systemd
 
-OpenPMIx library
+OpenPMIx Library
 ............................
 
 The acronyms *Process Management Interface (PMI)* and *PMI Exascale (PMIx)* are described in the `PMIx history`_ page.
@@ -524,7 +527,7 @@ You may like to install the `jq - Command-line JSON processor <https://jqlang.gi
 .. _slurmrestd: https://slurm.schedmd.com/rest.html
 .. _rest_quickstart: https://slurm.schedmd.com/rest_quickstart.html#prereq
 
-YAML output
+YAML Output
 ...................
 
 For **EL9 only**: Enable YAML_ command output (for example, ``sinfo --yaml``) by installing the ``libyaml-devel`` library::
@@ -542,7 +545,7 @@ For **EL9 only**: Enable YAML_ command output (for example, ``sinfo --yaml``) by
 
 .. _nvidia-nvml-LIBRARY-AND-gpu-gres:
 
-NVIDIA NVML library and GPU GRES
+NVIDIA NVML Library and GPU GRES
 .....................................
 
 Slurm_ supports the ability to define and schedule arbitrary Generic RESources (GRES_).
