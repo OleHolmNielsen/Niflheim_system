@@ -416,6 +416,10 @@ To build your own EL8/EL9 RPMs with Systemd support from the source tar-ball::
   wget https://ftp.gnu.org/gnu/freeipmi/freeipmi-1.6.20.tar.gz
   rpmbuild -ta --with systemd freeipmi-1.6.20.tar.gz
 
+Now :ref:`build-slurm-packages` including FreeIPMI_ support::
+
+  rpmbuild <...> --with freeipmi
+
 .. _IPMI: https://en.wikipedia.org/wiki/Intelligent_Platform_Management_Interface
 .. _FreeIPMI: https://www.gnu.org/software/freeipmi/
 .. _Power Saving Guide: https://slurm.schedmd.com/power_save.html
