@@ -46,6 +46,7 @@ Documentation from SchedMD_ about Slurm_:
 * Commercial Support by SchedMD®: https://www.schedmd.com/support.php
 * `Slurm docs`_.
 * `Command Summary`_ (2-page sheet).
+* `Slurm Troubleshooting Guide`_
 * `Slurm FAQ`_.
 * Slurm configuration file slurm.conf_
 * Slurm CHANGELOG_ and RELEASE_NOTES_ in the current version/branch.
@@ -82,6 +83,7 @@ Documentation from other sources:
 .. _Quick Start User Guide: https://slurm.schedmd.com/quickstart.html
 .. _Slurm homepage: https://www.schedmd.com/
 .. _Slurm_documentation: https://slurm.schedmd.com/documentation.html
+.. _Slurm Troubleshooting Guide: https://slurm.schedmd.com/troubleshoot.html
 .. _SchedMD: https://www.schedmd.com/
 .. _Slurm docs: https://slurm.schedmd.com/
 .. _Command Summary: https://slurm.schedmd.com/pdfs/summary.pdf
