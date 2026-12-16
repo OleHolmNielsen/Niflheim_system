@@ -64,7 +64,6 @@ Documentation from SchedMD_ about Slurm_:
 * `Slurm support`_ tracking system.
 * `Slurm contributions`_ of code and patches.
 * `Large Cluster Administration Guide <https://slurm.schedmd.com/big_sys.html>`_ (clusters containing 1024 nodes or more).
-* `Slurm Troubleshooting Guide <https://slurm.schedmd.com/troubleshoot.html>`_.
 * `Slurm Elastic Computing (Cloud Bursting) <https://slurm.schedmd.com/elastic_computing.html>`_ (Google Cloud, Amazon EC2 etc.)
 * `Slurm containers guide <https://slurm.schedmd.com/containers.html>`_.
 * `Support for Multi-core/Multi-thread Architectures <https://slurm.schedmd.com/mc_support.html>`_.
